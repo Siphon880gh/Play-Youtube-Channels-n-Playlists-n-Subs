@@ -80,6 +80,7 @@ var playlistIconRules = [
   { pattern: "Comedy", font: "fas fa-laugh" },
   { pattern: "Films|Movies|Trailers|\\bMatrix\\b|Recaps", font: "fas fa-film" },
   { pattern: "ASMR", font: "fas fa-volume-up" },
+  { pattern: "\\bDeals\\b", font: "fas fa-tags" },
   { pattern: "Products", font: "fas fa-box-open" },
   { pattern: "Pronounce", font: "fas fa-language" },
   { pattern: "Opinion|\\bTheory\\b", font: "fas fa-comments" },
