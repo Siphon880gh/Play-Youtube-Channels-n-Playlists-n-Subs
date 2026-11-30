@@ -87,6 +87,7 @@ var playlistIconRules = [
   { pattern: "Curiosity|\\bscience\\b", font: "fas fa-lightbulb" },
   { pattern: "Entertaining", font: "fas fa-star" },
   { pattern: "Lifestyle/Events|\\bEvents\\b", font: "fas fa-ticket-alt" },
+  { pattern: "Lifestyle/Witch", font: "fas fa-hat-wizard" },
   { pattern: "Lifestyle/Beauty", font: "fas fa-paint-brush" },
   { pattern: "Lifestyle", font: "fas fa-home" },
   { pattern: "Env:", font: "fas fa-spa" },
