@@ -122,6 +122,24 @@ A theme row sets the colors of a collection. Put it first. The presets are `yout
 
 A shortcuts row adds quick links above the playlists while that collection is open. Put it right after the theme row. Each shortcut has a `label`, shown in [brackets]. Clicking it puts `filter` in the Filter box (the label when there is no `filter`), and clicking again clears it. A shortcut with `open` opens that URL in a new tab instead. `row` picks the line it sits on (1 when left out); lines show in number order, and shortcuts on the same line are split by `|`. A collection with no shortcuts row shows none.
 
+`"plain": true` shows a shortcut's label without [brackets], which suits emoji shortcuts such as `👀`.
+
+Shortcuts can be grouped under headings. An entry `{ "heading": "Mental State", "rows": [ ... ] }` shows the heading text, and each inner array in `rows` is one line of shortcuts under it, in order. A plain shortcut listed after a heading starts a new group with no heading, and uses `row` for its line. Plain shortcuts before the first heading show as a group with no heading, so older shortcuts rows without headings look the same as before.
+
+```json
+{ "shortcuts": [
+    { "heading": "Mental State", "rows": [
+        [ { "label": "Mood OR NLP" }, { "label": "NLP" }, { "label": "Sleep" } ],
+        [ { "label": "👀", "plain": true }, { "label": "👂", "plain": true } ]
+    ] },
+    { "label": "Travel" },
+    { "heading": "Popculture", "rows": [
+        [ { "label": "News" }, { "label": "Opinion" } ],
+        [ { "label": "Marvel" }, { "label": "Zelda" }, { "label": "Consp" } ]
+    ] }
+] }
+```
+
 ```json
 { "shortcuts": [
     { "label": "Travel", "row": 1 },

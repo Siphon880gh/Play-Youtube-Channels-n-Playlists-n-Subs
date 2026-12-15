@@ -275,6 +275,20 @@ a:visited {
     text-decoration: underline;
 }
 
+.shortcut-heading {
+    margin-top: 8px;
+    color: inherit;
+    font-size: var(--type-label, 0.833rem);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    line-height: 1.6;
+}
+
+.collection-shortcuts > .shortcut-heading:first-child {
+    margin-top: 0;
+}
+
 .emoji-filters {
     margin-top: 14px;
     color: #8e1823;

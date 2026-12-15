@@ -108,6 +108,7 @@ html[data-yt-theme] .favs-history-link:visited,
 html[data-yt-theme] .quick-filters a,
 html[data-yt-theme] .quick-filters a:visited,
 html[data-yt-theme] .emoji-filters,
+html[data-yt-theme] .shortcut-heading,
 html[data-yt-theme] .section-label,
 html[data-yt-theme] .filter-bar label {
     color: var(--yt-accent);

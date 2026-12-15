@@ -2,8 +2,8 @@
 <?php $prependPath="./"; ?>
 <script src="//code.jquery.com/jquery-2.1.4.min.js"></script>
 <script src="//maxcdn.bootstrapcdn.com/bootstrap/3.3.4/js/bootstrap.min.js"></script>
-<link href="<?php echo $prependPath; ?>assets/css/favs.css?v=12" rel="stylesheet"></link>
-<link href="<?php echo $prependPath; ?>assets/css/collection-themes.css?v=7" rel="stylesheet"></link>
+<link href="<?php echo $prependPath; ?>assets/css/favs.css?v=13" rel="stylesheet"></link>
+<link href="<?php echo $prependPath; ?>assets/css/collection-themes.css?v=8" rel="stylesheet"></link>
 <script src="<?php echo $prependPath; ?>assets/js/favs.js"></script>
 <script src="<?php echo $prependPath; ?>env/playlist-icons.js?v=9"></script>
 <script src="<?php echo $prependPath; ?>env/playlist-actions.js?v=1"></script>
@@ -26,36 +26,6 @@
       <span>|</span>
       <a target="_blank" href="//www.youtube.com/watch?v=nMfPqeZjc2c">[White Noise Background]</a>
 
-    </div>
-
-    <div class="emoji-filters">
-    <a href="javascript:void(0)" onclick='if($("#playlist-filter").val()!=="👀") { $("#playlist-filter").val("👀") } else { $("#playlist-filter").val("") }  $("#playlist-filter").trigger("input");' style="text-decoration:none;">👀</a>
-    <span>&nbsp;</span>
-    <a href="javascript:void(0)" onclick='if($("#playlist-filter").val()!=="👁️") { $("#playlist-filter").val("👁️") } else { $("#playlist-filter").val("") }  $("#playlist-filter").trigger("input");' style="text-decoration:none;">👁️</a>
-    <span>&nbsp;</span>
-    <a href="javascript:void(0)" onclick='if($("#playlist-filter").val()!=="👂") { $("#playlist-filter").val("👂") } else { $("#playlist-filter").val("") }  $("#playlist-filter").trigger("input");' style="text-decoration:none;">👂</a>
-    <span>&nbsp;</span>
-    <a href="javascript:void(0)" onclick='if($("#playlist-filter").val()!=="❤️") { $("#playlist-filter").val("❤️") } else { $("#playlist-filter").val("") }  $("#playlist-filter").trigger("input");' style="text-decoration:none;">❤️</a>
-
-    <div style="width:1px; height:5px;"></div>
-    <a href="javascript:void(0)" onclick='if($("#playlist-filter").val()!=="Nelk") { $("#playlist-filter").val("Nelk") } else { $("#playlist-filter").val("") }  $("#playlist-filter").trigger("input");'>[Nelk]</a>
-    <!-- <span>&nbsp;</span>
-    <a href="javascript:void(0)" onclick='if($("#playlist-filter").val()!=="Propa") { $("#playlist-filter").val("Propa") } else { $("#playlist-filter").val("") }  $("#playlist-filter").trigger("input");'>[Propa]</a> -->
-    <span>&nbsp;</span>
-    <a href="javascript:void(0)" onclick='if($("#playlist-filter").val()!=="Reddit") { $("#playlist-filter").val("Reddit") } else { $("#playlist-filter").val("") }  $("#playlist-filter").trigger("input");'>[Reddit]</a>
-    <span>&nbsp;</span>
-    <a href="javascript:void(0)" onclick='if($("#playlist-filter").val()!=="Zelda") { $("#playlist-filter").val("Zelda") } else { $("#playlist-filter").val("") }  $("#playlist-filter").trigger("input");'>[Zelda]</a>
-    <span>&nbsp;</span>
-
-    <div style="width:1px; height:5px;"></div>
-    <a href="javascript:void(0)" onclick='if($("#playlist-filter").val()!=="News") { $("#playlist-filter").val("News") } else { $("#playlist-filter").val("") }  $("#playlist-filter").trigger("input");'>[News]</a>
-    <span>&nbsp;</span>
-    <a href="javascript:void(0)" onclick='if($("#playlist-filter").val()!=="Opinion") { $("#playlist-filter").val("Opinion") } else { $("#playlist-filter").val("") }  $("#playlist-filter").trigger("input");'>[Opinion]</a>
-    <span>&nbsp;</span>
-    <a href="javascript:void(0)" onclick='if($("#playlist-filter").val()!=="Review") { $("#playlist-filter").val("Review") } else { $("#playlist-filter").val("") }  $("#playlist-filter").trigger("input");'>[Review]</a>
-    <span>&nbsp;</span>
-    <a href="javascript:void(0)" onclick='if($("#playlist-filter").val()!=="Trailer") { $("#playlist-filter").val("Trailer") } else { $("#playlist-filter").val("") }  $("#playlist-filter").trigger("input");'>[Trailer]</a>
-    <span>&nbsp;</span>
     </div>
 
     <div class="filter-bar">
@@ -279,6 +249,10 @@ function fetchPlaylist(calledCollection) {
   // adds links above the global ones (Rand, Motiv, EMDR, White Noise Background) while that collection is open.
   // label shows in [brackets]. filter is the text put in the Filter box (default: label); clicking again clears it.
   // open, instead of a filter, opens that URL in a new tab. row picks the line (default 1); lines show in number order.
+  // "plain": true shows the label without brackets (for emoji shortcuts such as 👀).
+  // Headings: an entry { "heading": "Mental State", "rows": [ [ { "label": "Sleep" } ], [ ... ] ] } starts a group.
+  // Each inner array is one line of shortcuts. A plain shortcut listed after a heading starts a new group
+  // with no heading. Plain shortcuts before the first heading also form a group with no heading.
   function getCollectionShortcuts(collection) {
     if(!Array.isArray(collection)) return [];
     for(var i = 0; i < collection.length; i++) {
@@ -294,35 +268,70 @@ function fetchPlaylist(calledCollection) {
     $filterInput.trigger("input");
   }
 
+  // Splits the shortcuts list into ordered groups: { heading: string|null, rows: { lineNumber: [shortcuts] } }.
+  function groupCollectionShortcuts(shortcuts) {
+    var groups = [];
+    var current = { heading: null, rows: {} };
+    function addToLine(group, lineNumber, shortcut) {
+      if(!shortcut || typeof shortcut.label !== "string" || !shortcut.label.trim()) return;
+      if(!(lineNumber >= 1)) lineNumber = 1;
+      (group.rows[lineNumber] = group.rows[lineNumber] || []).push(shortcut);
+    }
+    shortcuts.forEach(function(entry) {
+      if(!entry) return;
+      if(typeof entry.heading === "string") {
+        if(current.heading !== null || Object.keys(current.rows).length) groups.push(current);
+        current = { heading: entry.heading.trim(), rows: {} };
+        if(Array.isArray(entry.rows)) {
+          entry.rows.forEach(function(line, index) {
+            if(!Array.isArray(line)) return;
+            line.forEach(function(shortcut) { addToLine(current, index + 1, shortcut); });
+          });
+        }
+        return;
+      }
+      // A plain shortcut after a heading starts a new group with no heading.
+      if(current.heading !== null) {
+        groups.push(current);
+        current = { heading: null, rows: {} };
+      }
+      var rowNumber = parseInt(entry.row, 10);
+      addToLine(current, rowNumber >= 1 ? rowNumber : 1, entry);
+    });
+    if(current.heading !== null || Object.keys(current.rows).length) groups.push(current);
+    return groups;
+  }
+
+  function buildShortcutLink(shortcut) {
+    var label = shortcut.label.trim();
+    var $a = $("<a></a>").text(shortcut.plain === true ? label : "[" + label + "]");
+    var openUrl = (typeof shortcut.open === "string") ? shortcut.open.trim() : "";
+    if(openUrl && isGuideHttpUrl(openUrl)) {
+      $a.attr({ href: openUrl, target: "_blank", rel: "noopener" });
+    } else {
+      var filter = (typeof shortcut.filter === "string" && shortcut.filter.trim()) ? shortcut.filter.trim() : label;
+      $a.attr("href", "javascript:void(0)").on("click", function() { toggleShortcutFilter(filter); });
+    }
+    return $a;
+  }
+
   function renderCollectionShortcuts(collection) {
     var $target = $(".collection-shortcuts");
     $target.empty();
 
-    var rows = {};
-    getCollectionShortcuts(collection).forEach(function(shortcut) {
-      if(!shortcut || typeof shortcut.label !== "string" || !shortcut.label.trim()) return;
-      var rowNumber = parseInt(shortcut.row, 10);
-      if(!(rowNumber >= 1)) rowNumber = 1;
-      (rows[rowNumber] = rows[rowNumber] || []).push(shortcut);
-    });
-
-    Object.keys(rows).map(Number).sort(function(a, b) { return a - b; }).forEach(function(rowNumber) {
-      rows[rowNumber].forEach(function(shortcut, index) {
-        if(index > 0) {
-          $target.append(document.createTextNode(" "), $("<span>|</span>"), document.createTextNode(" "));
-        }
-        var label = shortcut.label.trim();
-        var $a = $("<a></a>").text("[" + label + "]");
-        var openUrl = (typeof shortcut.open === "string") ? shortcut.open.trim() : "";
-        if(openUrl && isGuideHttpUrl(openUrl)) {
-          $a.attr({ href: openUrl, target: "_blank", rel: "noopener" });
-        } else {
-          var filter = (typeof shortcut.filter === "string" && shortcut.filter.trim()) ? shortcut.filter.trim() : label;
-          $a.attr("href", "javascript:void(0)").on("click", function() { toggleShortcutFilter(filter); });
-        }
-        $target.append($a);
+    groupCollectionShortcuts(getCollectionShortcuts(collection)).forEach(function(group) {
+      if(group.heading) {
+        $target.append($('<div class="shortcut-heading"></div>').text(group.heading));
+      }
+      Object.keys(group.rows).map(Number).sort(function(a, b) { return a - b; }).forEach(function(rowNumber) {
+        group.rows[rowNumber].forEach(function(shortcut, index) {
+          if(index > 0) {
+            $target.append(document.createTextNode(" "), $("<span>|</span>"), document.createTextNode(" "));
+          }
+          $target.append(buildShortcutLink(shortcut));
+        });
+        $target.append('<div style="width:1px; height:5px;"></div>');
       });
-      $target.append('<div style="width:1px; height:5px;"></div>');
     });
   }
 

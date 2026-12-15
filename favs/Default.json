@@ -1,14 +1,36 @@
 [
     { "theme": "youtube-red" },
     { "shortcuts": [
-        { "label": "Mood OR NLP", "row": 1 },
-        { "label": "NLP", "row": 1 },
-        { "label": "Sleep", "row": 1 },
-        { "label": "Comedy/Wake", "filter": "Comedy", "row": 2 },
-        { "label": "Travel", "row": 2 },
-        { "label": "Marvel", "row": 3 },
-        { "label": "Zelda", "row": 3 },
-        { "label": "Consp", "row": 3 }
+        { "heading": "Mental State", "rows": [
+        [
+            { "label": "Mood OR NLP" },
+            { "label": "NLP" },
+            { "label": "Sleep" }
+        ],
+        [
+            { "label": "👀", "plain": true },
+            { "label": "👁️", "plain": true },
+            { "label": "👂", "plain": true },
+            { "label": "❤️", "plain": true }
+        ]
+        ] },
+        { "label": "Comedy/Wake", "filter": "Comedy" },
+        { "label": "Travel" },
+        { "heading": "Popculture", "rows": [
+        [
+            { "label": "News" },
+            { "label": "Opinion" }
+        ],
+        [
+            { "label": "Marvel" },
+            { "label": "Zelda" },
+            { "label": "Consp" }
+        ],
+        [
+            { "label": "Review" },
+            { "label": "Trailer" }
+        ]
+        ] }
     ] },
     { "group": "Mood" },
     { "id": "PLzg85AHZsA6YMUlYeIxM80Qm_wM1UbZda", "name": "[Mood/Concentration] Environment Busy (Shuffle)" },
