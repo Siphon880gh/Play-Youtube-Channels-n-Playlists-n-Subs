@@ -145,6 +145,10 @@ html[data-yt-theme] .filter-reset {
     color: var(--yt-accent);
 }
 
+html[data-yt-theme] .filter-share {
+    color: var(--yt-accent);
+}
+
 html[data-yt-theme] .playlist-filter,
 html[data-yt-theme] .private-unlock-input {
     background: var(--yt-surface);

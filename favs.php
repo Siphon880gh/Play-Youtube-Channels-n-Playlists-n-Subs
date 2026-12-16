@@ -77,8 +77,8 @@ function yt_shortcut_row_html($linkHtml) {
 ?>
 <script src="//code.jquery.com/jquery-2.1.4.min.js"></script>
 <script src="//maxcdn.bootstrapcdn.com/bootstrap/3.3.4/js/bootstrap.min.js"></script>
-<link href="<?php echo $prependPath; ?>assets/css/favs.css?v=20" rel="stylesheet"></link>
-<link href="<?php echo $prependPath; ?>assets/css/collection-themes.css?v=10" rel="stylesheet"></link>
+<link href="<?php echo $prependPath; ?>assets/css/favs.css?v=22" rel="stylesheet"></link>
+<link href="<?php echo $prependPath; ?>assets/css/collection-themes.css?v=11" rel="stylesheet"></link>
 <script src="<?php echo $prependPath; ?>assets/js/favs.js"></script>
 <script src="<?php echo $prependPath; ?>env/playlist-icons.js?v=10"></script>
 <script src="<?php echo $prependPath; ?>env/playlist-actions.js?v=1"></script>
@@ -99,7 +99,10 @@ function yt_shortcut_row_html($linkHtml) {
     <a class="filter-reset" href="javascript:void(0)" onclick='$("#playlist-filter").val("").trigger("input");'><i class="fa fa-eraser" style="color:rgba(122,0,0);"></i></a>
     <span>&nbsp;</span>
     <label for="playlist-filter" onclick='$("#playlist-filter").val(""); filterListItems("", $(".playlists-target")); saveFilteredForRefresh("");'>Filter:</label>
-    <input id="playlist-filter" class="playlist-filter" type="text" oninput="filterListItems($(event.target).val(), $('.playlists-target')); saveFilteredForRefresh($(event.target).val());" autocomplete="on" placeholder="term OR term OR...">
+    <span class="playlist-filter-field">
+      <input id="playlist-filter" class="playlist-filter" type="text" oninput="filterListItems($(event.target).val(), $('.playlists-target')); saveFilteredForRefresh($(event.target).val());" autocomplete="on" placeholder="term OR term OR...">
+      <button type="button" class="filter-share" id="filter-share" onclick="shareFilteredView()" hidden aria-label="Share this filtered view"><i class="fas fa-share-alt" aria-hidden="true"></i></button>
+    </span>
     </div>
   </div>
 
@@ -162,10 +165,17 @@ function filterListItems(userFilterText, listItems) {
   }
 
   syncCategoryBrowser();
+  syncFilterShare(userFilterText);
   // All Topics is built from the sections still visible. Refresh it when the
   // filter changes, including when the box is cleared.
   scheduleParentSectionRefresh();
 } // filterListItems
+
+function syncFilterShare(userFilterText) {
+  var hasTerm = String(userFilterText || "").trim().length > 0;
+  $("#filter-share").prop("hidden", !hasTerm);
+  $(".playlist-filter-field").toggleClass("is-shareable", hasTerm);
+}
 
 var parentSectionRefreshTimer = null;
 function scheduleParentSectionRefresh() {
@@ -183,6 +193,80 @@ function scheduleParentSectionRefresh() {
 function saveFilteredForRefresh(userFilterText) {
   localStorage.setItem("YT__last-filtered", userFilterText);
 } // saveFilteredForRefresh
+
+function filteredViewShareUrl(term) {
+  var loc = window.location;
+  try {
+    if(window.parent && window.parent.location) loc = window.parent.location;
+  } catch(e) {}
+  var url = new URL(loc.href);
+  url.searchParams.set("search", term);
+  if(currentCollection && currentCollection !== "Default") {
+    url.searchParams.set("favs", currentCollection);
+  } else {
+    url.searchParams.delete("favs");
+  }
+  url.searchParams.delete("playlistId");
+  url.searchParams.delete("playlistStart");
+  url.searchParams.delete("loop-video-id");
+  url.searchParams.delete("fit-video");
+  url.hash = "";
+  return url.toString();
+}
+
+function copyFilteredViewLink(text) {
+  if(navigator.clipboard && window.isSecureContext) {
+    return navigator.clipboard.writeText(text).then(function() {
+      return true;
+    }, function() {
+      return fallbackCopyFilteredViewLink(text);
+    });
+  }
+  return Promise.resolve(fallbackCopyFilteredViewLink(text));
+}
+
+function fallbackCopyFilteredViewLink(text) {
+  var field = document.createElement("textarea");
+  field.value = text;
+  field.setAttribute("readonly", "");
+  field.style.position = "fixed";
+  field.style.opacity = "0";
+  document.body.appendChild(field);
+  field.select();
+  var copied = false;
+  try {
+    copied = document.execCommand("copy");
+  } catch(err) {
+    copied = false;
+  }
+  document.body.removeChild(field);
+  return copied;
+}
+
+function shareFilteredView() {
+  var term = String($("#playlist-filter").val() || "").trim();
+  var $button = $("#filter-share");
+  if(!term) {
+    window.alert("Type a filter first. Then you can copy a link to that view.");
+    return;
+  }
+  var confirmed = window.confirm("Copy this filtered view so you can share it with someone else?\n\n" + term);
+  if(!confirmed) return;
+
+  copyFilteredViewLink(filteredViewShareUrl(term)).then(function(copied) {
+    if(!copied) {
+      window.alert("The link could not be copied.");
+      return;
+    }
+    var $icon = $button.find("i");
+    $icon.attr("class", "fas fa-check");
+    $button.attr("aria-label", "Copied");
+    setTimeout(function() {
+      $icon.attr("class", "fas fa-share-alt");
+      $button.attr("aria-label", "Share this filtered view");
+    }, 1600);
+  });
+}
 
 function stripHtmlFromLabel(labelText) {
   return $("<div>").html(labelText).text();
@@ -660,11 +744,22 @@ function fetchPlaylist(calledCollection) {
         $playlistContainer.append(li);
       }
 
+      // ?search= on this frame or the player page wins over the last filter saved in this browser.
+      // The list is built here, after the JSON loads, so this is the moment the box can actually filter it.
+      var urlSearch = "";
+      try {
+        urlSearch = new URLSearchParams(window.parent.location.search).get("search") || "";
+      } catch (e) {}
+      if(!urlSearch) {
+        urlSearch = params.get("search") || "";
+      }
+      urlSearch = String(urlSearch).trim();
       let lastFiltered = localStorage.getItem("YT__last-filtered");
       let $filterInput = $("#playlist-filter");
-      if(lastFiltered && lastFiltered.length) {
-          $filterInput.val(lastFiltered);
-          filterListItems(lastFiltered, $playlistContainer);
+      let initialFilter = urlSearch || lastFiltered || "";
+      if(initialFilter.length) {
+          $filterInput.val(initialFilter);
+          filterListItems(initialFilter, $playlistContainer);
       } else {
           syncCategoryBrowser();
       }

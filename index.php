@@ -25,7 +25,7 @@ header("Referrer-Policy: strict-origin-when-cross-origin");
     <?php include __DIR__ . "/env/icon-fonts.php"; ?>
     <script src="env/playlist-icons.js?v=10"></script>
     <link rel="stylesheet" href="assets/css/index.css?v=34">
-    <link rel="stylesheet" href="assets/css/collection-themes.css?v=10">
+    <link rel="stylesheet" href="assets/css/collection-themes.css?v=11">
     <!-- <script src="https://www.youtube.com/iframe_api"></script> -->
 
     <style>
@@ -265,11 +265,9 @@ header("Referrer-Policy: strict-origin-when-cross-origin");
                 $playlistId = $_GET["playlistId"];
             } else {
                 $playlistId = $defaultPlaylistId;
-                
-                if(isset($_GET["loop-video-id"]) && strlen($_GET["loop-video-id"]))
-                    echo sprintf("window.history.pushState(null, 'defaultPlaylist', `?playlistId=%s&loop-video-id=%s`);", $playlistId, $_GET["loop-video-id"]);
-                else
-                    echo sprintf("window.history.pushState(null, 'defaultPlaylist', `?playlistId=%s`);", $playlistId);
+
+                // Keep search, favs, and any other query params when the default playlist is written into the URL.
+                echo "window.history.pushState(null, 'defaultPlaylist', (function() { var params = new URLSearchParams(window.location.search); params.set('playlistId', " . json_encode($playlistId, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) . "); return '?' + params.toString(); })());";
             }
 
             $playlistStartIndex = ""; // default
@@ -542,13 +540,9 @@ header("Referrer-Policy: strict-origin-when-cross-origin");
         var params = new URLSearchParams(window.location.search);
         var hasFavs = params.get("favs")!==null;
         if(hasFavs) {
-            var path = "favs.php?favs=" + params.get("favs");
-            // if(path.indexOf("favs/favs/")>=0) path = path.substr("favs/".length-1);
-            // if(path.indexOf(".php")===-1) path += ".php";
-            // if(path.indexOf("favs.php")>=0) path = "favs.php";
-            $("#favs").attr("src", path);
+            var path = "favs.php?v=22&favs=" + params.get("favs");
         } else {
-            var path = "favs.php";
+            var path = "favs.php?v=22";
         }
 
 

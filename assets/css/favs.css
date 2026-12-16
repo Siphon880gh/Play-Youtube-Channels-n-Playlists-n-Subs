@@ -388,6 +388,12 @@ a:visited {
     background: rgba(188, 35, 46, 0.08);
 }
 
+.playlist-filter-field {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+}
+
 .playlist-filter {
     min-width: 210px;
     height: 38px;
@@ -400,9 +406,42 @@ a:visited {
     outline: none;
 }
 
+.playlist-filter-field.is-shareable .playlist-filter {
+    padding-right: 36px;
+}
+
 .playlist-filter:focus {
     border-color: rgba(188, 35, 46, 0.42);
     box-shadow: 0 0 0 3px rgba(188, 35, 46, 0.08);
+}
+
+.filter-share {
+    position: absolute;
+    right: 5px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: #8e1823;
+    cursor: pointer;
+}
+
+.filter-share[hidden] {
+    display: none;
+}
+
+.filter-share:hover {
+    background: rgba(188, 35, 46, 0.08);
+}
+
+.filter-share:focus-visible {
+    outline: 2px solid rgba(188, 35, 46, 0.45);
+    outline-offset: 2px;
 }
 
 .playlists-target {
@@ -565,6 +604,7 @@ a.not-link {
         padding: 12px;
     }
 
+    .playlist-filter-field,
     .playlist-filter {
         min-width: 0;
         width: 100%;
