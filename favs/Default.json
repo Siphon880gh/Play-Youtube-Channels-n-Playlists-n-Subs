@@ -1,1079 +1,3197 @@
 [
-    { "theme": "youtube-red" },
-    { "shortcuts": [
-        { "heading": "Mental State", "rows": [
-        [
+  { "theme": "youtube-red" },
+  {
+    "shortcuts": [
+      {
+        "heading": "Mental State",
+        "rows": [
+          [
             { "label": "Mood OR NLP" },
             { "label": "NLP" },
             { "label": "Sleep" }
-        ],
-        [
+          ],
+          [{ "label": "ADHD-Stationary" }, { "label": "ADHD-Moving" }],
+          [
             { "label": "👀", "plain": true },
             { "label": "👁️", "plain": true },
             { "label": "👂", "plain": true },
             { "label": "❤️", "plain": true }
+          ]
         ]
-        ] },
-        { "label": "Comedy/Wake", "filter": "Comedy" },
-        { "label": "Travel" },
-        { "heading": "Popculture", "rows": [
-        [
-            { "label": "News" },
-            { "label": "Opinion" }
-        ],
-        [
-            { "label": "Marvel" },
-            { "label": "Zelda" },
-            { "label": "Consp" }
-        ],
-        [
-            { "label": "Review" },
-            { "label": "Trailer" }
+      },
+      {
+        "heading": "Entertainment",
+        "rows": [
+            [
+            { "label": "Comedy/Wake", "filter": "Comedy" },
+            { "label": "Travel" }
+            ]
         ]
-        ] }
-    ] },
-    { "group": "Mood" },
-    { "id": "PLzg85AHZsA6YMUlYeIxM80Qm_wM1UbZda", "name": "[Mood/Concentration] Environment Busy (Shuffle)" },
-    { "id": "PLzg85AHZsA6ZI6491YhRAMIniGZvY_yxW", "name": "[Mood/Concentration] Studying music (Shuffle)" },
-    { "id": "PLzg85AHZsA6aMazn2DAMV-mscaVPONISA", "name": "[Mood/Concentration] Coding music (Shuffle)" },
-    { "id": "PLzg85AHZsA6Z3jwM_jYHoi40AMhPUeU7_", "name": "[Mood/Concentration] Intense (Shuffle)" },
-    { "id": "PLzg85AHZsA6Z0dmqF0A8LxVf1ojZZwfUm", "name": "[Mood/Concentration] Keep the beat going (Shuffle)" },
-    { "id": "PLzg85AHZsA6Zj3uvxiCgaiQH_ZqEuMZCz", "name": "[Mood/Concentration] Coffee Shop Chill Playlist (Aka Starbucks Music) (Shuffle)" },
-    { "id": "PLzg85AHZsA6ZTv128rwSO691EMOVsOih1", "name": "[Mood/Concentration] Time-Lapsed Background Music (Shuffle)" },
-    { "id": "UUYNGYQiB3tvOv8uza8cAjJQ", "name": "[Mood/Music] Aluna George (Shuffle)" },
-    { "id": "UU5-gWZXAQqSGVfPHkA7NRiQ", "name": "[Mood/Music] Bebe Rexha (Shuffle)" },
-    { "id": "UUiGm_E4ZwYSHV3bcW1pnSeQ", "name": "[Mood/Music] Billie Eilish (Shuffle)" },
-    { "id": "UU-J-KZfRV8c13fOCkhXdLiQ", "name": "[Mood/Music] Dua Lipa (Shuffle)" },
-    { "id": "PLUBfAAO0X0TfEgkI6c-nS8vcJ5UDiFnKI", "name": "[Mood/Music] Halsey (Shuffle)" },
-    { "id": "PLt76zUfZPnMqP7ac510qBnSq1UIouv8GN", "name": "[Mood/Music] Steve Aoki DJ / Ultra Music (Shuffle)" },
-    { "id": "PLI_7Mg2Z_-4JiTe-Mcr9XmxXJLQ53Pppq", "name": "[Mood/Music] New Music Videos 2026 (Shuffle)" },
-    { "id": "RD0EVVKs6DQLo", "name": "[Mood/Music/FOMA or Keep the beat] `Top Music Videos (Shuffle)" },
-    { "id": "RDAMVMNKM5BO0KmCk", "name": "[Mood/Music/FOMA or Keep the beat] `Top Music (Shuffle)" },
-    { "id": "PLzg85AHZsA6ZlifEB2fPHGt8AKBThlV1H", "name": "[Mood/Music/Lively] Concerts (Shuffle)" },
-    { "id": "UUDsYDtM5BNXz-6OzZlad4ew", "name": "[Mood/Music/Video-Mashup] Lana Del Rey 1 (Shuffle)" },
-    { "id": "UUpqUuir75c-fuyvpMvyxbqQ", "name": "[Mood/Music/Video-Mashup] Lana Del Rey 2 (Shuffle)" },
-    { "id": "UUTnnt5H-yzh-UJ9ZNbC6gtg", "name": "[Mood/Music/Videogames/Zelda] Hero's Journey (Shuffle)" },
-    { "id": "PLzg85AHZsA6bv5Htvma3uonfFSrCoxjSz", "name": "[Mood/Nostalgia] Nostalgia (Shuffle)" },
-    { "id": "PLAs1Kha_R9dLUSxTSb4wLHen4MAQDRIZ_", "name": "[Mood/Nostalgia] Zelda OoT (Shuffle)" },
-    { "id": "UUynijyjqY-u6z8_sGKgCErg", "name": "[Mood/Fun/Medieval-Remix] Beedle The Bardcore (Shuffle)" },
-    { "id": "UUtABl8Nh40_duYywblorlng", "name": "[Mood/Fun/Medieval-Remix] Cornelius Link (Shuffle)" },
-    { "id": "UUoHADl4OyR5P7qaDNst28nQ", "name": "[Mood/Fun/Medieval-Remix] Constantine Bard (Shuffle)" },
-    { "id": "UUOVcAiUMS7RZ6RVUcrwAYXA", "name": "[Mood/Oldies] Nemo's Dreamscapes (Shuffle)" },
-    { "id": "UU4lp9Emg1ci8eo2eDkB-Tag", "name": "[Mood/<b>Relaxed</b>] Nature Relaxation Films (Shuffle)" },
-    { "id": "PLzg85AHZsA6ZDbR6QIVy46mG1LBmnTVHn", "name": "[Mood/Relaxed] Playlist (Shuffle)" },
-    { "id": "UU4738z_3cmq7Kppo7q8-6ZA", "name": "[Mood/Scenic/Adventures] Brandon Gross (Shuffle)" },
-    { "id": "UUg8VTeeN4BglqmI1_CBlABg", "name": "[Mood/Scenic/Animals] Ocean Conservation Namibia (Shuffle)" },
-    { "id": "PLhL_S0-viGyJIovS35m0Ei_CbXAqjdvOm", "name": "[Mood/Sleep] _Sleep Playlist (Shuffle)" },
-    { "id": "PLzg85AHZsA6Z8EmcIryHG8yM7_qvkFCXE", "name": "[Mood/Sleep] Boring Playlist (Shuffle)" },
-    { "id": "UUISMdsCs7nzk3spMuh7GFDA", "name": "[Mood/Sleep] The Boring Channel (Lawn cut etc) (Shuffle)" },
-    { "id": "UUubqOcCz8wzk4y-sKrqjCRQ", "name": "[Mood/Sleep] Stories from Sleepy Cat Meditations (Shuffle)" },
-    { "id": "PLzg85AHZsA6asto33Xtovd4vvnZku-UrC", "name": "[Mood/Sleep] Yawning (Shuffle)" },
-    { "id": "PLzg85AHZsA6aPadUZd7IuCaCtXEDPqQLd", "name": "[Mood/Sleep] White Noise (Shuffle)" },
-    { "id": "PLzg85AHZsA6ZR2sayII1ahKM5jiwQHTAY", "name": "[Mood/Sleep] Tips (Shuffle)" },
-    { "id": "UUIrn3pSjhCLp8xA7JXxi6Bw", "name": "[Mood/<b>Motivation</b>] MulliganBrothers Motivation (Shuffle)" },
-    { "id": "UU3gWv-0A3qEeFBJESlsJa0g", "name": "[Mood/Motivation] HES Motivation (Shuffle)" },
-    { "id": "UUrTlvJkxo5LmCvwz8k3aXLA", "name": "[Mood/Motivation/Workout] Beast Motivation (Shuffle)" },
-    { "id": "UUNMJLu39B4DPjSM_USGYTUw", "name": "[Mood/Motivation/Workout] Alpha Motivation (Shuffle)" },
-    { "group": "House Hearings" },
-    { "id": "UUuwpe69VxVzy4maI6ymmm6A", "name": "[House Hearings] 👂 House Oversight Hearings (Passive noise)" },
-    { "id": "PLMZ-tyaRIY2Me-okDj0xNSLGp2VlYAbvt", "name": "[House Hearings] 👂 House Oversight Hearings 2025 (Passive noise)" },
-    { "id": "PLO_s2r_BcxYP8xG4vNxutKN3koV_2BdAL", "name": "[House Hearings] 👂 House Hearings 2025 (Passive noise)" },
-    { "name": "[House Hearings] 👂 House Oversight Hearings in 2026 (Manual) (Passive noise)", "open": "https://www.youtube.com/results?search_query=House+Oversight+Hearings&sp=EgIYAg%253D%253D", "instructions": "There is no 2026 playlist yet, so a YouTube search for House Oversight Hearings (videos over 20 minutes) is open in a new tab. Play a 2026 hearing there as background audio. To play that channel’s uploads here instead, copy the channel URL, paste it into Playlist ID and press Run." },
-    { "group": "Practice" },
-    { "section": "NLP" },
-    { "id": "PLzg85AHZsA6ZywR0RV2Qb_Ioycr0Kt3Ri", "name": "NLP (Shuffle)" },
-    { "id": "PLzg85AHZsA6YrbdijnTJb2RkdNj4sq1P9", "name": "NLP New Me" },
-    { "id": "PLzg85AHZsA6aAzWkA7T8haO2Xgm6-AN2a", "name": "NLP Appreciation (Shuffle)" },
-    { "id": "PLzg85AHZsA6YhmNUgr5q88EhI44COyPO1", "name": "NLP Motivation (Shuffle)" },
-    { "id": "PLzg85AHZsA6YX5IsEVSBfIcn77PwoNGAj", "name": "NLP Release (Shuffle)" },
-    { "id": "PLzg85AHZsA6bHNkRFFCfQ1b8niel-59P1", "name": "NLP Tactile push (Shuffle)" },
-    { "id": "PLzg85AHZsA6aIplM6VEtNHYPzwJjpHxFZ", "name": "NLP Do music (Shuffle)" },
-    { "id": "PLzg85AHZsA6YeKXI8J1YX7CcQFk0zMPmr", "name": "NLP Gf (Shuffle)" },
-    { "id": "PLzg85AHZsA6bqXyObhmpKsHwvjx7fI6Ot", "name": "NLP Gym (Shuffle)" },
-    { "id": "PLzg85AHZsA6YxeSrIsUii7t2KY7VkJkYz", "name": "NLP Fit Pvt (Shuffle)" },
-    { "id": "PLzg85AHZsA6ai6VNbkZKw8jfTa31lInCA", "name": "NLP Talk well (Shuffle)" },
-    { "section": "Loopable Learning" },
-    { "name": "_Loopable passive learning____________________________________" },
-    { "name": "_Squeezing in as background noise, and to play before bed__________" },
-    { "id": "PLzg85AHZsA6Y4k5I0lYuyS_NF0TNdzRTA", "name": "Loopable Learning 1 - Z (Shuffle)" },
-    { "id": "PLzg85AHZsA6aXH61WJxmySOrXThJsul6p", "name": "Loopable Learning 2 - JD (Shuffle)" },
-    { "id": "PLzg85AHZsA6azjyOhIGDW7xorhjAnuE-0", "name": "Loopable Learning 3 - DH (Shuffle)" },
-    { "id": "PLzg85AHZsA6ZgE9P4rUv79hv6aEk4xgzp", "name": "Loopable Learning 4 - DRP (Shuffle)" },
-    { "id": "PLzg85AHZsA6bmygq4JphSVOeGW3fm6kYz", "name": "Loopable Learning 5 - DPP (Shuffle)" },
-    { "group": "Comedy" },
-    { "id": "UUqp9YsX6sR7i93CY4yGsAow", "name": "[Comedy] Animated (Comedy Central)" },
-    { "id": "UUu4X846OSea5YU6S8fIpy1A", "name": "[Comedy] BigDawsTV" },
-    { "id": "UU8OJagbECdNfwOpAxHPxSgg", "name": "[Comedy] Cassady Campbell" },
-    { "id": "UUcoDpbA4c9HQY0AjKHSlKLg", "name": "[Comedy] Cer Spence" },
-    { "id": "UUPHeAtHSXnymNh8b_Kkj2rw", "name": "[Comedy] Cherdleys" },
-    { "id": "UUR0VLWitB2xM4q7tjkoJUPw", "name": "[Comedy] Creations Ross" },
-    { "id": "UUGAY8t6KCq0tXyBFfjXeHZw", "name": "[Comedy] Ed Bassmaster" },
-    { "id": "UU-sm0NsZ5p_q4xGlE--tHuA", "name": "[Comedy] Eric Kanevsky Clips (Prev channel banned)" },
-    { "id": "UUaMeP81UxZ8YVsREVS1aBHA", "name": "[Comedy] Everything Pokelawls" },
-    { "id": "UU4PooiX37Pld1T8J5SYT-SQ", "name": "[Comedy] Good Mythical Morning" },
-    { "id": "UUCIVKWTfWQXrSPdIxnNlZ4Q", "name": "[Comedy] Jon Bravo" },
-    { "id": "UUpsSadsgX_Qk9i6i_bJoUwQ", "name": "[Comedy] Just For Laughs Gags" },
-    { "id": "UU7_YxT-KID8kRbqZo7MyscQ", "name": "[Comedy] Markiplier" },
-    { "id": "UUX6OQ3DkcsbYNE6H8uQQuVA", "name": "[Comedy] MrBeast" },
-    { "id": "UUdcUmdOxMrhRjKMw-BX19AA", "name": "[Comedy] Niko Omilana" },
-    { "id": "UUeE3lj6pLX_gCd0Yvns517Q", "name": "[Comedy] Ozzy Man Reviews" },
-    { "id": "UU6xZdbLoWpE07omW0xvBOBw", "name": "[Comedy] Professor Lando" },
-    { "id": "UUWGmhDFi3fB5DA1nuVRsPIQ", "name": "[Comedy] Reactistan" },
-    { "id": "UUqYlcD2MurA9YWe7D911w7A", "name": "[Comedy] Ross Smith aka Crazy Grandma" },
-    { "id": "UUhQvODKsbmt-A8bgLauCMqA", "name": "[Comedy] Steezy Kane" },
-    { "id": "UUJv5T2W-D3K3fYO0prgv5uw", "name": "[Comedy] Steven Schapiro" },
-    { "id": "UU55JghDUfUatuLc1wp4uGoA", "name": "[Comedy] SteveWillDoIt" },
-    { "id": "UUSrnmu3W6YXWU_85DKT5arg", "name": "[Comedy] ThatWasEpic" },
-    { "id": "UUtfHXfx7Gz-drag8I67PTFQ", "name": "[Comedy] TheButtingHeads" },
-    { "id": "UUvkdpLN1agXoiRWEWTtXqjw", "name": "[Comedy] TopNotch Idiots" },
-    { "id": "UUYF1kiTFCcYPqGTqXKt3JJg", "name": "[Comedy] Papa Meat" },
-    { "id": "UUfBLdldyxStkLfACw2Zqoaw", "name": "[Comedy] Matthew McCleskey" },
-    { "id": "UUWBWgCD4oAqT3hUeq40SCUw", "name": "[Comedy] Sambucha" },
-    { "id": "UUsiqlKIUDHZJVG4smMvhF4w", "name": "[Comedy] N3ON" },
-    { "id": "UUeSBBbpfoHUe_ebif4p1D9A", "name": "[Comedy] Bonnie" },
-    { "id": "UU-Y6B7OAvwq7EeTR_FZeZyg", "name": "[Comedy] Brady Shepherd" },
-    { "id": "UUInnDakt79ss0IWJfXcS8og", "name": "[Comedy] Frankie LaPenna Vlogs" },
-    { "id": "UUY4xpHkk6y-cBmdjWzwPANg", "name": "[Comedy] Eugene DingleBerry" },
-    { "id": "UUbaGn5VkOVlcRgIWAHcrJKA", "name": "[Comedy/Game Shows] Cut" },
-    { "id": "UUWb0O7gdabdhZd62xiHTp0Q", "name": "[Comedy/Game Shows] David Alvareeezy" },
-    { "id": "UUEEYC7-n3iCQSyZBAZOmpEg", "name": "[Comedy/Game Shows] OG Crew" },
-    { "id": "UU6IMI_my_euYVZBDTF7X1-Q", "name": "[Comedy/Game Shows] Channel 4.0" },
-    { "id": "UUJjSDX-jUChzOEyok9XYRJQ", "name": "[Comedy/Game Shows] Jubilee" },
-    { "id": "UUY7jEIXpO4lYuRgKpreL0WQ", "name": "[Comedy/Game Shows] The Last Talk Show" },
-    { "id": "UUP8dEm4e63fY8rG-cQXgo7A", "name": "[Comedy/Game Shows] UDY (Loyalty Tests)" },
-    { "id": "UUOYXMJcUXo58HmJN1vuzKUA", "name": "[Comedy/Game Shows] JOE UK" },
-    { "id": "UUP0_k4INXrwPS6HhIyYqsTg", "name": "[Comedy/Asian] Steven He" },
-    { "id": "UUutXfzLC5wrV3SInT_tdY0w", "name": "[Comedy/Asian] Wong Fu Productions" },
-    { "id": "UUfPhyExfcaqJBKc3HO3cNBw", "name": "[Comedy/Asian] JustKiddingNews" },
-    { "id": "UUpMNRVfCv9B_MdfJe6ij9Aw", "name": "[Comedy/Clips] Ghrey" },
-    { "id": "UUizbjdVRrT_lw85kV7iRUAQ", "name": "[Comedy/Clips] Twitch Lulz" },
-    { "id": "UUReyCcM-8JXsstlj89R8kGQ", "name": "[Comedy/Clips] Viral Monkey (Try not to laugh / WOW compilations)" },
-    { "id": "UUxOGHW-aqciBe5Wjq8ltzOg", "name": "[Comedy/Prankcalls] Ownage Pranks" },
-    { "id": "UU7zsxKqd5MicTf4VhS9Y74g", "name": "[Comedy & Opinion] Kurtis Conner" },
-    { "id": "UUNbphYSpy5vF1sGHB-RSmlQ", "name": "[Behind-the-scenes/Comedy] Full Send (Nelk's MTVJesse)" },
-    { "group": "Crimes" },
-    { "id": "UUhaEeYV0iibwFqrmFYTweVA", "name": "[Police Cams] Real World Police" },
-    { "id": "UUjnYCUIym8wNRjLtZCc6gNg", "name": "[Police Cams] Dr Insanity" },
-    { "id": "UUfgNymyIyBieok94LRXPO1A", "name": "[Police Cams] Johnth Smith" },
-    { "id": "UUW8Oog9pSV5i4pC4aEB50dw", "name": "[Police Cams] Police Watch" },
-    { "id": "UUgG28RTH48Imf8feEUycW8A", "name": "[Police Cams] MrBroken" },
-    { "id": "UUCKkuXux09y-TCg-BQxCjNA", "name": "[Police Cams] Code Blue Cam" },
-    { "id": "UUhf3UCRLbu6n16wmqtKhs3w", "name": "[Police Cams] Midwest Crime" },
-    { "id": "UUXmXcIYh5T29nmWKAZiEc6g", "name": "[Police Cams] Crime Chronicles" },
-    { "id": "UU_0osV_nf2b0sIbm4Wiw4RQ", "name": "[Scammers] IRLrosie" },
-    { "id": "UUBNG0osIBAprVcZZ3ic84vw", "name": "[Scammers] Jim Browning" },
-    { "id": "UUca2961Ton2js_f9IDXK9Wg", "name": "[Scammers] Trilogy Media" },
-    { "id": "UUm22FAXZMw1BaWeFszZxUKw", "name": "[Scammers] Kitboga" },
-    { "id": "UUC9EjyMN_hx5NdctLBx5X7w", "name": "[Scammers] Scammer Payback" },
-    { "id": "UU08wjDF9zjJuU8Y6cEG2pHA", "name": "[Scammers] mrwn" },
-    { "id": "UU31msahuXK0g6Keb27d1wog", "name": "[Scammers] NanoBaiter" },
-    { "id": "UUFQMnBA3CS502aghlcr0_aw", "name": "[Fraud] Coffeezilla" },
-    { "id": "UUFgSizoPkSkkldoDslZUaYQ", "name": "[Legal Cases] Nancy Grace" },
-    { "id": "UUcQK1hgC7ZNy8VIzi_xJ_Ng", "name": "[Legal Cases] PopCrimeTV with Lauren Conlin" },
-    { "id": "UUz8K1occVvDTYDfFo7N5EZw", "name": "[Legal Cases] Law&Crime Network" },
-    { "id": "UUXONTfGmLC7ltFgLAlHs24g", "name": "[Legal Cases] Ty Notts" },
-    { "id": "UUpa-Zb0ZcQjTCPP1Dx_1M8Q", "name": "[Legal Cases] LegalEagle" },
-    { "id": "UUrzUinriFHFAja2qZI_EyVw", "name": "[Legal Cases] Ed Hones" },
-    { "id": "UURT5u7WaTrJVD_tdRpQIs5A", "name": "[Body Language] The Behavioral Arts" },
-    { "group": "Lifestyle" },
-    { "id": "UUU1iJ2ChGwaNLvBjip0p2Ag", "name": "[Lifestyle] Christian Guzman" },
-    { "id": "UURZAa0ay5dZT71_efD-YlOg", "name": "[Lifestyle] Maxx Chewning" },
-    { "id": "UU-vx7fOzDy5WL97MgSuJxXg", "name": "[Lifestyle] Henry Poston" },
-    { "id": "UUS6g_XbTbtngBmZxpydB5cQ", "name": "[Lifestyle] wenevergetyounger" },
-    { "id": "UUSevLAUXhhOm9dm_4SP0PYg", "name": "[Lifestyle] Christian Caniff" },
-    { "id": "UUmRfQHc3U4fV1-i8Ry1HmtA", "name": "[Lifestyle] Real Men Real Style" },
-    { "id": "UUcUZdQBi7LNeqEFbRcpRG5w", "name": "[Lifestyle] Shahana Nunez, The Panamanian Mami" },
-    { "id": "UUCrnYNYfnXgoW-29VZ-yg0w", "name": "[Lifestyle] Aaron Ramirez" },
-    { "id": "UU2yE3ZkgDtsIlZqItwjiy0g", "name": "[Lifestyle/Beauty] Nikotine Beauty" },
-    { "id": "UU4UmKCcnP0JbGPGrVxn8IPA", "name": "[Lifestyle/Beauty] Chris Gibson" },
-    { "id": "UUW2QsWLZbChE9Y33k8vAELQ", "name": "[Lifestyle/Witch] Rue the Witch" },
-    { "id": "UUEjIjshJ8bvvCkGNk0pkYcA", "name": "[Lifestyle/Comedy] Jesse James West (Noelle)" },
-    { "id": "UUkhxWF5CTMUgxneqAFP96LQ", "name": "[Lifestyle/Comedy] ❤️ Nelk" },
-    { "id": "UU6IijBsVf2PlWo_uq6P9wQw", "name": "[Lifestyle/Comedy] Gloom" },
-    { "id": "UU7aE5B-ZFEAoumyj6FaJ7lg", "name": "[Lifestyle/Comedy/Fitness] ❤️ Bradley Martyn (Nelk)" },
-    { "id": "UUWTQG2aMDYKGDqYEGqJb1FA", "name": "[Lifestyle/Comedy/Fitness] Life of Bradley Martyn (Nelk)" },
-    { "id": "UUzGLDaTu81nJDtWK10MniGg", "name": "[Lifestyle/Fitness] Mike Thurston" },
-    { "id": "UUVxro7WTQjdSglssa4dWiCw", "name": "[Lifestyle/Fitness] Noelle Leyva" },
-    { "id": "UUSt7m67E9O8xONdHsNIy39A", "name": "[Lifestyle/Fitness/Opinion] Bradley Martyn's Raw Talk (Nelk)" },
-    { "id": "UUtQEjfEFzba37ozoXK40r3w", "name": "[Lifestyle/Relationships] How to Beast" },
-    { "id": "UUSw4GdHGBf4usbvuXa9652A", "name": "[Lifestyle/Programmer] Marsela" },
-    { "id": "UU4xKdmAXFh4ACyhpiQ_3qBw", "name": "[Lifestyle/Programmer] TechLead" },
-    { "id": "UUelp2mfpa0fors7HePAodoA", "name": "[Lifestyle/Programmer] Jean Lee (ex-Meta, AI/CS careers)" },
-    { "id": "UUCIFp-Se_xjfYc94H04oK7Q", "name": "[Lifestyle/Programmer] Brian Ruiz" },
-    { "id": "UUCSAXVRpbWa_0dt75XTOerw", "name": "[Lifestyle/Events] The Art Mann Channel" },
-    { "id": "UUZetDLJfNLj3IkCASS0pIYA", "name": "[Lifestyle/Japan Walks] JAPAN WALKING" },
-    { "id": "UUHWbZM3BIGgZksvXegx_h3w", "name": "[Lifestyle/Luxury] Enes Yilmazer" },
-    { "id": "UULYrUmw0L_bjFeQCvWuiijg", "name": "[Lifestyle/Luxury] The Luxury Home Show" },
-    { "id": "UUq4mE1hPONE76rbGeRJQbfA", "name": "[Lifestyle/Luxury] Mo Vibes" },
-    { "id": "UU_RTbuujg9jK1VkVyZzyOcA", "name": "[Lifestyle/Luxury] Brez" },
-    { "id": "UUZyCposXwcyopaACep44maQ", "name": "[Lifestyle/Luxury] Alex Costa" },
-    { "id": "UUG98giOsUxIlXV0rNUhxLew", "name": "[Lifestyle/Luxury] Ryan Serhant" },
-    { "id": "UUp6IuTXWRkW2bCR-suMUHCg", "name": "[Animals/Rescue and Pet] Brandon McMillan" },
-    { "id": "PLzg85AHZsA6ZXhcZqs8TbmuY50qDV7xK7", "name": "[Animals/Pets] Playlist" },
-    { "id": "UU9avFXTdbSo5ATvzTRnAVFg", "name": "[Asian Community/Lifestyle] ❤️ Fung Bros" },
-    { "id": "UUjbUKFFbH0JYU94ONGDeM-A", "name": "[Asian Community/Lifestyle] Lit Nomad" },
-    { "id": "UUzMloFOYU9p0U6f-H4Q09RQ", "name": "[Asian Community/Lifestyle] Timothy Hu" },
-    { "id": "UUnJMxPKyz6nj7qoMwY0LkSw", "name": "[Asian Community/Lifestyle] Edvasian" },
-    { "id": "UULHs82CUh_zv1lga4QZJptA", "name": "[Asian Community/Lifestyle] khagan rose" },
-    { "id": "UUt8OnQ7ztuLrPrehlj8ZuuQ", "name": "[Asian Community/Lifestyle] David So" },
-    { "id": "UUZfsrIV68Oegr5bJgAMLBDA", "name": "[Asian Community/Lifestyle] HuffPost" },
-    { "id": "UUAPUSRdDWx_QvdC1chMSziA", "name": "[Asian Community/Lifestyle] Hans Why" },
-    { "group": "Curiosity" },
-    { "id": "UU4vaByCdTGINTTHez2B-vdQ", "name": "[Curiosity/reddit] 👂 Ask Planet" },
-    { "id": "UU5twPj046X2ab0MNJiADnJA", "name": "[Curiosity/reddit] 👂 My Life on Reddit" },
-    { "id": "UUHS7hIC7dYmul82KJ9p57Dw", "name": "[Curiosity/reddit] 👂 Panda Reddit" },
-    { "id": "UUTUJrMRaPvlaqkQ6YpVM08w", "name": "[Curiosity/reddit] 👂 Radio TTS" },
-    { "id": "UUMKvJ1qZWQfrO6t6inUGYPQ", "name": "[Curiosity/reddit] 👂 Reddit & Chill" },
-    { "id": "UUBkiU4KW2amn5lI480LASgQ", "name": "[Curiosity/reddit] 👂 Reddit Aliens (Paranormal)" },
-    { "id": "UU2sabBFKKPFcz8tg0lZwzvg", "name": "[Curiosity/reddit] 👂 Reddit on Tap" },
-    { "id": "UUgSmBJD9imASmJRleycTCwQ", "name": "[Curiosity/reddit] 👂 Sir Reddit" },
-    { "id": "UUegtkvhLG9XYzWfRR99ateQ", "name": "[Curiosity/reddit] 👂 Updoot Everything" },
-    { "id": "UUEqKKebvZbAQoD3NRIn4jaQ", "name": "[Curiosity/reddit] 👂 Updoot Studios" },
-    { "id": "UUmOv6mUj7ubA4BIDHM1N1_Q", "name": "[Curiosity/reddit] Reddit Report" },
-    { "id": "UUqYPhGiB9tkShZorfgcL2lA", "name": "[Curiosity/topics] 👂 What I've Learned" },
-    { "id": "UUj57zIDx82Os1b2P7gk9vPA", "name": "[Curiosity/topics] 👂 HOVRAX" },
-    { "id": "UUYwOOHF1BZ_hqPVnLnrT_fw", "name": "[Curiosity/topics] 👂 Chill Dude Explains" },
-    { "id": "UUytgnJE6TrzTTq19GYCOyTg", "name": "[Curiosity/topics] Tyler Blanchard" },
-    { "id": "UURlICXvO4XR4HMeEB9JjDlA", "name": "[Curiosity/topics] Thoughty2" },
-    { "id": "UU4gHARRmw40kcLZgINlTK_g", "name": "[Curiosity/topics] Religion Camp" },
-    { "id": "UUIl5POJSql5EWQcd5NZYnsA", "name": "[Curiosity/topics] A Brush with Bekah" },
-    { "id": "UUfdNM3NAhaBOXCafH7krzrA", "name": "[Curiosity/topics] The Infographics Show" },
-    { "id": "UUP6H39ffiKmAS8Mhxb5gUmg", "name": "[Curiosity/topics] Qual é a diferença?" },
-    { "section": "Reacts-Paranormal/Conspiracies" },
-    { "name": "_Entertaining reacts to supernatural/conspiracy clips____________________________________" },
-    { "id": "UUUrvQ_4fw01WfWWK-E2KLlA", "name": "[Reacts-Paranormal/Conspiracies] 👁️ Modtricca" },
-    { "id": "UUVrikCMPVFjroP446nGcRIw", "name": "[Reacts-Paranormal/Conspiracies] 👁️ IamQueHeff" },
-    { "id": "UUEcIpwumZcJuOjeyekslyug", "name": "[Reacts-Paranormal/Conspiracies] 👁️ TheLuxeFamily" },
-    { "id": "UU-ocTFTWBWI0b-wjYoCKuPg", "name": "[Reacts-Paranormal/Conspiracies] 👁️ Wright7x" },
-    { "id": "PLA7FAKanVMj6VVV23eTntG03VQcmpORxt", "name": "[Reacts-Paranormal/Conspiracies] 👁️ Perkyy" },
-    { "id": "UURXd0B_X2qo2tK-t1IvVaMQ", "name": "[Reacts-Paranormal/Conspiracies] 👁️ Eye_Trek" },
-    { "id": "UUiTMIiGJ0ZEIQB1JWU02IFQ", "name": "[Reacts-Paranormal/Conspiracies] 👁️ Dre_OG_Reacts" },
-    { "id": "UUb2h-vtXFd5I-g8TFyOTXRA", "name": "[Reacts-Paranormal/Conspiracies] 👁️ ArtOfKickz (More Talkative)" },
-    { "id": "UUnFU6GUUHHP08aztI4JHUvQ", "name": "[Reacts-Paranormal/Conspiracies] 👁️ VizzGitt" },
-    { "id": "UUO9GsAnlLJquoX2gnK_9pzw", "name": "[Reacts-Paranormal/Conspiracies] 👁️ LucidRob (More Talkative)" },
-    { "id": "UUA5OG8CrsXlh5MQdolEbl1g", "name": "[Reacts-Paranormal/Conspiracies] 👀 Jaymez (More Talkative, More Long-Form)" },
-    { "id": "UUMEF8M-wGzwUIjqIR3GBSrQ", "name": "[Reacts-Paranormal/Conspiracies] 👁️ DM React" },
-    { "id": "UUZwG3qnY1cEWtqsDc2U6gxg", "name": "[Reacts-Paranormal/Conspiracies] 👁️ Fittie" },
-    { "id": "UUyri0rW1804x42FrnmJrI7Q", "name": "[Reacts-Paranormal/Conspiracies] 👁️ Vandal Thawne" },
-    { "id": "UU--ZWWjLSOfuiatUrdr8lSA", "name": "[Reacts-Paranormal/Conspiracies] 👁️ UNREAL REALITY (More Talkative, Intermittently Portrait)" },
-    { "id": "UUJ_FBrgbDJ4ehGmGW8ZTiqA", "name": "[Reacts-Paranormal/Conspiracies] 👁️ NiTris Tv" },
-    { "id": "UUEHSxkYx7WTdqkUpD9YOufA", "name": "[Conspiracy] MrLetGo" },
-    { "id": "UUx9wBvigx4-mEyjt3Y0M4Eg", "name": "[Conspiracy] Michelle Platti" },
-    { "id": "PLzLczalZstCgTWF5zCrviC7I5gbdyUvtY", "name": "[Conspiracy] Shattered Paradise" },
-    { "id": "UU6c6Ocvzfn4t_7R4JsbCF6A", "name": "[Conspiracy] ItsWeirdTime" },
-    { "id": "UURFF8xw5dg9mL4r5ryFOtKw", "name": "[Conspiracy] Jumpers Jump (Podcast)" },
-    { "id": "UULkC7MXQLYL2Z7w7HExNiwA", "name": "[Conspiracy] Curtis Akeem" },
-    { "id": "UUREm6JgmCNRisDaOGNNKmNw", "name": "[Conspiracy] Hustl" },
-    { "id": "UURBxiybrJl5YYJDJuKVVCsg", "name": "[Conspiracy] The Truth IS" },
-    { "id": "UUfeSDYrdwKD3Wf9JZhJvgRw", "name": "[Conspiracy] JW Tv" },
-    { "id": "UUgiZs0J_0KaxmdccCUJuYdg", "name": "[Conspiracy/Compilations] SKizzle" },
-    { "id": "UUI3u_6Sjlk0Hsbidtphk1ZA", "name": "[Conspiracy/Compilations] Nightgod333 (Secrets Revealed)" },
-    { "id": "UUMlpLi-5fyGOy8IsD8SJi-w", "name": "[Conspiracy/Compilations] cloutville" },
-    { "id": "UU97dm9B9hxIgtX3YavOhQAA", "name": "[Conspiracy/Compilations] Best of Awaken Zone" },
-    { "name": "_Note: Mainstream News, Conspiracy Theories that left/right-leaning, or News that are religious/faith-based go in the News and Biases collection in order to help judge the information_" },
-    { "group": "Animated History" },
-    { "id": "UUINIK8ixul-otZPR36ud80w", "name": "[Animated History] American Afterimage" },
-    { "id": "UUIdk7SzRoTyZp57HP0yN2zg", "name": "[Animated History] TortureArchive" },
-    { "id": "UUAViD7PWlMm12zJJaYEfIcQ", "name": "[Animated History] Medieval Archives" },
-    { "id": "UU714PX-D_8k8UuN2q7fVU1Q", "name": "[Animated History] ANIMATED LIFE LINES" },
-    { "id": "UUicVSNyM7PMXEzdoAsTB02w", "name": "[Animated History] Chat History" },
-    { "id": "UUXI2sj5kaCfMCkYcGk1m44A", "name": "[Animated History] Serious History" },
-    { "id": "UU4GYgpgZzfMhYr9y6rs5O6Q", "name": "[Animated History] Trust Me Bro" },
-    { "id": "UUI_V1m6_qLJi4D4R-vJ_biQ", "name": "[Animated History] StickAndTellTV" },
-    { "id": "UUoZd78hRUdxxsuGiABuHF_A", "name": "[Animated History] Historically" },
-    { "id": "UU2TsKs8KgTLPZf5d0hcJcGQ", "name": "[Animated History] Chat History Compilations" },
-    { "id": "UUEK374Y8TMu2DjHk0Pu4yog", "name": "[Animated History] StickTory" },
-    { "id": "UU96yqt8xjtShTpgdoIo0Lqg", "name": "[Animated History] Lost Legacy" },
-    { "id": "UUlUGqlzxWYha1H1wzNStNNw", "name": "[Animated History] World Explainer" },
-    { "id": "UUGR-f4ZqHWxRx3AL_bUWv1w", "name": "[Animated History] Crappy Crowns" },
-    { "id": "UUP90-2FKM7qiJ-c2XAFz8hQ", "name": "[Animated History] Grim History" },
-    { "id": "UU0aVJ5Nj2Od5xyT-SktMVcA", "name": "[Animated History] Mr. Mythology" },
-    { "id": "UU34vHh_He92j6--daE2GcLQ", "name": "[Animated History] GenuinelyInterestingYT" },
-    { "id": "UU0nIUcf576Fded0xNNkAjkQ", "name": "[Animated History] Forgotten Stories Ancient World" },
-    { "id": "UUy9ljym76kfahuDrQ0-yKnQ", "name": "[Animated History] Eli" },
-    { "id": "UUgAJ0oe5dV0XDVSZDWOMgBw", "name": "[Animated History] HerStory Untold" },
-    { "id": "UUTIthlYBugk6JomVc0D1DJw", "name": "[Animated History] Disowned Historian" },
-    { "id": "UUeXeKb9NzqPo2g5IOyWsijA", "name": "[Animated History] medieval time travel" },
-    { "id": "UU-yCUq1xtoxlaCEpaBxHAeA", "name": "[Animated History] Nutty History" },
-    { "id": "UUHH2vhhi45Ar3fOl7SmUvnA", "name": "[Animated History] Art Deco" },
-    { "id": "UUAGr8ZFg3DaWU6OXmDEf5dw", "name": "[Animated History] The Wicked Historian" },
-    { "id": "UU44IsKZB1CIETb6KfFncycw", "name": "[Animated History] Quiet Historians" },
-    { "id": "UUJgTBuO9fbNvgL_IS8pqtqg", "name": "[Animated History] Maximus" },
-    { "id": "UURi2h75k0cAsMin5TYxZJgw", "name": "[Animated History] Agent Flappy" },
-    { "id": "UU3ZAb7FQnO99RkT4YAUklkg", "name": "[Animated History] Crimson Historians" },
-    { "id": "UUZgPNAWn_EiWb9KJQqFAWwQ", "name": "[Animated History] The Badd Lad" },
-    { "id": "UUJU2YFZ3-2u2O9tVxAFRXvA", "name": "[Animated History] The Hollow Throne" },
-    { "id": "UU_FStSURaDad8-xo6jH1j4Q", "name": "[Animated History] Bernard" },
-    { "id": "UU53wkzZ3aXyeH9-eIgi17WA", "name": "[Animated History] Stickly" },
-    { "id": "UUe75Q_5beGo_ge64I2zXiYg", "name": "[Animated History] Nolanzo" },
-    { "id": "UUYLrj-qIepJaPKCKeI9XVKg", "name": "[Animated History] Ancestral" },
-    { "id": "UU35fL9KdO0OSC9CoQk5MLfg", "name": "[Animated History] Professor Historian" },
-    { "group": "Fictional Animations" },
-    { "id": "UUsCAWoG-SagS7aFuWT1IZPw", "name": "[Fictional Animations] Horror Shorts Party" },
-    { "id": "UUWgqgrauhCXBBvsOIomZo-w", "name": "[Fictional Animations] WHY YOU" },
-    { "id": "UUnsQ2YDZKWp-YRZh28RCoUg", "name": "[Fictional Animations] Life of W (Wojak Stories)" },
-    { "id": "UUGr3xDf5W2bh0l7o9BQB1oA", "name": "[Fictional Animations] Martin Animations" },
-    { "id": "UURrZWZ8p_Jvhjc8w2KW3EBg", "name": "[Fictional Animations] Wansee Entertainment" },
-    { "id": "UUCn62cYVpl0e_GN-yo1H9yQ", "name": "[Fictional Animations/Videogame Fanfiction] Mashed" },
-    { "id": "UUHdos0HAIEhIMqUc9L3vh1w", "name": "[Fictional Animations/Videogame Fanfiction] Dorkly" },
-    { "id": "UUlyYQ-G3BAdoqChzBne4X0w", "name": "[Fictional Animations/Videogame Fanfiction] Poki-Dexo" },
-    { "group": "Films" },
-    { "id": "PUCuKxrg0JuF64CEtV0n9kKg", "name": "[Films/Recaps] 👀 Daniel CC Movie" },
-    { "id": "UCSJsjWw-wCypnQ_FBUqIpoA", "name": "[Films/Recaps] 👀 Flix Recap" },
-    { "id": "UU_w3yPVKbPlbNMr8nwVvF3Q", "name": "[Films/Recaps] 👀 Movies in Short" },
-    { "id": "UUyXD1jAZBdZ4u0K-GLYC77Q", "name": "[Films/Recaps] 👀 Movies Recaps" },
-    { "id": "UU5NZ71oAHbXzhd-Mr1UxMNA", "name": "[Films/Recaps] 👀 Story Recapped" },
-    { "id": "UUFG_8xY4egOBkPiaNl33vEA", "name": "[Films/Recaps] 👀 Barely Enough" },
-    { "id": "UU5G9kWpdJq0bgtWSpLESDYg", "name": "[Films/Recaps] 👀 Righti_ movies (DjRakeshdsr, Shorts)" },
-    { "id": "UUgXLVCDLCJ5eXZ7QUXuSzRQ", "name": "[Films/Recaps] 👀 Dush Rush (Shorts)" },
-    { "id": "UUEmig2PwKGUmaQ9xzFWJ_xA", "name": "[Films/Recaps/Mystery] 👀 Mystery Recapped" },
-    { "id": "UUIe1-mfFvuNJ3kx5xcU_31g", "name": "[Films/Recaps/Mystery] 👀 Mystery's Plot" },
-    { "id": "UULyYSyzhbziC26bP0hXC51Q", "name": "[Films/Recaps/Sci-Fi] 👀 Science Fiction Club" },
-    { "id": "UUy0DfsCqSX2esIsa4g6YTdQ", "name": "[Films/Recaps/Manhwa] 👀 Manhwa World" },
-    { "name": "[Films/Trailers] Rotten Tomatoes Current Month (Manual)", "open": "https://www.youtube.com/@RottenTomatoesTRAILERS/playlists", "instructions": "The channel’s Playlists page is open in a new tab. Click the playlist for the current month, copy its URL, then paste it into Playlist ID and press Run." },
-    { "id": "PLScC8g4bqD44EJnOXpEHpv3BGrq0AN_sR", "name": "[Films/Trailers] Rotten Tomatoes New Trailers This Week" },
-    { "id": "PLYNW0PN4_jrpd2rfXs5nworW7IGE6CnkR", "name": "[Films/Trailers] AMC New Movies This Week" },
-    { "id": "UUWOSgEKGpS5C026lY4Y4KGw", "name": "[Films/Trailers] FilmSpot" },
-    { "id": "UUi8e0iOVk1fEOogdfu4YgfA", "name": "[Films/Trailers] Movieclips Trailers" },
-    { "id": "UUOo_v3eVbfET7_zi2KLOP9g", "name": "[Films/Scenes] Binge Society" },
-    { "id": "UU8n-7kb2RGV7TidMWzHl7EQ", "name": "[Films/Scenes] AsianCrush" },
-    { "id": "UUwBV-eg1dAkzrdjqJfyEj0w", "name": "[Films/Scenes] Moviegasm" },
-    { "id": "UUAkgcg5Sf2AnPhRpbownFUA", "name": "[Films/Scenes] Scene Slice" },
-    { "id": "UUVlNy7BJcdqadEE10xkdX5Q", "name": "[Films/Microdrama] CookieCan Drama" },
-    { "name": "[Films/Free Full Films] YouTube Movies - Free with ads (Manual)", "open": "https://www.youtube.com/feed/storefront?bp=ogUCKAY%3D", "instructions": "YouTube Movies’ Free with ads tab is open in a new tab. YouTube Movies has no public playlist of its free films (its uploads playlist is empty), so pick a film there." },
-    { "name": "[Films/Free Full Films] TV: Andromeda (Manual)", "open": "https://www.youtube.com/show/SC9Q5Iw_3ORi0St-GNHujM1g", "instructions": "The show page is open in a new tab. Its episodes are free with ads on YouTube, but YouTube does not let its TVSH season playlist play in the embedded player, so watch it there." },
-    { "name": "[Films/Free Full Films] TV: BeastMaster (Manual)", "open": "https://www.youtube.com/show/SCAWqxXOkhiPBeh_Mv_4xXMg", "instructions": "The show page is open in a new tab. Its episodes are free with ads on YouTube, but YouTube does not let its TVSH season playlist play in the embedded player, so watch it there." },
-    { "name": "[Films/Free Full Films] TV: 13 Nights of Elvira (Manual)", "open": "https://www.youtube.com/show/SCWHyTNKSK2L66NyCTewKUUQ", "instructions": "The show page is open in a new tab. Its episodes are free with ads on YouTube, but YouTube does not let its TVSH season playlist play in the embedded player, so watch it there." },
-    { "name": "[Films/Free Full Films] TV: The Carrie Diaries (Manual)", "open": "https://www.youtube.com/show/SCslYV5sn49eaqQajVQ4Ozlg", "instructions": "The show page is open in a new tab. Its episodes are free with ads on YouTube, but YouTube does not let its TVSH season playlist play in the embedded player, so watch it there." },
-    { "name": "[Films/Free Full Films] TV: Terminator: The Sarah Connor Chronicles (Manual)", "open": "https://www.youtube.com/show/SC6Egm7yJHYldlwiwcKLbdhQ", "instructions": "The show page is open in a new tab. Its episodes are free with ads on YouTube, but YouTube does not let its TVSH season playlist play in the embedded player, so watch it there." },
-    { "name": "[Films/Free Full Films] TV: The Outer Limits (Manual)", "open": "https://www.youtube.com/show/SCjX1txOHNDUUNYS16kKvWXw", "instructions": "The show page is open in a new tab. YouTube lists no free season playlist for this show, so check there which episodes are free." },
-    { "group": "Videogames" },
-    { "id": "UUG8zuw2qAEl7LSuzlBQFajg", "name": "[Comedy/Videogames] Reckless Comedy" },
-    { "id": "UUchBatdUMZoMfJ3rIzgV84g", "name": "[Comedy/Videogames] Viva La Dirt League" },
-    { "id": "UUc6-zj4t7dlI2q5mojh_hbA", "name": "[Comedy/Videogames] Overload" },
-    { "id": "UUn8wP2oAdHszutIE3kRa3lA", "name": "[Comedy/Videogames] Silly Sasquatch" },
-    { "id": "UUkysZsPin4y9iQHS-QYygeQ", "name": "[Opinion/Videogames] Around the Clock" },
-    { "id": "UUuJyaxv7V-HK4_qQzNK_BXQ", "name": "[Opinion/Videogames] BeatEmUps" },
-    { "id": "UUvNerWQ2d5YmFFZDkRKR09Q", "name": "[Opinion/Videogames] Chi Guy" },
-    { "id": "UU0M0rxSz3IF0CsSour1iWmw", "name": "[Opinion/Videogames] Cinemassacre aka Angry Video Game Nerd" },
-    { "id": "UUlosDr1syEuQtPCnpKu1hWA", "name": "[Opinion/Videogames] DannyDinosaur" },
-    { "id": "PLmsMGFIWAJdKj1Wlxe3vR7q7zAb7oyr8i", "name": "[Opinion/Videogames] Dorkly" },
-    { "id": "UUfAPTv1LgeEWevG8X_6PUOQ", "name": "[Opinion/Videogames] GameXplain" },
-    { "id": "UUbDM52R_HA2UweV4IcwOT_w", "name": "[Opinion/Videogames] GenerationGapGaming" },
-    { "id": "UUvBHFNnPXt_re1WSdsennJg", "name": "[Opinion/Videogames] Hungrybox" },
-    { "id": "UUtyONPsbFgoDvVIVteK1dHg", "name": "[Opinion/Videogames] Ircha Gaming" },
-    { "id": "UUPUfqC93SzLDOK2FC_c7bEQ", "name": "[Opinion/Videogames] Kevin Kenson" },
-    { "id": "UUcZ959PMwCmSG1mP1gMmDBw", "name": "[Opinion/Videogames] Mish Koz" },
-    { "id": "UUL8xjX-8RM6SY3r0yh8GqSQ", "name": "[Opinion/Videogames] Miss Click" },
-    { "id": "UUOuddH5GyBXp-_tv_ASdp_A", "name": "[Opinion/Videogames] Nick Robinson" },
-    { "id": "PLFA10AF8790C9DFCA", "name": "[Opinion/Videogames] Peanut Butter Gamer" },
-    { "id": "UUaA_u7O9dKva5V4UC_xT3KQ", "name": "[Opinion/Videogames] Realm W" },
-    { "id": "UUImU34iZhak7TN0IgNtUTdw", "name": "[Opinion/Videogames] Robo Rob Gaming" },
-    { "id": "UUHLSJx9i-muMBcIWtZ-ofpg", "name": "[Opinion/Videogames] Save Data" },
-    { "id": "UU5UYMeKfZbFYnLHzoTJB1xA", "name": "[Opinion/Videogames] Schaffrillas Productions" },
-    { "id": "UU0VVYtw21rg2cokUystu2Dw", "name": "[Opinion/Videogames] SmallAnt" },
-    { "id": "UU7s6t5KCNwRkb7U_3-E1Tpw", "name": "[Opinion/Videogames] Jake Baldino" },
-    { "id": "UU5gHnZwAiQfDh_G3aS5QSyw", "name": "[Opinion/Videogames] SnugBoy" },
-    { "id": "UUoIXnB865l9Ex9zs4OIXTdQ", "name": "[Opinion/Videogames] Spawn Wave" },
-    { "id": "UUO2ccxQAQcCZq4zgNWBwnCQ", "name": "[Opinion/Videogames] ❤️ 👂 Sunbro Nation" },
-    { "id": "UUF0SRAnWz56UBv-upYD0B5Q", "name": "[Opinion/Videogames] SwankyBox" },
-    { "id": "UU8wucBti_VxVFhUAzOLyMHw", "name": "[Opinion/Videogames] ❤️ 👂 SwitchForce" },
-    { "id": "UU_0e1271DHhRyiDIuX6B6aQ", "name": "[Opinion/Videogames] ThatGuyGlen" },
-    { "id": "UUyy7dZhgfeMMctSoo3wDXlQ", "name": "[Opinion/Videogames] Thomas Game Docs" },
-    { "id": "UUZhGswZ7B6X7VRxGh6qDvLg", "name": "[Opinion/Videogames] WesNemo" },
-    { "id": "UUyXITk1ZyctlZKKnOgipomg", "name": "[Opinion/Videogames] Luis Alamilla" },
-    { "id": "UUQeRaTukNYft1_6AZPACnog", "name": "[Opinion/Videogames] Asmongold TV" },
-    { "id": "UUMwJJL5FJFuTRT55ksbQ4GQ", "name": "[Opinion/Videogames] Asmongold Clips" },
-    { "id": "UUCgG9KExe3OEOLcHO4z1B3g", "name": "[Opinion/Videogames] FrameRater" },
-    { "id": "UUDnsSMQjZvPXp2k9-f0h92w", "name": "[Opinion/Videogames] All Out Gaming" },
-    { "id": "UUkBPDp4Dn7ugmjgYILUy37Q", "name": "[Opinion/Videogames] JCbackfire" },
-    { "id": "UUt4RLf6CSibXJcXerIZtT3w", "name": "[Opinion/Videogames] Wilson108" },
-    { "id": "UUwR6DGUqtLNJ4fwVxOE_ftg", "name": "[Opinion/Videogames] KrazyRabb1t" },
-    { "id": "UUBBJa__dFgXQgWBOI9TNxdw", "name": "[Opinion/Videogames] Professor Khury" },
-    { "id": "UUW1CGYCjfKhNLGp_Os1g_Pg", "name": "[Opinion/Videogames] Swagg" },
-    { "id": "UU4rqhyiTs7XyuODcECvuiiQ", "name": "[Opinion/Videogames/Nintendo and Comedy] Scott The Woz" },
-    { "id": "UUA5RGaQc-a8tIX_AqTTmWdw", "name": "[Opinion/Videogames/Nintendo and Etc] ❤️ 👂 RGT 85" },
-    { "id": "UUNB1aK3_F9T8Mgkr--B5YwA", "name": "[Opinion/Videogames/Nintendo and Etc] RGT Live" },
-    { "id": "UUIIPl-DSCC0prKxGGnJrdGQ", "name": "[Opinion/Videogames/Nintendo and Playthroughts] Austin John Plays" },
-    { "id": "UUp-XZhyQLcJ8X65eT1T3XyQ", "name": "[Opinion/Videogames/Nintendo] AntDude" },
-    { "id": "UU-9QiiVaViuqMhLp1XEwdxA", "name": "[Opinion/Videogames/Nintendo] Arlo" },
-    { "id": "UUl7ZXbZUCWI2Hz--OrO4bsA", "name": "[Opinion/Videogames/Nintendo] Nintendo Life" },
-    { "id": "UUc0qpQO6y4aB4IaZtLCZMXg", "name": "[Opinion/Videogames/Nintendo] Nintendo Prime" },
-    { "id": "UU0A52SI3Z0GGKQGOQNg214g", "name": "[Opinion/Videogames/Nintendo] Nintendo Prime Podcast" },
-    { "id": "UUmhLWUxwTyFJqHt4h0lSUsQ", "name": "[Opinion/Videogames/Nintendo] Player Essence" },
-    { "id": "PLc3r8OvpITM7g8LLYnufVYlSaDg54fRgO", "name": "[Opinion/Videogames/Nintendo] Wulff Den" },
-    { "id": "UU-vuyAjjilAgmvbY9rH-Qvg", "name": "[Opinion/Videogames/Nintendo] NintenDeen" },
-    { "id": "UU6esFMAIud24sYSHfHGzPhg", "name": "[Opinion/Videogames/Nintendo] Kosmic" },
-    { "id": "UUfJ2Rfswy2YklbYQyCiSo9Q", "name": "[Opinion/Videogames/Nintendo] Roru Game Studio" },
-    { "id": "UU7yMooezVAKSTHrL-pG3sWg", "name": "[Opinion/Videogames/Nintendo] MunchingOrange" },
-    { "id": "UU-YzOyNh3lucFu_mfLyNwFg", "name": "[Opinion/Videogames/Nintendo] Nin10doland" },
-    { "id": "UUmm3qhYkdW699stV_28TQpw", "name": "[Opinion/Videogames/Nintendo] Scott's Stash" },
-    { "id": "UUApc6D_HjrR10vpLc6CnvXQ", "name": "[Opinion/Videogames/Nintendo] Joeshi" },
-    { "id": "UUHJgLYD96B0g1gtJO8BI3JA", "name": "[Opinion/Videogames/Nintendo] PhillyBeatzU" },
-    { "id": "UUUHK7yJkA6w3uE-orq3HrgA", "name": "[Opinion/Videogames/Nintendo] Fundores Files" },
-    { "id": "UUNaXc9XnbKuANOaR4tNSMfg", "name": "[Opinion/Videogames/Nintendo] Upbeat Gamez" },
-    { "id": "UUvktOmcedeCvbw950wJ2hxg", "name": "[Opinion/Videogames/Nintendo] Analog Den" },
-    { "id": "UUa8qBas58rCwW64PQLYd2_g", "name": "[Opinion/Videogames/Nintendo] Clayton Morris" },
-    { "id": "UUWtXPCgzRPfvDszTmxMay9Q", "name": "[Opinion/Videogames/Nintendo] Mr. Wright Way" },
-    { "id": "UUWMZ8UwScunBu0ZYRIwPDkw", "name": "[Opinion/Videogames/Nintendo] Better Gaming (Switch Hacking)" },
-    { "id": "UUwp61vhrXzXdobn5czTFaaw", "name": "[Opinion/Videogames/Nintendo] RogersBase" },
-    { "id": "UUZm4E1R3e_JM2bnWC-5wcaA", "name": "[Opinion/Videogames/Nintendo] Jackaveli" },
-    { "id": "UU4WnO_3MJDqrkikeOgNaPPg", "name": "[Opinion/Videogames/Nintendo] Nintenduo World" },
-    { "id": "UU4It_xPxQyCpyTJshlAQSgA", "name": "[Opinion/Videogames/Zelda] 100 Percent Zelda" },
-    { "id": "UUOkE7SxzwKUII9CxfggMSIw", "name": "[Opinion/Videogames/Zelda] Commonwealth Realm" },
-    { "id": "UUU3C2fxkkG2qPiVfxZH_7tw", "name": "[Opinion/Videogames/Zelda] GameOver Jesse" },
-    { "id": "UUDgK6UKKrwcECeF-PcAd12A", "name": "[Opinion/Videogames/Zelda] MaskedNintendoBandit" },
-    { "id": "UU11w8ajLyQJiD_69AHnROqQ", "name": "[Opinion/Videogames/Zelda] Nayru" },
-    { "id": "UUftyIWbjCPJs4KSrFciMqkA", "name": "[Opinion/Videogames/Zelda] NintendoBlackCrisis" },
-    { "id": "UUQAi3Q1KiKlOERMT6Uvnsvw", "name": "[Opinion/Videogames/Zelda] Zelda Croton" },
-    { "id": "UU-ol6cvdiLjBn4FrGgvhdrA", "name": "[Opinion/Videogames/Zelda] Zelda Master" },
-    { "id": "UUudx6plmpbs5WtWvsvu-EdQ", "name": "[Opinion/Videogames/Zelda] Zelda Zeltik" },
-    { "id": "UUypIZ6o2KzW5IYO347YC16A", "name": "[Opinion/Videogames/Zelda] Zeldom" },
-    { "id": "UUSEWYlR9QZd3MLFugA_95HA", "name": "[Opinion/Videogames/Zelda] Lord Frogmire" },
-    { "id": "UUvA9RiP4JwuO77dVPTgezYA", "name": "[Opinion/Videogames/Zelda] AndresRestart" },
-    { "id": "UU7UAJKeLQmsDQDjCQctEARA", "name": "[Opinion/Videogames/Zelda] Dr.Wily" },
-    { "id": "UU4HnC-AS714lT2TCTJ-A1zQ", "name": "[Opinion/Videogames/Zelda] MojoPlays" },
-    { "id": "UU9P0bchnch7IqfrbTib4nrA", "name": "[Opinion/Videogames/Zelda] CodyCantEatThis" },
-    { "id": "UU8hzIfmxHk0xWsnXbemJpGA", "name": "[Opinion/Videogames/Zelda] Triforce Times" },
-    { "id": "UUkThaWjAzNKQmZwDnIlKJPQ", "name": "[Opinion/Videogames/Zelda] BlunderBeth" },
-    { "id": "UUsDtTzkvGxxw95C4IOfZ7dw", "name": "[Opinion/Videogames/Zelda] AbdallahSmash" },
-    { "id": "UUtFgof0D-1KcsdG4kIXESjw", "name": "[Opinion/Videogames/Zelda] Brodu" },
-    { "id": "UUk9RA3G-aVQXvp7-Q4Ac9kQ", "name": "[Opinion/Videogames/Zelda] ZFG" },
-    { "id": "UUKB96A7eayr1L5hg60qcgLw", "name": "[Opinion/Videogames/Zelda] The Basement" },
-    { "id": "UUANvsUMEkXmtzo8vCPsUD0A", "name": "[Opinion/Videogames/Zelda] Loony Pound Cake" },
-    { "id": "UUbGkzGKIawvLz_wTICJ-F1w", "name": "[Opinion/Videogames/Zelda] Paper Tales" },
-    { "id": "UUKX-Widxmokt8VyIblzdN3w", "name": "[Opinion/Videogames/Zelda] Monster Maze" },
-    { "id": "UU9Ed9JvjK_UDDpj8C_tMaqg", "name": "[Opinion/Videogames/Zelda] Deebeegeek" },
-    { "id": "UUMIrsAF_Df4TUmmhZXhXN5g", "name": "[Opinion/Videogames/Zelda] Save File Stories" },
-    { "id": "UU4WRMZHYCvNRlaFe50px5Iw", "name": "[Opinion/Videogames/Zelda] HMK" },
-    { "id": "UUXFJgx28dfAR4P7Wkn5oH7g", "name": "[Opinion/Videogames/Zelda] ZeldLia" },
-    { "id": "UU-2Y8dQb0S6DtpxNgAKoJKA", "name": "[Trailers/Videogames/Playstation] Playstation" },
-    { "id": "UUIajM7KQQ8wjOJ-aMnFealQ", "name": "[Videogames/Modded Games] Snooplax" },
-    { "id": "UUmq-M0vLSS2-0ZYcFsK4LzQ", "name": "[Videogames/Modded Games] Hack Games Longplay Channel" },
-    { "id": "UU-AbzOqCryvm1PaH5kLdVRA", "name": "[Videogames/Modded Games] SoulsMidknight" },
-    { "id": "UUGna7b5LGTgF3r0iReHJV-Q", "name": "[Videogames/Modded Games] MajinPhil VODS" },
-    { "id": "UUPdKq8Jiio2zueQtaH3NiIw", "name": "[Videogames/Modded Games] MajinPhil" },
-    { "id": "UUBtrwfkhpSSLZzmsZhVSdMQ", "name": "[Videogames/GTA] Rifle Gaming" },
-    { "id": "UUcTa20zpKM6CkcvocFXVe6A", "name": "[Videogames/GTA] Dan Allen Gaming" },
-    { "id": "UU6vi73R2Z82ppU6OpFwml0A", "name": "[Videogames/GTA] BabyZone" },
-    { "id": "UU7eAfUjR9gdIjoaoQaS0W-A", "name": "[Videogames/GTA] Shirrako" },
-    { "id": "UUKThXzHZ351-auVmUFWT36Q", "name": "[Videogames/GTA] Ben-Gun" },
-    { "id": "UURxIDzY5KZNRGerR6KaHxCw", "name": "[Videogames/GTA] Abyss Breakdown" },
-    { "id": "UUArLz8Nb6FpyKTrekbUgN9g", "name": "[Videogames/GTA] Vinny GTA" },
-    { "id": "UUAourbT202jwtNoPhRc5ldA", "name": "[Videogames/GTA] Vice UGC" },
-    { "id": "UU3PNJL7Q54FNKbVFAhdPIkg", "name": "[Videogames/GTA] Puzzle Knows" },
-    { "id": "UU0PMQXAwF6O6aeTpv962miA", "name": "[Videogames/GTA] MrBossFTW" },
-    { "id": "UUmk5q7KuMEfAT6a_MF1Vp4w", "name": "[Videogames/GTA] GTA Trend Boy" },
-    { "id": "UU0h8QDjOWzGp-FgC9Bj_igA", "name": "[Videogames/GTA] Imani McNorton" },
-    { "id": "UUf3Zt76FQmmKxtbouAfX13w", "name": "[Videogames/GTA] Brecci Plays" },
-    { "id": "UURxJzp42KZM75Zc8XrbgWYA", "name": "[Videogames/Guides] JA Guides Gaming" },
-    { "group": "Videogame Playthroughs" },
-    { "section": "Videogame Playthroughs" },
-    { "id": "PLs1-UdHIwbo497viX2cCYHUNVBsORkhbl", "name": "Call of Duty WW2" },
-    { "id": "PL_sYhAj0WXROBlFPHkRJ2-AgOq8ndsPJK", "name": "Chrono Trigger" },
-    { "id": "PL7RtZMiaOk8gRGz8Jr3DaLGcLo_Ai0_EE", "name": "Demon's Souls Remake" },
-    { "id": "PLD14CA711E34ACAFD", "name": "EarthBound" },
-    { "id": "PLs1-UdHIwbo4HiYSZ0ykpBhr86L8_AOL3", "name": "Cyberpunk 2077" },
-    { "id": "PLSrhSY11mSeRS881PowQ5VPlI5bV70VRp", "name": "Duck Tales (No commentary)" },
-    { "id": "PLR2vpfke_UnB6o0t0bpiZo3wuUg0ql1pK", "name": "Half Life 1" },
-    { "id": "PLj_Goi54wf0d2xk_aLt-cFer_XTqI4qaN", "name": "Half Life 2" },
-    { "id": "PLMBYlcH3smRzz8VqMEUO2i9Vu3ynWAkQ0", "name": "God of War" },
-    { "id": "PLSrhSY11mSeRIryReqfSzuzE7pP_OYUvJ", "name": "God of War Ascension (No commentary)" },
-    { "id": "PLSrhSY11mSeSKT8-F2bBpUdsj_0Kmtzbs", "name": "Final Fantasy VII / 7 (No commentary)" },
-    { "id": "PLAnfG6CHIYjwTwqSJgWMFktc6Xo1VxJ8B", "name": "Halo 2" },
-    { "id": "PLAnfG6CHIYjx8Da2Aw1q0hbhuKE3pbQYz", "name": "Halo Combact Evolved" },
-    { "id": "PLs1-UdHIwbo6ayzHIHratdbJQ9i9XtrBh", "name": "Immortals Fenyx Rising" },
-    { "id": "PLTcoRMwrX2DgSi3zq02VC3itpGGiUcUHw", "name": "inFamous Second Son" },
-    { "id": "PL_sYhAj0WXRMFBAf-HK4XtmjWDNSKoPVI", "name": "Kid Icarus Uprising" },
-    { "id": "PLSrhSY11mSeS8dRnime9Ox5koJIwOqPK7", "name": "Kingdom Hearts HD 1.5 (No commentary)" },
-    { "id": "PL8EC21DD302AEF995", "name": "Paper Mario" },
-    { "id": "PLznsasHit-kr9FnqwKfnMMe2iSKAMpnFq", "name": "Marvel's Avengers (No commentary)" },
-    { "id": "PLkR3RWLcKJUQxM_1P5fBuIzo51njAG1pV", "name": "Paper Mario Color Splash" },
-    { "id": "PLkR3RWLcKJUTtbcVGfBfZi7Z4UvY7BZSv", "name": "Paper Mario Sticker Star" },
-    { "id": "PLCD434C085CB7C8EA", "name": "Paper Mario, Super" },
-    { "id": "PLF00C64B86BD75D79", "name": "Paper Mario Thousand-Year Door" },
-    { "id": "UUYmGCAwhHmpV4LZrbvpjaTg", "name": "Resident Evil 3 Remake ~Jill Mods" },
-    { "id": "PLge3N4cCvvHk8bBqbb3uy8WPsjUAVxu8W", "name": "Super Mario - 3D World (No Commentary)" },
-    { "id": "PLrNMT_-mJKK-pmXEecV6eu7qreOu8tGz8", "name": "Super Mario - 3D - Bowser's Fury (No Commentary)" },
-    { "id": "PLkR3RWLcKJUQWf9JidznuOIvMWIBHmF2v", "name": "Super Mario 64" },
-    { "id": "PLYpDU5ElRBfmvk3QM9tQ1mlIFUApk_s13", "name": "Super Mario 64 (No Commentary)" },
-    { "id": "PLkR3RWLcKJUTBMe6blf5YMaU2DhdtF4Iv", "name": "Super Mario Galaxy" },
-    { "id": "PL_sYhAj0WXROScbAOakRhAsINVoa9sSmh", "name": "Super Mario Galaxy 2" },
-    { "id": "PL57hJfweW_2s1aLE9WtLCzKAAWWK0VJeH", "name": "Super Mario RPG" },
-    { "id": "PLkR3RWLcKJUSMTYZ3NAXVCk4S3PflWaVf", "name": "Super Mario Sunshine" },
-    { "id": "PL_sYhAj0WXRM5w3LkVEVGE_7dbvf4n41S", "name": "Super Mario Superstar Saga" },
-    { "id": "PL-7t9DoIELCQPdyHZAy5xdfDXM6HDpEkv", "name": "Super Mario Odyssey" },
-    { "id": "PL7RjQqHgsQeSxnsxou5LKY5AXPr9ERE8_", "name": "Super Mario Odyssey (No Commentary)" },
-    { "id": "PLzg85AHZsA6aglhKWjYkDFci7FwrBpYJP", "name": "Torchlight 2" },
-    { "id": "PL_sYhAj0WXRM2_xfO1O6P040gwIwlhqcP", "name": "Xenoblade Chronicles" },
-    { "id": "PL_sYhAj0WXRPQf_RR-km-i34wPrQrhncN", "name": "Xenoblade Chronicles 2" },
-    { "id": "PLzg85AHZsA6YbtfGkRpvwToPqZe9ZzQF_", "name": "Zelda ~Mods" },
-    { "id": "PLzg85AHZsA6bPdzwua1TSIrK2j4fG-3n3", "name": "Zelda ~Mods Playlist" },
-    { "id": "PL-7t9DoIELCTaNipmD-W5tJ727C7c1z0N", "name": "Zelda Hyrule Warriors 2014" },
-    { "id": "PL-7t9DoIELCSzP5rT-nmxOr5uvsgkG4ss", "name": "Zelda Hyrule Warriors: Age of Calamity" },
-    { "id": "PL_sYhAj0WXRMHL_fIWlbHhyxh8d2GhM_r", "name": "Zelda A Link to the Past" },
-    { "id": "PLFdQ3YMJDN9jbWIFvmjgvolBLieiUkP2o", "name": "Zelda Breath of the Wild" },
-    { "id": "PLDgypNs3MY2RVI1ZpZX0tDE_JW3q3zgMT", "name": "Zelda Breath of the Wild (No Commentary)" },
-    { "id": "PLn8dIoebjX4fZr1aDCUuFi4QWW2avSZN_", "name": "Zelda Breath of the Wild (100% Completion) (No Commentary)" },
-    { "id": "PLEE458B6CFC6D6035", "name": "Zelda Ocarina of Time" },
-    { "id": "PLkBK2hrDcB5uN8x-McG7Wh9y2UCymjwB5", "name": "Zelda Ocarina of Time (No Commentary)" },
-    { "id": "PLF41D831CF4427BE5", "name": "Zelda Majora's Mask" },
-    { "id": "PLkBK2hrDcB5sjkAl1icz7eLbpyg3gRisT", "name": "Zelda Majora's Mask (No Commentary)" },
-    { "id": "PL_sYhAj0WXRNkqeo_T2DJ-pOVVlgzt_GW", "name": "Zelda Phantom Hourglass " },
-    { "id": "PL_sYhAj0WXRM_YCtn-d-RAh__2lNr-5ny", "name": "Zelda Skyward Sword" },
-    { "id": "PLkBK2hrDcB5tgI0oUQ9xNXbfAgoJ0ikxd", "name": "Zelda Skyward Sword (No Commentary)" },
-    { "id": "PLjVFKssWdmrM85dM60UHoNkBKCXuq8IiS", "name": "Zelda Spirit Tracks" },
-    { "id": "PL_sYhAj0WXRPVCwyLyphrwVDdqhhSyC9n", "name": "Zelda Tri-Force Heroes" },
-    { "id": "PLFdQ3YMJDN9itelE3ZIIpsP0lPCuUWxtC", "name": "Zelda Twilight Princess" },
-    { "id": "PLnLnphQz149XNtVFPqA8dX6uLDM3VmLTx", "name": "Zelda Twilight Princess (No Commentary)" },
-    { "id": "PL_lABM4PHKBKFfw25CMPWmsQYKtT2wDzx", "name": "Zelda Wind Waker" },
-    { "id": "UUc29c3RH2wdp8L9FO_hjwFQ", "name": "Game Cutscenes - doreimOnde" },
-    { "id": "UUFuYWS0U1bkbMhsqJRdHtTw", "name": "Let's Plays - Snake Eyes" },
-    { "id": "UUx6im183dzW1krbqgmIveUQ", "name": "Half-Life Mods Full Walkthroughs - Bolloxed" },
-    { "id": "UUqIBKM6GlakgCK1AaksSkeQ", "name": "Game Cutscenes & No-HUD Walkthroughs - 4K no HUD Gameplay" },
-    { "id": "UUsSWLU23naHTjvKArfXlM_A", "name": "WandaWillow (First Playthroughs)" },
-    { "group": "Opinion" },
-    { "id": "PL0XL5y5gdKf2RMGaGY9vDxjKVSUlmSJP2", "name": "[Opinion] Anthony Padilla" },
-    { "id": "UUJfJWct8jN1RpCuVWk3zHTA", "name": "[Opinion] Daryl Talks Games" },
-    { "id": "UUDBCCMlFD-hArPbWv38FINA", "name": "[Opinion] Daz Games" },
-    { "id": "UUhc-m3saf8K2oJHDSsnsj_A", "name": "[Opinion] Elvis The Alien" },
-    { "id": "UUex87CEaoqw365i63aKxepQ", "name": "[Opinion] Ice1Cube" },
-    { "id": "UUbQ4fbi0fy3d6Hb7q2FIATw", "name": "[Opinion] ItsAGundam" },
-    { "id": "UUr0XW6TU9XVWlWPpEwEyf3g", "name": "[Opinion] Jamari" },
-    { "id": "UUwM8W2IEsCLRQWc6krOlRVw", "name": "[Opinion] James Marriott" },
-    { "id": "UUoLUji8TYrgDy74_iiazvYA", "name": "[Opinion] Jarvis Johnson" },
-    { "id": "UULHsZ4X7YemjxRrvq0AI4LA", "name": "[Opinion] Leon Lush" },
-    { "id": "UUhhyfYkhuVrzmvDr-WqpDSw", "name": "[Opinion] Not Even Emily" },
-    { "id": "UUUWhqBJfvkZogLBxFttN4_g", "name": "[Opinion] Omni" },
-    { "id": "UUq6VFHwMzcMXbuKyG7SQYIg", "name": "[Opinion] penguinz0" },
-    { "id": "UUG6zBb8GZKo1XZW4eHdg-0Q", "name": "[Opinion] PointCrow" },
-    { "id": "UUsvUzBAxu2t5e_qOEr6iczQ", "name": "[Opinion] Psych IRL" },
-    { "id": "UUtMVHI3AJD4Qk4hcbZnI9ZQ", "name": "[Opinion] SomeOrdinaryGamers" },
-    { "id": "UU3jdnIP2u5hCJpVZ-TuDrCg", "name": "[Opinion] Whang!" },
-    { "id": "UUJ6z_yj_dDNrhn-c8ZyKV4g", "name": "[Opinion] TheGamerFromMars" },
-    { "id": "UUSUf5_EPEfl4zlBKZHkZdmw", "name": "[Opinion] Danny Gonzalez" },
-    { "id": "UUcw7PtnCzJJrvQEXbmM96mg", "name": "[Opinion] shira" },
-    { "id": "UUFaS5xcQPNyvA-Ysf0Nciaw", "name": "[Opinion] Katiclyzm" },
-    { "id": "UU40NAebPG9L7We6A-LBa7FA", "name": "[Opinion] The Cloud" },
-    { "id": "UUEDwgA3ZPJu6oR28mMvUqnQ", "name": "[Opinion] seanvvs" },
-    { "id": "UU9EuFi5tn3pSakbz5iQzTgg", "name": "[Opinion] Noah Jacob Tv" },
-    { "id": "UUtva7dADkHlOCXAoznLr6nQ", "name": "[Opinion] Nick Jones Too" },
-    { "id": "UUHmq99a0Q5La7UmP0kYbUeQ", "name": "[Opinion/Culture] zoeunlimited" },
-    { "id": "UUZQ0XPE7wxMafUf8dIHOxgQ", "name": "[Opinion/Culture] Stephanie Lange" },
-    { "id": "UU_Vl1oLTGjWYJLmbTpaqorQ", "name": "[Opinion/Culture] Spill" },
-    { "id": "UU-91UA-Xy2Cvb98deRXuggA", "name": "[Opinion/Anticorp] 👂 Joshua Fluke" },
-    { "id": "UUdC0An4ZPNr_YiFiYoVbwaw", "name": "[Opinion/Clips] Daily Dose Of Internet" },
-    { "id": "UUBh8XcZST_JTHt-IZDxT_pQ", "name": "[Opinion/Clips] FLuffeeTalks" },
-    { "id": "UU4QZ_LsYcvcq7qOsOhpAX4A", "name": "[Opinion/Doc] ColdFusion" },
-    { "id": "UUW39zufHfsuGgpLviKh297Q", "name": "[Opinion/Doc] DW Documentary" },
-    { "id": "UUT0dmfFCLWuVKPWZ6wcdKyg", "name": "[Opinion/Doc] James Jani" },
-    { "id": "UUHnyfMqiRRG1u-2MsSQLbXA", "name": "[Opinion/Doc] Veritasium" },
-    { "id": "UU-mP1nlk0qOutA08zuQHORA", "name": "[Opinion/Doc] Patrick Cc:" },
-    { "id": "UU2Bm4qXVUx9Md-hmHz3WuXw", "name": "[Opinion/Doc] Vanessa Wingårdh" },
-    { "id": "UUPopwmOJk-C_0dhBPVw60yw", "name": "[Opinion/Doc] Atomic Abe" },
-    { "id": "UUWLQLj9TeClrbjMY0zXsHTA", "name": "[Opinion/Doc] The Untold by Tony" },
-    { "id": "UUjD2hhUF5R8G9oAjOzQo26w", "name": "[Opinion/Doc] Documentary Vault" },
-    { "id": "UUk2NR63vgSVfZ_D4Csd61XQ", "name": "[Opinion/Doc] Zandland" },
-    { "id": "UUJnY1BvF8F5s2LDgxZgMxdw", "name": "[Documentary/History] The Forgotten" },
-    { "id": "UUJ5kKhnQUbZmABUeJJvj9aw", "name": "[Documentary/History] FORGOTTEN HISTORY" },
-    { "id": "UUsJBQ58WKbPfGpznP3y2Qdg", "name": "[Documentary/History] Walk with History" },
-    { "id": "UU0PYHbRRqc8I0gkJlool0Zw", "name": "[Documentary/History/Pirates] Pirate Times On TV" },
-    { "id": "UUwS7tk2pxX_PZQ5NtmnHgTA", "name": "[Documentary/History-Medieval] Medieval Mindset" },
-    { "id": "UUIjGKyrdT4Gja0VLO40RlOw", "name": "[Documentary/History-Medieval] Metatron" },
-    { "id": "UUTbDrG8gCbjLcMM-2qHIjfg", "name": "[Documentary/FairyTales] The Resurrectionists" },
-    { "id": "UUbgDTQWjIFkSzI45S4KPOog", "name": "[Documentary/FairyTales] Mythical Arcana" },
-    { "id": "UUySbEazLDnWFflcR7yI0Y8Q", "name": "[Documentary/FairyTales] The Vault of The Forgotten" },
-    { "id": "UUkFbAywlXz4W0BCle2eFyUw", "name": "[Opinion/Films] 3CFilms" },
-    { "id": "UU1BJTOC2ar_cIsaI4ggSq1Q", "name": "[Opinion/Films] Film Royalty" },
-    { "id": "UU3WGuV8xgGZAk2B2itJqgDg", "name": "[Opinion/Films] Let Me Explain" },
-    { "id": "UUCqEeDAUf4Mg0GgEN658tkA", "name": "[Opinion/Films] Chris Stuckmann" },
-    { "id": "UUYd_F_FODSuIbGTW7UWb9oQ", "name": "[Opinion/Films] Josh Keefe" },
-    { "id": "UUo_1wUs8R4WXGx2leTXBbLg", "name": "[Opinion/Films] Modern Intuitionist" },
-    { "id": "UUWMmoNQsNKlXC5KofNO2w_g", "name": "[Opinion/Films] Wallace" },
-    { "id": "UU9to9MJHFod_HCb5QVRN3uQ", "name": "[Opinion/Films] Snarky Jay" },
-    { "id": "UUtGPrDwbbSuOWK7Cp96NTBg", "name": "[Opinion/Films] Zaffy" },
-    { "id": "UUGnTHU6UMQQlR6cl4CP3jlg", "name": "[Opinion/Films] Apesthetic" },
-    { "id": "UUR6Z38kGfq12msItL1_ozgQ", "name": "[Opinion/Films] Taylor Alesia" },
-    { "id": "UUY6Ij8zOds0WJEeqCLOnqOQ", "name": "[Opinion/Films] Alex Meyers" },
-    { "id": "UUriil4aussYUAGVwpm_zI9w", "name": "[Opinion/Films] Sarah Davis Baker" },
-    { "id": "UUVjsbqKtxkLt7bal4NWRjJQ", "name": "[Opinion/Films] The Take" },
-    { "id": "UUAXR2zenCwvRIyQd9ydtfaA", "name": "[Opinion/Films] Beyond The Trailer" },
-    { "id": "UUa8VCGFAY0yjDrexYFeVoYg", "name": "[Opinion/Films] Spikima Movies" },
-    { "id": "UUk7X9Wzqmrgpv9TrBpUnT-g", "name": "[Opinion/Films] Disparu" },
-    { "id": "UUm_ktkvon2hOkBN-dwseKrA", "name": "[Opinion/Films] Nerdy Sage Dos" },
-    { "id": "UULuI5IP4nBr82VxClxp7Teg", "name": "[Opinion/Films] Friendly Space Ninja" },
-    { "id": "UUQPd9NXALvXr8QvSXAUwH_g", "name": "[Opinion/Films] Benjamin Vomastek" },
-    { "id": "UUuCk_7b2_4uSr6y5hFmjuMQ", "name": "[Opinion/Films/Marvel] CBR" },
-    { "id": "UUmA-0j6DRVQWo4skl8Otkiw", "name": "[Opinion/Films/Marvel] Comicstorian - Pop Culture Lore Explained" },
-    { "id": "UUtImxuAZxeLOLx5fIxfZK-g", "name": "[Opinion/Films/Marvel] Cosmic Culture" },
-    { "id": "UUlG1AcuVOU5Cn - ivHm3JRoA", "name": "[Opinion/Films/Marvel] Cosmic Wonder" },
-    { "id": "UU7yRILFFJ2QZCykymr8LPwA", "name": "[Opinion/Films/Marvel] New Rockstars" },
-    { "id": "UUlG1AcuVOU5Cn-ivHm3JRoA", "name": "[Opinion/Films/Marvel] The Cosmic Wonder" },
-    { "id": "UUBS7ypf4ccm6e_bu35EiAAA", "name": "[Opinion/Films/Marvel] Everything Always" },
-    { "id": "UUWWAgP_xPeTHJm5BS1eqkeg", "name": "[Opinion/Films/Marvel] A bit of Everything" },
-    { "id": "UUDiFRMQWpcp8_KD4vwIVicw", "name": "[Opinion/Films/Marvel] Emergency Awesome" },
-    { "id": "UUgMJGv4cQl8-q71AyFeFmtg", "name": "[Opinion/Films/Marvel] ScreenCrush" },
-    { "id": "UUhJu8XIlFolshPWkZqMOlBQ", "name": "[Opinion/Films/Marvel] NerdIntel" },
-    { "id": "UUhYWtKxnkm-5Yhp4rVP2mCA", "name": "[Opinion/Films/Marvel] NerdDrop" },
-    { "id": "UUKtiMrNZq0gGbPTnsMu7Bsw", "name": "[Opinion/Personality] Ruri Ohama" },
-    { "id": "UUdYBVZV5eDmQjJmNcGdQJuQ", "name": "[Opinion/DBZ] BlackScape" },
-    { "id": "UUKaOcwliIgmzP87XMT0Arpw", "name": "[Opinion/DBZ] ExperGamez" },
-    { "id": "UUgIqhB8oD5SZ0yUSp71VCOQ", "name": "[Opinion/DBZ] Geekdom101" },
-    { "id": "UUObfIFcPxDOsyNXTG3ISyBg", "name": "[Opinion/DBZ] MaSTAR Media" },
-    { "id": "UUPWEBSv_6Fk8ADjejQs7EKA", "name": "[Opinion/DBZ] MrSenpai" },
-    { "id": "UUFNZ1cFq0TI6oL1UjFOv2Xw", "name": "[Opinion/DBZ] UnrealEntGaming" },
-    { "id": "PLQe_V3YvF4f0Bo2kFz8OrbCKDdJQVufnb", "name": "[Opinion/DBZ] UnrealEntGaming - Episode Spoilers/Leaks" },
-    { "id": "PLQe_V3YvF4f22hwm8afYk8ING5BTLt9Or", "name": "[Opinion/DBZ] ❤️ UnrealEntGaming - Official Super Dragonball Episodes" },
-    { "id": "UUYVU6rModlGxvJbszCclGGw", "name": "[Opinion/Security] Rob Braxman Tech" },
-    { "id": "UUl2mFZoRqjw_ELax4Yisf6w", "name": "[Opinion/Tech] Louis Rossmann" },
-    { "id": "UU_nDTgBCpQx4qpTnu7ZYoHg", "name": "[Opinion/Tech] Loyal Moses" },
-    { "id": "UUuQ1Ops2K_Ud5_gb-xOqcCw", "name": "[Opinion/Tech] Elroddd" },
-    { "id": "UUUyeluBRhGPCW4rPe_UvBZQ", "name": "[Opinion/Tech] The PrimeTime (ThePrimeagen clips)" },
-    { "id": "UU8ENHE5xdFSwx71u3fDH5Xw", "name": "[Opinion/Tech] ThePrimeagen" },
-    { "id": "UUE_M8A5yxnLfW0KghEeajjw", "name": "[Opinion/Tech] Apple" },
-    { "id": "UUs95gwav7frv5HTVqAGa7uQ", "name": "[Opinion/Tech] Tyrone Magnus" },
-    { "id": "UU4DRUh4X4lNz22WBbmkdiQQ", "name": "[Opinion/Tech] JCristina" },
-    { "id": "UUi2G5aQTN0YwGIfnt1u7Nbg", "name": "[Opinion/Tech] Dave Lee (Tesla & AI)" },
-    { "id": "UUORX3Cl7ByidjEgzSCgv9Yw", "name": "[Opinion/Tech] Anastasi In Tech" },
-    { "id": "UUlFSU9_bUb4Rc6OYfTt5SPw", "name": "[News-Influencer] 👂 Philip DeFranco" },
-    { "id": "UULFzPpbeK8ANcNKg5aoMB0miw", "name": "[News-Influencer] 👂 Dylan Page" },
-    { "id": "UUM05jgFNwoeXvWfO9GuExzA", "name": "[News-Influencer] 👂 Luke Beasley" },
-    { "section": "News" },
-    { "id": "UUqcRTn-R_t1cPvbrmJJkjEg", "name": "[News] 👂 KLW World News" },
-    { "id": "UUwrpo8z3IgJln2ZidqBUiMA", "name": "[News] Cappy Army" },
-    { "id": "UUK7IIV6Q2junGSdYK3BmZMg", "name": "[News/Celebs] TMZ" },
-    { "id": "UUxVxcTULO9cFU6SB9qVaisQ", "name": "[News/AI] Jack Roberts" },
-    { "id": "UUziN2RSV1nTWRZ-HGwGP1Jw", "name": "[News/AI] Moe Alamawi" },
-    { "group": "Reviews" },
-    { "id": "PLM-O7m9L2DCd3ZC_Uun-QmWbGQMGPhsen", "name": "[Reviews/Restaurants] DeLaFoxChecks" },
-    { "id": "UUeR0n8d3ShTn_yrMhpwyE1Q", "name": "[Reviews/Restaurants] TheReportOfTheWeek" },
-    { "id": "UUFahBOND03FOwD3FXNLeaBg", "name": "[Reviews/Restaurants] Raina Huang" },
-    { "id": "PLD56YYhzWk5u1ETJ69VMGKnEefk-rgKO9", "name": "[Reviews/Restaurants/626 & LA] From Fung Bros" },
-    { "id": "UUpkktpjoIt96VuIoq-jUx5Q", "name": "[Reviews/Restaurants/626 & LA] How Kev Eats (Kevin Noparvar)" },
-    { "id": "UUBmaguWr8ng3t7uGT_FBFTg", "name": "[Reviews/Products] Is It Worth It?" },
-    { "id": "UU2HphG58ZZXHMUp-6IO8Bjw", "name": "[Reviews/Products] Der Druckt Schon Wieder (German, 3D printing)" },
-    { "id": "UUC_NjLEb2Sley94py4vSYTA", "name": "[Reviews/Products] Andres Vidoza" },
-    { "id": "UU5rMneyhrBKrNuzJQkRy0uw", "name": "[Reviews/Products] Tyriel Wood - VR Tech" },
-    { "id": "UU7JnBzUBLdAEGbfu-rlsZtw", "name": "[Reviews/Products] Tech with Spencer" },
-    { "id": "UUXGgrKt94gR6lmN4aN3mYTg", "name": "[Reviews/Products] Austin Evans" },
-    { "id": "UU7PYy5Tx1WhbnGKc3KJeRKw", "name": "[Reviews/Deals] Rossen Reports" },
-    { "group": "Travel" },
-    { "id": "UUKr68ZJ4vv6VloNdnS2hjhA", "name": "[Travel] Harald Baldr" },
-    { "id": "UUTmeE9XITcEDqpxYLbYQgNQ", "name": "[Travel] Jason Rupp" },
-    { "id": "UU3Vuq4Q1bKFtAiKYlwRv3oA", "name": "[Travel] Peter Santenello" },
-    { "id": "UUl7mAGnY4jh4Ps8rhhh8XZg", "name": "[Travel] Serpentza" },
-    { "id": "UU12jo_pTYrNmDAscoqfYIBg", "name": "[Travel] Tall Travels" },
-    { "id": "UU2LVhJH_9cT2XKp0VAfsKOQ", "name": "[Travel] The Tim Traveller" },
-    { "id": "UUpQu57KgT7gOoLCAu3FFQsA", "name": "[Travel] Voice of North Korea" },
-    { "id": "UUO5B9ZW7miyP97QN8NtU48w", "name": "[Travel] Way Beyond Pad Thai" },
-    { "id": "UUvK4bOhULCpmLabd2pDMtnA", "name": "[Travel] Yes Theory" },
-    { "id": "UUIzGv8Jk0j3AcNDgOoc8bjw", "name": "[Travel] Ina Yu" },
-    { "id": "UUhoGTE4swSqP1wbTt8KC22w", "name": "[Travel] Remember My Name (Thailand) [Engaging]" },
-    { "id": "UU7z6GkPAovKufa8dx0JYrRw", "name": "[Travel] Dainty Wilder (Australia)" },
-    { "id": "UUtMF_6vGZUMCBdEJewPZ1kg", "name": "[Travel] HistoricTours" },
-    { "id": "UUzGLDaTu81nJDtWK10MniGg", "name": "[Travel/Luxury] Mike Thurston" },
-    { "id": "UUYxsXxbjJO1YYa9yQ3lKC8w", "name": "[Travel/Luxury] Luxury Travel Expert" },
-    { "id": "UU50xPFPma-nCS5GZpAFukpQ", "name": "[Travel/Luxury] Trek Trendy" },
-    { "id": "UUFeclNW0MMuoO00_BzISx0w", "name": "[Travel/Luxury] ST Travel" },
-    { "id": "UUds9ox_aTIGDCpB6rODmS7w", "name": "[Travel/Luxury] Walk With Me Tim" },
-    { "id": "UUfYCRj25JJQ41JGPqiqXmJw", "name": "[Travel/Luxury] Sam Chui" },
-    { "id": "UUZUxfFjA98n1fuCfI_VH2ZA", "name": "[Travel/Luxury] Lounge Guru" },
-    { "id": "UUrLe85KbtkqnnSnIVc-KLjA", "name": "[Travel/Luxury] Nonstop Dan" },
-    { "id": "UUyEd6QBSgat5kkC6svyjudA", "name": "[Travel/Food] Mark Wiens" },
-    { "id": "UUXOKEdfOFxsHO_-Su3K8SHg", "name": "[Travel/Food] Strictly Dumpling" },
-    { "id": "UUYtsL6yATRwf7XuvyIfx8Lw", "name": "[Travel/Food/Comedy] Ernest Eats" },
-    { "id": "UUGXQvAsqUJrthTvTorUAGAw", "name": "[Travel/California] Vince Nguyen" },
-    { "id": "UUJb5MIGYcoXHKqMtom0kfhw", "name": "[Travel/California/Socal] Bert Isobe" },
-    { "id": "UU-EwLNFl_BETcI1naM_6FcQ", "name": "[Travel/California/Socal] CA Travel Tips" },
-    { "id": "UUWdcosWNz26bf9Jri8DTnow", "name": "[Travel/California/Socal] Christophe Choo" },
-    { "id": "UUATNyKWUqlFenle37L4qk3Q", "name": "[Travel/California/Socal] SoCalExploring" },
-    { "id": "UUw8_bi1G4duPevdfktipGOA", "name": "[Travel/California/Socal] Yellow Productions" },
-    { "id": "UU6t4VKD_7ahac0NgrSDs6nA", "name": "[Travel/California/Walking] Sunwalks [Passive]" },
-    { "id": "UUMonnTokw9e--l7wxeB3yoA", "name": "[Travel/Japan] Twitch Highlights (ImJasmine) [Engaging]" },
-    { "id": "UUSkaixM5p8mYuBIdy2J0ZHw", "name": "[Travel/Japan] Japan/Korea/Tokyo Walk - Watchers Club [Passive]" },
-    { "id": "UUcFrTxqQfEpbEsOOKPE32uA", "name": "[Travel/Japan] Night Walk in JAPAN Ambience (Kabukicho) [Passive]" },
-    { "id": "UUGfM15CKSjHl8bGp16P6P8g", "name": "[Travel/Japan] Japan Explorer [Engaging]" },
-    { "id": "UU_1HVMnw-610qx54iEiWk7A", "name": "[Travel/Japan/Podcast] Akidearest" },
-    { "id": "UUib80j_q5o_C5XsCA9YsAFg", "name": "[Travel/Latin/Walking] Sabbatical [Engaging]" },
-    { "id": "UUcPVzEbEIv1GUl_c4owKuhg", "name": "[Travel/Latin/Walking] Volpe Where Are You [Engaging]" },
-    { "id": "UUZ4DuMSxrOpyQmipwlSugCQ", "name": "[Travel/Latin/Walking] Rami Travel (Medellín nightlife) [Passive]" },
-    { "id": "UU29vLPlafHcsqZu3L-Rk_pA", "name": "[Travel/Latin & Middle Eas/Walking] Kurt Caz [Engaging]" },
-    { "id": "UUxDZs_ltFFvn0FDHT6kmoXA", "name": "[Travel/Soviet/Walking] Bald and bankrupt [Engaging]" },
-    { "id": "UUNB_Oqy28vN6GZxq-ILVzBw", "name": "[Travel/Soviet/Walking] Johnny FD [Engaging]" },
-    { "id": "UUWf43GShTqMDdJN9pICYd2Q", "name": "[Travel/Soviet/Walking] Yeah Russia [Engaging]" },
-    { "id": "UU_H5eI8VcRh7EZEXIwdRqyw", "name": "[Travel/US/Driving] Dash Cam Tours [Engaging]" },
-    { "id": "UUBkcw8h7epT_bK0QzuY2Bmg", "name": "[Travel/US/Walking] Action Kid [Engaging]" },
-    { "id": "UUoxR1hHK8Ip2IEnFvTpQ2_g", "name": "[Travel/US/Walking] Action Kid Extra [Engaging]" },
-    { "id": "UU00mZumq_J4X9fSvXaBGWlA", "name": "[Travel/US/Walking] Alien Alphabets - Walks (include live crimes) [Engaging]" },
-    { "id": "UU5Dpb8-CHq97Sg64iu_QHag", "name": "[Travel/US/Walking] Truly wow (Beach & nightlife) [Passive]" },
-    { "id": "UUeYUKvRrRY9V3DYdZd1Z_eQ", "name": "[Travel/NYC/Walking] Strolling The City [Passive]" },
-    { "id": "UUXdS9jTrUYHPJ2KTWRneHDQ", "name": "[Travel/NYC/Walking] Julien In NYC [Passive]" },
-    { "group": "One-offs" },
-    { "id": "PLJMMfLBtUHMlUCynG24upluI_pE9WFlII", "name": "[Script Automation] Random Videos" },
-    { "group": "Cars" },
-    { "id": "UUSkfh3kBjW_iKO9vh9wVpdQ", "name": "[Car-buying] Your Car Angel" },
-    { "id": "UUfV0_wbjG8KJADuZT2ct4SA", "name": "[Car-buying] Rich Rebuilds" },
-    { "id": "UUau2zY8a55Eel7YGjl6O13A", "name": "[Car-shows] Cars Across Texas" },
-    { "id": "UUZpk9Hr33dOAw3HIbqPyWPQ", "name": "[Car-shows] REC Anything" },
-    { "id": "UUuxpxCCevIlF-k-K5YU8XPA", "name": "[Car-repair] Scotty Kilmer" },
-    { "id": "UUjnTllPyh_0vvIGrOtR6JwA", "name": "[Driving] Conduite Facile" },
-    { "id": "UUU6JPblkN0iPPUvFduzUCyg", "name": "[Driving] Driving TV" },
-    { "id": "UUuIP5FBHn7lcdGJNz3VsrmA", "name": "[Driving] Zula Driving School" },
-    { "group": "Fitness" },
-    { "id": "PLzg85AHZsA6ZadXv0lxlUc-Ru89BzObZX", "name": "<b>[Fitness]</b> ~Bodybuilding" },
-    { "id": "PLzg85AHZsA6YV7yaU-Uk7Sl_od8dC5jS0", "name": "[Fitness] ~Design" },
-    { "id": "PLzg85AHZsA6aYMCXUdkUqkzaOy73IyAhp", "name": "[Fitness] ~Food Prep" },
-    { "id": "UUp3EQJtIdcyCVNASVN4UaYw", "name": "[Fitness] Anabolic Doc (Actual MD)" },
-    { "id": "UURLOLGZl3-QTaJfLmAKgoAw", "name": "[Fitness] Alan Thrall" },
-    { "id": "UUe0TLA0EsQbE-MjuHXevj2A", "name": "[Fitness] Athlean" },
-    { "id": "UUCV3bIgzH800SK0AodYKy1g", "name": "[Fitness] Barbell Brigade" },
-    { "id": "UUIR7ktjmCK43DG9zLSeDdlA", "name": "[Fitness] Brad Newton Fitness" },
-    { "id": "UUduKuJToxWPizJ7I2E6n1kA", "name": "[Fitness] BroScienceLife" },
-    { "id": "UUKf0UqBiCQI4Ol0To9V0pKQ", "name": "[Fitness] Buff Dudes" },
-    { "id": "UUWZmmDqEJv277d7hBa1nRfg", "name": "[Fitness] CanditoTrainingHQ (Maybe)" },
-    { "id": "UU-xRkY_xTVAy0kwjlX8s_Xw", "name": "[Fitness] Cody Lefever (GZCL)" },
-    { "id": "UUok2_ygeKafNZRQm0HynTXw", "name": "[Fitness] Dr Gains" },
-    { "id": "UU_7lEuEKvFt63jtvZYwlHMQ", "name": "[Fitness] Eugene Teo" },
-    { "id": "PLn_MmFRPrxm36CgR9nFHbUJkBGk9yLQ2y", "name": "[Fitness] Garage Gym Reviews" },
-    { "id": "UU0CRYvGlWGlsGxBNgvkUbAg", "name": "[Fitness] Gravity Transformation - Fat Loss Experts" },
-    { "id": "UUg_tz2iw7_-gf2xIL-DdM2g", "name": "[Fitness] Kali Muscle" },
-    { "id": "UULqH-U2TXzj1h7lyYQZLNQQ", "name": "[Fitness] Greg Doucette" },
-    { "id": "UUNqbcf-5nORpyfzrqQNLSVw", "name": "[Fitness] Jason Blaha's Strength and Fitness" },
-    { "id": "UU68TLK0mAEzUyHx5x5k-S1Q", "name": "[Fitness] Jeff Nippard" },
-    { "id": "UUEhJV9hFtVMRwbBW41fXk1w", "name": "[Fitness] Jesse Norris (Maybe)" },
-    { "id": "UULPy6BEgH1fD3DOgwX-x_Hg", "name": "[Fitness] Mark Bell - Super Training Gym" },
-    { "id": "UUHdt93DFIUVMMCPrKp6VHuQ", "name": "[Fitness] Mario Tomic" },
-    { "id": "UUYvInCvFq9mYzn6YsB5zsZQ", "name": "[Fitness] Matt Ogus" },
-    { "id": "UUaHx0T1LWrVKWF1XfWWLSuw", "name": "[Fitness] OmarIsuf" },
-    { "id": "UUykSWsfEKRES6RDotQF6ChQ", "name": "[Fitness] Paul Revelia" },
-    { "id": "UU1XHNZDn3btv7454Pkz7THg", "name": "[Fitness] Scooby1961" },
-    { "id": "UUEtMRF1ywKMc4sf3EXYyDzw", "name": "[Fitness] ScottHermanFitness" },
-    { "id": "UUXrqErU_TjqiHAHJkzITAvg", "name": "[Fitness] Shredded Sports Science" },
-    { "id": "UUCCbzhtMMAxjSBmfRvd-7yw", "name": "[Fitness] Shytown Fitness" },
-    { "id": "UUcoMAyqHdAfLPD-1hAQ2r6A", "name": "[Fitness] Silent Mike (Maybe)" },
-    { "id": "UU4BvkJe2U4CnenW61nm_HOQ", "name": "[Fitness] SmashweRx" },
-    { "id": "UU0ASolYU_Yh3yShLFQC0stg", "name": "[Fitness] Strength Camp" },
-    { "id": "UUqjwF8rxRsotnojGl4gM0Zw", "name": "[Fitness] ThenX" },
-    { "id": "UU70SrI3VkT1MXALRtf0pcHg", "name": "[Fitness] Thomas DeLauer" },
-    { "id": "UUB2wtYpfbCpYDc5TeTwuqFA", "name": "[Fitness] Will Tennyson" },
-    { "id": "UUfQgsKhHjSyRLOp9mnffqVg", "name": "[Fitness] Renaissance Periodization (Dr. Mike)" },
-    { "id": "UUoR7CHkMETs3ByOv74OAbFw", "name": "[Fitness] More Plates More Dates" },
-    { "id": "UULHBb6YJWElf39xWmS77K0A", "name": "[Fitness] The Rep Theory" },
-    { "id": "UUxpO-f-ODJ5sWcd2WucMaKw", "name": "[Fitness] STRIQfit" },
-    { "id": "UU2Dt-QqN0GgdJhkdR2Z8yXA", "name": "[Fitness] Grey Guy" },
-    { "id": "UU0r_-7jgl1yl0oWzGEJ6o3w", "name": "[Fitness/Entertaining] Browney" },
-    { "id": "PLzg85AHZsA6bdXPppP_X4ohADNCzeMKj8", "name": "[Fitness/Flexibility] Bob & Brad" },
-    { "id": "UUyA6KQ8PgP98E0ToIdq8c7A", "name": "[Fitness/Flexibility] Chiropractor Dr. Alex Tubio (Is DC)" },
-    { "id": "UCMz0mrbKOtzAifLWkkFIrwQ", "name": "[Fitness/Nutrition] Nutrition Library (Male Nutrition)" },
-    { "id": "UUFf3X-yOaDs6s23_z6PkIKQ", "name": "[Fitness/Nutrition] Dr. Autumn Smith" },
-    { "id": "UUNi6v2iv_jMxCoYRBQQi7zg", "name": "[Fitness/Meals] The Protein Chef" },
-    { "id": "UUFYsO0t3zj0eJ_NcOlowTSA", "name": "[Fitness/Yoga] Ekhart Yoga" },
-    { "id": "UUR5v8bVAjoAc61deR_HVc8A", "name": "[Fitness/Yoga] YogaBody" },
-    { "id": "UUwFplYvhHks5TV3bWxUrU9A", "name": "[Fitness/Physical.Therapy] Back Intelligence" },
-    { "id": "UU4N_ZSgXi81y8dOVRDEFl6Q", "name": "[Fitness/Physical.Therapy] Brian Abelson (Is DC)" },
-    { "id": "UUmTe0LsfEbpkDpgrxKAWbRA", "name": "[Fitness/Physical.Therapy] Bob & Brad" },
-    { "id": "UUGybO-bWZ3W6URh42sdMQiw", "name": "[Fitness/Physical.Therapy] Knees Over Toes Guy (Controversial)" },
-    { "id": "UUV40pJjeDHOu_67hEZsgtvw", "name": "[Fitness/Physical.Therapy] Physio Fitness" },
-    { "id": "UUgtp61tf9tYF7nG_gIQ94LQ", "name": "[Holistic and Nutrition] Dr Josh Axe DC (Is DC)" },
-    { "id": "UU3w193M5tYPJqF0Hi-7U-2g", "name": "[Holistic and Nutrition] Dr. Eric Berg DC (Is DC)" },
-    { "id": "UUIe2pR6PE0dae9BunJ38F7w", "name": "[Holistic and Nutrition] Dr. Sten Ekberg (Is DC)" },
-    { "id": "UUkaDPB2QgEkXkRFQaQEscOg", "name": "[Holistic and Nutrition] Yvonne Burkart, PhD" },
-    { "id": "UUUh_MOM621MvpW_HLtfkLyQ", "name": "[Holistic and Nutrition] Ben Azadi (Controversial)" },
-    { "id": "UUwQZjOOTYwzl4QFseBH_9wg", "name": "[Holistic and Nutrition] Lillie Kane" },
-    { "id": "UUIAZtlZSFlnBp_hAlvB6QSw", "name": "[Holistic and Nutrition] Dr David Jockers (Is DC)" },
-    { "id": "UUpcvPcHJVOkO9Qp79BOagTg", "name": "[Health/Medical] Dr Brad Stanfield (Actual MD)" },
-    { "id": "UUwD5YYkbYmN2iFHON9FyDXg", "name": "[Health/Medical] David Sinclair (Lifespan)" },
-    { "id": "UUKcWSiffY8MpZ3NKav8LeRA", "name": "[Health/Medical] Motivational Doc (Is DC)" },
-    { "id": "UUZnfMdVCt4Wg7qP2YKCGvQA", "name": "[Health/Medical] Dr. Mitch Rice (Actual MD)" },
-    { "id": "UUg4gnlhxX68sWQkGmY_XUGA", "name": "[Health/Medical] Perfect Hair Health" },
-    { "id": "UUoaI5is-bILT3XVctKl5hpA", "name": "[Health/Medical] The Bentist" },
-    { "id": "UUhy5xzO6JM4v221lU4Z0hpw", "name": "[Health/Medical] Neal K. Shah" },
-    { "id": "UUzQIjWmkC8OTpbUrLuHPI8Q", "name": "[Health/Medical] Tim Dyrdin (Holistic)" },
-    { "id": "UUa09am-cOsC-FSgr_nLkFFA", "name": "[Health/Medical] ZOE" },
-    { "id": "UUoMd8Ykj0UUZ0AFX6Ic7LMQ", "name": "[Health/Medical] Leonid Kim MD (Actual MD)" },
-    { "id": "UUAohrrjG-3gEp5QF1WlM9_w", "name": "[Health/Medical] Siim Land" },
-    { "id": "UUosmc75v-B2Dk7GWyEyFFMw", "name": "[Health/Medical] Nutrition Made Simple! (Actual MD)" },
-    { "id": "UUl5Wj0Pr0sz1yIB_emyNt5g", "name": "[Health/Medical] TheKicksShrink (Actual MD)" },
-    { "id": "UUSJZbHHH1udi1p6FPuW6Xzg", "name": "[Nootropics] Dorian Wilson" },
-    { "id": "UU9OJP2cnNB04NacojV9MZWg", "name": "[Nootropics] Nootropics Expert" },
-    { "id": "UUb5oHt9yTBD1lJSa5rKlKfQ", "name": "[Nootropics] The Nootropic Reviewer" },
-    { "id": "UU6eh59CVGAMTjxo6q9gCMZA", "name": "[Mewing] Orthotropics " },
-    { "group": "Self" },
-    { "id": "PLzg85AHZsA6Z8920r4A-J0PFu80BxobeJ", "name": "[Self-Improvement] Playlist" },
-    { "id": "UUgeicB5AuF3MyyUto0-M5Lw", "name": "[Self-Improvement] Actualized.org" },
-    { "id": "UU7IcJI8PUf5Z3zKxnZvTBog", "name": "[Self-Improvement] The School of Life" },
-    { "id": "UUmem-D5aeCsSRyXTZkH_gKQ", "name": "[Self-Improvement] Jennifer Brick" },
-    { "id": "UUWUmBOOywBNM_MT-IO_iKqg", "name": "[Self-Improvement] Spencer Kozej" },
-    { "id": "UUxkHxDw01hUk48UV_zlbaow", "name": "[Self-Improvement] Casey Simpson" },
-    { "id": "UUmJWxL-S_cGLXsbx8vhbq9Q", "name": "[Self-Improvement] Francesca Psychology" },
-    { "id": "UUyKHSaELniQfDSDjeMRdaoA", "name": "[Self-Improvement] Ella Ringrose" },
-    { "id": "PLzg85AHZsA6YXdE0cUmaVVRNAPVQ6L3IO", "name": "[Self-Improvement/Productive] Playlist: Productive" },
-    { "id": "PLPNW_gerXa4Pc8S2qoUQc5e8Ir97RLuVW", "name": "[Self-Improvement/Productive] Andrew Huberman" },
-    { "id": "UU2UXDak6o7rBm23k3Vv5dww", "name": "[Self-Improvement/Effectiveness] Tina Huang" },
-    { "id": "UUBPlelKqrYlM9gqoLC1R9Lg", "name": "[Self-Improvement/Effectiveness] Natalie Dawson" },
-    { "id": "UU1Co9XZd52hiVrePGZ8qfoQ", "name": "[Self-Improvement/Effectiveness] SpoonFedStudy" },
-    { "id": "UUL-ZkhwxdeNWlSn20MLmGDA", "name": "[Self-Improvement/Effectiveness] Josh Isaac" },
-    { "id": "UU0H0V-Ilpug6IrnM0c-mJ1w", "name": "[Self-Improvement/Effectiveness] Second Brain" },
-    { "id": "UUdMrj5kezVrTiqZoFRqGxAg", "name": "[Self-Improvement/Effectiveness] BigDeal by Codie Sanchez" },
-    { "id": "UU9K9Wnz6t4cLnCdTzAVrXqQ", "name": "[Self-Improvement/Effectiveness] Vinh Giang" },
-    { "id": "UUmC01dEB_LBMTYhSLPs1CWw", "name": "[Self-Improvement/Effectiveness] erin meryl mcgurk" },
-    { "id": "UUK7_2_qMvynIBEyqdk-Vqcg", "name": "[Self-Improvement/Effectiveness] Yasir Khan" },
-    { "id": "UUlOyeGUaCiw_S7QuOL_i0CA", "name": "[Self-Improvement/Effectiveness] Leticia Pereira | Fluent 4 Life" },
-    { "id": "UUUxhEKduStxsNa4fSTOMUgw", "name": "[Self-Improvement/Effectiveness] BetterSelf Audiobooks" },
-    { "id": "UU7rQ-jykacVtS8CaXoAEoyQ", "name": "[Self-Improvement/Effectiveness] Andrew Godwin" },
-    { "id": "UUxCcu9pet4dljrBLf8R5nwA", "name": "[Self-Improvement/Effectiveness] Leila Hormozi" },
-    { "id": "UUmFDDXHaFGL1cypYCvFXZlg", "name": "[Self-Improvement/Effectiveness] Craig Valentine" },
-    { "id": "UUSvoBOtMz9AWVpk84XgVOeA", "name": "[Self-Improvement/Effectiveness] Joseph Tsar" },
-    { "id": "UUBSEwijd0SPt38PYnL5a71Q", "name": "[Self-Improvement/Effectiveness] AACRAO" },
-    { "id": "UUbKLRsBRSYDQwq8yd8C3ZYA", "name": "[Self-Improvement/Effectiveness] Dropping In Podcast" },
-    { "id": "UU85D7ERwhke7wVqskV_DZUA", "name": "[Self-Improvement/Effectiveness] Linking Your Thinking with Nick Milo" },
-    { "id": "UUoOae5nYA7VqaXzerajD0lg", "name": "[Self-Improvement/Effectiveness] Ali Abdaal" },
-    { "id": "UUGq-a57w-aPwyi3pW7XLiHw", "name": "[Self-Improvement/Interviews] The Diary Of A CEO (Steven Bartlett)" },
-    { "id": "UUIaH-gZIVC432YRjNVvnyCA", "name": "[Self-Improvement/Interviews] Chris Williamson (Modern Wisdom)" },
-    { "id": "UUSHZKyawb77ixDdsGog4iWA", "name": "[Self-Improvement/Interviews] Lex Fridman" },
-    { "id": "UUKsP3v2JeT2hWI_HzkxWiMA", "name": "[Self-Improvement/Interviews] Lewis Howes (The School of Greatness)" },
-    { "id": "UUnYMOamNKLGVlJgRUbamveA", "name": "[Self-Improvement/Interviews] Tom Bilyeu (Impact Theory)" },
-    { "id": "UUlhrZS07mQ_IgLIZwn52Efg", "name": "[Self-Improvement/Interviews] Emmanuel Romanous" },
-    { "id": "UUeir7Wbzzfg43c1eL7PSa3g", "name": "[Self-Improvement/Interviews] Lisa Bilyeu" },
-    { "id": "UUsEPI9OwGEw5Lm0E7Paq62g", "name": "[Status] hoe_math (PsychoMath)" },
-    { "id": "UUV66hp0qxx2Xq273N0bo7uQ", "name": "[Sx] Rena Malik, M.D." },
-    { "id": "UUKTwTio3tOv713CnIcxyLhA", "name": "[Sx] Dungeon Soup" },
-    { "id": "PLzg85AHZsA6YF7gunvezRd6wB5loe_giG", "name": "[GF Relationships] Relationships Playlist" },
-    { "id": "PL7267CDBCFA3172CE", "name": "[GF Relationships] Body Language Playlist" },
-    { "id": "UUU_W0oE_ock8bWKjALiGs8Q", "name": "[GF Relationships] Charisma on Command" },
-    { "id": "UU6Iaz96RkYE-MOjnq5NPgqw", "name": "[GF Relationships] FarFromAverage" },
-    { "id": "UUEfwUiuU69mS19aJ_SveqDA", "name": "[GF Relationships] Your Wingmam" },
-    { "id": "UU1PkRYud11ogYDqgdqd23Zw", "name": "[GF Relationships] Benjamin Seda" },
-    { "id": "UUrkoNi_meqf7fQbxsueSdDw", "name": "[GF Relationships] Secret Edne" },
-    { "id": "UUT4rGeDXVKMzeHsTNsLklTw", "name": "[GF Relationships] Caitlin V" },
-    { "id": "UUlj7iD4ysGPs3NERzjQn6zA", "name": "[GF Relationships] OD Anthony" },
-    { "id": "UULQi-KXolej9NTvLA4TxOxw", "name": "[GF Relationships] High Integrity Skills" },
-    { "id": "UU48sg_YidfvH6ebLW1DSL-Q", "name": "[GF Relationships] Prosper Chiu" },
-    { "id": "UUNzwsYxGc_AQSe5apbkIF6Q", "name": "[GF Relationships] Poppies Studios" },
-    { "id": "UUo9XJennsRNhyPbXCq6e8aw", "name": "[GF Relationships] Todd V Dating" },
-    { "id": "UUH7WRSfYKfLqEpepYQYby7w", "name": "[GF Relationships] Love Made Logical" },
-    { "id": "UUyynbxkQukp0quCn7eHA8_A", "name": "[GF Relationships] Fame & Fortune" },
-    { "id": "UUXam0UQg9Xr0_OarTKNMFCQ", "name": "[GF Relationships] Andrew Bustamante" },
-    { "id": "UUGLcx_fFZ3GlLXO5anHSm9w", "name": "[GF Relationships] The Jordan Harbinger Show" },
-    { "id": "UUQBzn-XGeA4sq9kB8Gl8iHg", "name": "[GF Relationships] Victoria Pfeifer" },
-    { "id": "UUZnEvGsYHhEJUy0fpVLhfog", "name": "[GF Relationships] Dawoon Kang" },
-    { "id": "UUCgrWW6fsUVdRD7xI52xhnQ", "name": "[GF Relationships] Marni Your Personal Wing Girl" },
-    { "id": "UUjTMOi3cpslA7JUmPdfD6MQ", "name": "[GF Relationships] Tripp Advice" },
-    { "id": "UULxpvEHi22zim8PqIwPmUog", "name": "[GF Relationships] Jack Gordon" },
-    { "id": "UUdga11a_dZ0d-_IYMcblsmA", "name": "[GF Relationships] Coach Kyle" },
-    { "id": "UUFodtsNVUEiPMpH7Tk5S_6A", "name": "[GF Relationships] Olivia Alexa" },
-    { "id": "UUYsWqViUNFkLaXKNR9clGLQ", "name": "[Pronounce] Julien Miquel " },
-    { "group": "Skills" },
-    { "id": "UUSH9YxXcGCaKNh1JpUy9sMg", "name": "[Cooking] GrubMarket" },
-    { "id": "UU-dDfxr6895bBrAzkjEf21g", "name": "[Cooking] W2 Kitchen" },
-    { "id": "UU8gFadPgK2r1ndqLI04Xvvw", "name": "[Cooking/Korean] Maangchi" },
-    { "id": "UUsE_m2z1NrvF2ImeNWh84mw", "name": "[Survivalist/Defense] Active Self Protection" },
-    { "id": "UUS4LBgyn1WLSojiQI4aPjtg", "name": "[Survivalist/Prepping] Survival Lilly" },
-    { "id": "UUmb2QRAjdnkse21CtxAQ-cA", "name": "[Survivalist/Prepping] City Prepping" },
-    { "id": "PLzg85AHZsA6bCVAUt4xyrAA6sGR5uYD1T", "name": "[Survivalist/Prepping] Prepping (Mines)" },
-    { "id": "UU1szFCBUWXY3ESff8dJjjzw", "name": "[Programming/Cybersecurity] Loi Liang Yang" },
-    { "id": "UUN7-kwXujdA5ZGff6EGV1Wg", "name": "[Programming/Cybersecurity] MAXI" },
-    { "id": "UU6biysICWOJ-C3P4Tyeggzg", "name": "[Programming/Cybersecurity] Low Level" },
-    { "id": "UUqndzS37vNHVrqLVAKEP2HQ", "name": "[Programming/iOS] Scott Smith" },
-    { "id": "UUO1cgjhGzsSYb1rsB4bFe4Q", "name": "[Programming/JS] Fun Fun Function" },
-    { "id": "UUTiRXlOapSWfu02rtOdaGvA", "name": "[Programming/JS] Jan Joubran" },
-    { "id": "UUsLo154Krjwhoz8W00N8ItA", "name": "[Programming/JS] Keep On Coding" },
-    { "id": "UUPbwhExawYrn9xxI21TFfyw", "name": "[Programming/JS] Pragmatic Engineer" },
-    { "id": "UUTBGXCJHORQjivtgtMsmkAQ", "name": "[Programming/JS] Steve Griffith" },
-    { "id": "UUFbNIlppjAuEX4znoulh0Cw", "name": "[Programming/JS] WebDevSimplified" },
-    { "id": "UUW5YeuERMmlnqo4oq8vwUpg", "name": "[Programming/*] The Net Ninja" },
-    { "id": "UUcgNiiErDGHICbNYtuyxW4A", "name": "[Programming/*] Andrew Codesmith" },
-    { "id": "UUnd94o169CbOIJyiEUkTL2A", "name": "[Programming/UML] Lucidchart - UML etc" },
-    { "id": "UUJf_2Ea75Wub1FHe6YjQ7Qw", "name": "[Programming/Unreal] Alex Forsythe" },
-    { "id": "UUzGcYErpBX4ldvv0l7MWLfw", "name": "[Programming/Hands-on Walkthrough] Samin Yasar" },
-    { "id": "UUCrOrYVof2KYArzTpiRJa-g", "name": "[Programming/Hands-on Walkthrough] Marina" },
-    { "id": "UUsRvxZErBo0ByyWUX_aVuvg", "name": "[Programming/Concept Walkthrough] Codacus" },
-    { "id": "UUsBjURrPoezykLs9EqgamOA", "name": "[Programming/Concept Walkthrough] Fireship" },
-    { "id": "UUJXa3_WNNmIpewOtCHf3B0g", "name": "[Programming/Concept Walkthrough] LaurieWired" },
-    { "id": "UUZzpTW8C3tNuvX2XruN-uAg", "name": "[Leetcode] MartinY Tech" },
-    { "id": "UUevUmOfLTUX9MNGJQKsPdIA", "name": "[Leetcode] NeetCodeIO" },
-    { "id": "UU3Jz-i50ImlVOe3dKlfHlgQ", "name": "[Leetcode] Brute To Best" },
-    { "id": "UUzSTy21XYTz5bpc6iKonZvA", "name": "[Leetcode] Solve with Yogi" },
-    { "id": "UUlZqy__jsIj_6RpuoJXPLjw", "name": "[Leetcode (Indian)] Joey'sTech" },
-    { "id": "UUO-kga_t6yFHa77wM63uNog", "name": "[Leetcode (Indian)] LeetQuest" },
-    { "id": "UU9bsV16gaWb9SwNuerTA00w", "name": "[Leetcode (Indian)] kawaki" },
-    { "id": "UU4MU4CoZt0GidOCpJWOd25g", "name": "[Leetcode (Indian)] CodeXtreme" },
-    { "id": "UUgscS8mBsQZ5sFRkJIFWD7Q", "name": "[AI Leverage] Jay E | RoboNuggets" },
-    { "id": "UU37JpWP5PxLSma2lh79HU9A", "name": "[AI Leverage] Duncan Rogoff | Learn Claude Code" },
-    { "id": "UUPGrgwfbkjTIgPoOh2q1BAg", "name": "[AI Leverage] David Ondrej" },
-    { "id": "UU_yjveGdyx6mqqHkHaD-_bg", "name": "[Education/medical] Larry Mellick (ER procedures) (Actual MD)" },
-    { "id": "UUMSsLqxqvZsNXi0Z-VjN89A", "name": "[Education/medical] Doctor Mike Hansen (Actual MD)" },
-    { "id": "UU6QYFutt9cluQ3uSM963_KQ", "name": "[Education/medical] Ninja Nerd Lectures" },
-    { "id": "UUKOvOaJv4GK-oDqx-sj7VVg", "name": "[Education/medical] Chubbyemu" },
-    { "id": "UUEwEYnO7yey-oBzyNu-AauQ", "name": "[Education/medical] Demystifying Medicine" },
-    { "id": "UUyjFUnWxd9ymR9Z8QXAlV3g", "name": "[Education/medical] Dr Adeleke (Actual MD)" },
-    { "id": "UUuDh74_iAumVGF8AM4FJoUw", "name": "[Education/medical] MainMD" },
-    { "id": "UUG-iSMVtWbbwDDXgXXypARQ", "name": "[Education/medical] MedCram (Actual MD)" },
-    { "id": "UUUgZq9PkDp1xaEivtcfJPSg", "name": "[Education/medical] Neuroscientifically Challenged" },
-    { "id": "UUjMCFF9O02YXlJ1MYll3k0Q", "name": "[Education/medical] Pharmacy" },
-    { "id": "UUiamy6DLsjIeCgfz8TLXg9Q", "name": "[Education/medical] Violin MD (Actual MD)" },
-    { "id": "UUU7QPxZjoJDx8Fes04GbpzA", "name": "[Education/medical] Mehlmanmedical" },
-    { "id": "UUeTTmfuH2CbbBHWLiyrNsuQ", "name": "[Education/nursing] AllNursingNotes" },
-    { "id": "UUgNlsWTmBV7s3yBqHjuqwXg", "name": "[Education/nursing] Nursing Fundamentals (HawkNurse)" },
-    { "id": "UUOKni4MYHRT45UgyMM2f0QQ", "name": "[Education/nursing] MaiMaryRN" },
-    { "id": "UUUxQWmWk1_Hk9iDRKvhH29Q", "name": "[Education/nursing] Simple Nursing" },
-    { "id": "PLzg85AHZsA6b9rFWGl5vOwkG5m6imCkwX", "name": "[Education/nursing/ICU] CCRN Disks" },
-    { "id": "UUNH3JFcQiHZLDvs8XD4Ul6w", "name": "[Education/nursing/ICU] David Woodruff (CC Made Incredibly Easy)" },
-    { "id": "PL2Fa-9lE-_PwvJECVPzyhTJCFq5nqOJHi", "name": "[Education/nursing/ICU] ICU Documentary" },
-    { "id": "UU5ADeLt8ckSBvfz0C47qbGQ", "name": "[Education/nursing/ICU] ICU Advantage" },
-    { "id": "UUUFoQUaVRt3MVFxqwPUMLCQ", "name": "[Education/Videoediting] StudioBinder" },
-    { "id": "UU_HzoVeEzCUsHJtHCemb9sg", "name": "[Education/Videoediting] Dylan John (Final Cut Pro)" },
-    { "id": "UUU88AMwgEL9An2HpdAV8DTA", "name": "[Education/Videoediting] Max || Editor (DaVinci Resolve)" },
-    { "id": "UUNEsahyXxNJvYNsMhru-UzQ", "name": "[Education/SEO] Nathan Gotch" },
-    { "id": "UUDxhBSgPvrFvyXLdpmygDhg", "name": "[Education/SEO] Edward Sturm" },
-    { "id": "UUSQ6ebJE6MTrEAN_P-L-fuA", "name": "[Education/YouTube] Film Booth" },
-    { "id": "UUGg-UqjRgzhYDPJMr-9HXCg", "name": "[Education/YouTube] Creator Insider" },
-    { "id": "UUGxjDWAN1KwrkXYVi8CXtjQ", "name": "[Education/YouTube] Think Media" },
-    { "id": "UU-PaZZpjgJ61wkK9yKfpe8w", "name": "[Education/YouTube] Aprilynne Alter" },
-    { "id": "UUamLstJyCa-t5gfZegxsFMw", "name": "[Education/YouTube] Colin and Samir" },
-    { "id": "UUlga3ybuyyjpvqsh-cf3DvQ", "name": "[Education/YouTube] Paddy Galloway (Inactive since 2022)" },
-    { "id": "UUnl8_0CEX3mRPMeg4_xEF9w", "name": "[Education/YouTube] Kallaway (Hooks)" },
-    { "id": "UUZLFu8bHbwtnIgWLg5UtINw", "name": "[Education/YouTube] vidIQ" },
-    { "id": "UU3c6jXLSMhDH6XlcoKXGryA", "name": "[Education/YouTube] Sweat Equity (Podcast)" },
-    { "id": "UUUoSr3dQcE_MWlRY1WZmCZA", "name": "[Education/YouTube] Jay Clouse (Creator Science)" },
-    { "id": "UUkRfArvrzheW2E7b6SVT7vQ", "name": "[Education/YouTube] YouTube Creators" },
-    { "id": "UU27l2ej8HQZwXrGsvAoIGBg", "name": "[Education/Tech Tips] GuideZone" },
-    { "id": "UU51UPs8iqgC6ugVROBcUQEQ", "name": "[Education/Tech Tips] Matty McTech (SetupSpawn)" },
-    { "id": "UUfJT_eYDTmDE-ovKaxVE1ig", "name": "[Education/Tech Tips] Kevin Stratvert" },
-    { "id": "UUQMyhrt92_8XM0KgZH6VnRg", "name": "[Curiosity/business] Company Man" },
-    { "id": "UUP9RPj_BG0vit2TNM7LuRxA", "name": "[Curiosity/business] Crayon Capital" },
-    { "id": "UUsdJxGA27BSz7IiPMn9VV1g", "name": "[Curiosity/business] Jack Chapple" },
-    { "id": "UUhhw6DlKKTQ9mYSpTfXUYqA", "name": "[Curiosity/business] Starter Story" },
-    { "id": "UU_IfCaHEYlyTBq0D8zuQndA", "name": "[Curiosity/business] Founders School" },
-    { "id": "UUqbuQqbxx6Kl2X_fix_-KxQ", "name": "[Curiosity/business] VrossaStudios" },
-    { "id": "UUuwpzP90g1LuGk6JUNms_AQ", "name": "[Curiosity/business] Metics Media" },
-    { "id": "UU2j9uoi_sB8MjMVn5X7w9IQ", "name": "[Curiosity/business] Grant Owen" },
-    { "id": "UUnjLwLiCVvpA5IHcMX9Ycxg", "name": "[Curiosity/business] ResinSmart - Powered by RTi" },
-    { "id": "UUsZHgjREb2YZoN6G3JqFZvg", "name": "[Curiosity/business] Steve Tan" },
-    { "id": "UU_GbPM8WZxhcsDozW5dyn0w", "name": "[Curiosity/business] Noelle Randall" },
-    { "id": "UUc8mgmxzl_Yhf9PlvElZ68w", "name": "[Curiosity/business] Marissa Van" },
-    { "id": "UUVaGBS-_oxPlOlk05zTou6w", "name": "[Curiosity/business] Redbeard" },
-    { "id": "UUeZLO2VgbZHeDcongKzzfOw", "name": "[Curiosity/music] 8-bit Music Theory" },
-    { "id": "UUnkp4xDOwqqJD7sSM3xdUiQ", "name": "[Curiosity/music] Adam Neely" },
-    { "id": "UUUyeh8X37t_xJ77M6gHb1PQ", "name": "[Curiosity/music] MangoldProject" },
-    { "id": "UU4qBiQMGSEH8f6JC5No75gQ", "name": "[Education/music] Country Song Teacher" },
-    { "id": "PLzg85AHZsA6ZiXxYJant9PXtY9AB4aaJ4", "name": "[Education/music] Music Theory" },
-    { "id": "UUMgtq3iKqYamt9C-xbxwjTA", "name": "[Education/music] Jürgen Moßgraber (Music tech, MIDI & Bitwig)" },
-    { "id": "UUC552Sd-3nyi_tk2BudLUzA", "name": "[Curiosity/science] AsapScience" },
-    { "id": "UUVQGtUcRjHTQLTTu-5s9_4Q", "name": "[Curiosity/science] Brew" },
-    { "id": "UUHYoe8kQ-7Gn9ASOlmI0k6Q", "name": "[Curiosity/science] Food Theorist" },
-    { "id": "UUOT2iLov0V7Re7ku_3UBtcQ", "name": "[Curiosity/science] Hank Green" },
-    { "id": "UUeiYXex_fwgYDonaTcSIk6w", "name": "[Curiosity/science] MinuteEarth" },
-    { "id": "UUU3O44rsPrzWte1cTx4LXWw", "name": "[Curiosity/science] EarthquakeSim" },
-    { "id": "UUY1kMZp36IQSyNx_9h4mpCg", "name": "[Curiosity/science] Mark Rober" },
-    { "id": "UU513PdAP2-jWkJunTh5kXRw", "name": "[Curiosity/science] CrunchLabs" },
-    { "id": "UUZYTClx2T1of7BRZ86-8fow", "name": "[Curiosity/science] 👀 SciShow" },
-    { "id": "UUsXVk37bltHxD1rDPwtNM8Q", "name": "[Curiosity/science] Kurzgesagt – In a Nutshell" },
-    { "id": "UUM-z70LczaezwULslW3MclA", "name": "[Curiosity/science] Curio" },
-    { "id": "UUdj81K2JUfniwCeplrLr7Hg", "name": "[Curiosity/science] REK (Robot Fights)" },
-    { "group": "Stocks" },
-    { "id": "UUEhlaz7bPPR0v3HwK6p2HXQ", "name": "[Stocks] Predicting Alpha" },
-    { "id": "UU0ep2A36j7gTFdqW2Yvngbg", "name": "[Stocks] Tori Trades" },
-    { "id": "UUSDJl5c-AvvQvgsnKB4QKOA", "name": "[Stocks] The Smart Option Seller" },
-    { "id": "UUGy7SkBjcIAgTiwkXEtPnYg", "name": "[Stocks] Andrei Jikh" },
-    { "id": "UUmrU1HFPpy5DfUySK6okqEA", "name": "[Stocks] Lewis Jackson Investing" },
-    { "id": "UUr9PVIuy5OEsu8QxqQ5AaVg", "name": "[Stocks] Peachy Investor" },
-    { "id": "UUJl_pCriHDZMJ_cj_Hr3f8Q", "name": "[Stocks/Fintech] The Financial News Network" },
-    { "id": "UUASM0cgfkJxQ1ICmRilfHLw", "name": "[Stocks] Patrick Boyle (SocialProved:MultiManagerHedgeFunds)" },
-    { "id": "UUYOeHB_6qCe6dx0ElfbB2dA", "name": "[Stocks] Fundamental Edge (SocialProved:MultiManagerHedgeFunds)" },
-    { "id": "UUVarqoASs10uJddcV8hNJeA", "name": "[Stocks] Pitch The PM (SocialProved:MultiManagerHedgeFunds)" },
-    { "group": "AI" },
-    { "id": "UU5l7RouTQ60oUjLjt1Nh-UQ", "name": "[AI/News] AI Revolution" },
-    { "id": "UUKL2vQojtllNDGFT9aAVpuA", "name": "[AI/News] AI Unfiltered" },
-    { "id": "UUA00QTLGuJ0I0wpEjLGAm9Q", "name": "[AI/News] Stacked Podcast" },
-    { "id": "UUrJrY9gMcbRL2APnFCXiuBQ", "name": "[AI/News] Christian Peverelli" },
-    { "id": "UUQYFDKmxPD2Nlbp5xvLMqPg", "name": "[AI/News] Applorable" },
-    { "id": "UUHCCGSnjLpHwL2bv-d4yz7g", "name": "[AI/News] There's An AI For That" },
-    { "id": "UUkrTgKhXqEt_L9woc43K0BA", "name": "[AI/News] AI Honeycove" },
-    { "id": "UUawZsQWqfGSbCI5yjkdVkTA", "name": "[AI/News] Matthew Berman" },
-    { "id": "UUzM9uwWhwEtoSeRre_bb63w", "name": "[AI/News] The Humans In The Loop" },
-    { "id": "UUx6DHDTNNfbrsQbtXK03sXg", "name": "[AI/News] 👂 STARTUP HAKK" },
-    { "id": "UUGIiO6Uo8V8vkuLOcFvf3ZQ", "name": "[AI/News] BitBiasedAI" },
-    { "id": "UUdXepVOHXZ-fMCA8eeXz5bw", "name": "[AI/News] The Logo Story" },
-    { "id": "UUCRxYlYOmLE2l5wxs3ckJtg", "name": "[AI/News] In the Loop AI" },
-    { "id": "UUT5UtQEMHA-aeg05xzCHFPw", "name": "[AI/News] Other Machine" },
-    { "id": "UUoLkl5BqGajdOq814nA9KdQ", "name": "[AI/News] Nikandr Surkov" },
-    { "id": "UUbYnO9HmW1MxJbTiMjp4-tQ", "name": "[AI/News] Soon" },
-    { "id": "UU_RovKmk0OCbuZjA8f08opw", "name": "[AI/Tools & Tutorials] Futurepedia" },
-    { "id": "UUPDm-rX4uEvJqAgFV6WBYWw", "name": "[AI/Tools & Tutorials] AI Mind Revolution" },
-    { "id": "UU7dDxcJywuKqzvsoJLCM4bQ", "name": "[AI/Tools & Tutorials] Mark Gadala-Maria" },
-    { "id": "UUKlytYAOLYsiz6sY0zzmY4A", "name": "[AI/Tools & Tutorials] Krystian Wojtarowicz AI" },
-    { "id": "UUKtumk72QC3XBb_VWSMQAHg", "name": "[AI/Tools & Tutorials] 9x" },
-    { "id": "UUj2zirDn1hkPKSARbARfeQw", "name": "[AI/Tools & Tutorials] Paul James (iampauljames)" },
-    { "id": "UUFeFVytEkT8kaqPCJZGFswg", "name": "[AI/Tools & Tutorials] Austin Marchese" },
-    { "id": "UU3KK7ENB_ierAXvrxVNnbZQ", "name": "[AI/Tools & Tutorials] Ben AI" },
-    { "id": "UUQM_HxoKmza1simMUchYfVA", "name": "[AI/Tools & Tutorials] Jon Law" },
-    { "id": "UUSZIWbIj5rI4GmzTMOX4zfQ", "name": "[AI/Tools & Tutorials] Chad Sheppard" },
-    { "id": "UUjc1vfduI7BhVMXBLJLDjmA", "name": "[AI/Tools & Tutorials] Brock Mesarich | AI for Non Techies" },
-    { "id": "UUmeU2DYiVy80wMBGZzEWnbw", "name": "[AI/Tools & Tutorials] Paul J Lipsky" },
-    { "id": "UURYY7IEbkHLH_ScJCu9eWDQ", "name": "[AI/Tools & Tutorials] How I AI" },
-    { "id": "UUgUfJoPtkt7-RiiuYh4vmGA", "name": "[AI/Tools & Tutorials] Kai (Local AI - Maxxing)" },
-    { "id": "UUsKYafvITnbkdEdqwSzlW9Q", "name": "[AI/Coding & Agents] Samnang Aing" },
-    { "id": "UUNZEktrsM5oJZ-MK4jKPMOQ", "name": "[AI/Coding & Agents] The Next New Thing" },
-    { "id": "UUOXRjenlq9PmlTqd_JhAbMQ", "name": "[AI/Coding & Agents] Eric Tech" },
-    { "id": "UUMcoud_ZW7cfxeIugBflSBw", "name": "[AI/Coding & Agents] Riley Brown" },
-    { "id": "UUbo-KbSjJDG6JWQ_MTZ_rNA", "name": "[AI/Coding & Agents] Nick Saraev" },
-    { "id": "UU2ojq-nuP8ceeHqiroeKhBA", "name": "[AI/Coding & Agents] Nate Herk | AI Automation" },
-    { "id": "UUyAY55mVqpUOrEPz_OoA3yA", "name": "[AI/Coding & Agents] Johnathan Mo" },
-    { "id": "UUruPFdKtGG8Oz5dvha6WWgA", "name": "[AI/Coding & Agents] Tristen O'Brien" },
-    { "id": "UUl4nXWTkPOqmKlEmIN5_TJQ", "name": "[AI/Coding & Agents] Hasan Aboul Hasan" },
-    { "id": "UUUX5AP1M0mBbgUi_WklPbOQ", "name": "[AI/Coding & Agents] Nick Automates" },
-    { "id": "UUJKzyA7mf4L6CtdNuRFExTw", "name": "[AI/Coding & Agents] Maddy Zhang" },
-    { "id": "UUelfWQr9sXVMTvBzviPGlFw", "name": "[AI/Coding & Agents] AI LABS" },
-    { "id": "UU4wbCxRPSrkbp5BNsNczbIQ", "name": "[AI/Coding & Agents] ZazenCodes" },
-    { "id": "UUxLzvFAUbpdNUIh0hGsEH0w", "name": "[AI/Coding & Agents] Sharbel A." },
-    { "id": "UUWKFTSo4DWC2dhFOsxMDyFA", "name": "[AI/Coding & Agents] Fabian Markl" },
-    { "id": "UUZf_9SblvM8iTTkouFEcHtA", "name": "[AI/Coding & Agents] Marina Wyss - AI & Machine Learning" },
-    { "id": "UUfQNB91qRP_5ILeu_S_bSkg", "name": "[AI/Coding & Agents] Alex Finn" },
-    { "id": "UUBX__dPYqDFqAN4QcWbnUbw", "name": "[AI/Coding & Agents] Ras Mic" },
-    { "id": "UUbRP3c757lWg9M-U7TyEkXA", "name": "[AI/Coding & Agents] Theo - t3.gg" },
-    { "id": "UUL9S_mHsL0ihkXQMh80WYtg", "name": "[AI/Coding & Agents] Serop | AI Automation" },
-    { "id": "UUvM5YYWwfLwpcQgbRr68JLQ", "name": "[AI/Coding & Agents] Adrian Twarog" },
-    { "id": "UUswG6FSbgZjbWtdf_hMLaow", "name": "[AI/Coding & Agents] Matt Pocock" },
-    { "id": "UUnNA2EuEVybpo3WGEace4HQ", "name": "[AI/Coding & Agents] AI Impact" },
-    { "id": "UUED3hlYdD0SlCff7jJ8tF3Q", "name": "[AI/Video & Creative] AI Samson" },
-    { "id": "UU_fWblEU5ZbrsLZG5H4CZtA", "name": "[AI/Video & Creative] Marcin AI" },
-    { "id": "UUqcCVUAeQg90KQknq7H-7uA", "name": "[AI/Video & Creative] Sebastien Jefferies" },
-    { "id": "UURSGFmnr3FJ2NBdWaoqJrnQ", "name": "[AI/Video & Creative] SimpliGen" },
-    { "id": "UUIcnYEnoWTaKD0XRzdH8Rtw", "name": "[AI/Video & Creative] Dom the AI Tutor" },
-    { "id": "UUUb7KwmlVSSCnPu5KEhym8A", "name": "[AI/Video & Creative] AI Video School" },
-    { "id": "UUlnFtyUEaxQOCd1s5NKYGFA", "name": "[AI/Video & Creative] Curious Refuge" },
-    { "id": "UUdR7eGozLjafYMTd2BFnJaQ", "name": "[AI/Video & Creative] Youri van Hofwegen" },
-    { "id": "UUNuJJ38qSq8LMiltOZTgzaw", "name": "[AI/Video & Creative] Sirio" },
-    { "id": "UURW08KcTVjXEmBzBsVl7XjA", "name": "[AI/Video & Creative] Stefan 3D AI (AI games & 3D)" },
-    { "id": "UUdNj_PP__5kKtjZabuEjbqA", "name": "[AI/Video & Creative] Dan Kieft" },
-    { "id": "UUKBURc62w9crMI1BhzHRnvw", "name": "[AI/Video & Creative] Mickmumpitz" },
-    { "id": "UU9Ryt3XOGYBoAJVsBHNGDzA", "name": "[AI/Video & Creative] Theoretically Media" },
-    { "id": "UU5Wz4fFacYuON6IKbhSa7Zw", "name": "[AI/Video & Creative] MattVidPro" },
-    { "id": "UUc1qMq2UBJD9cSKbeBwGoZQ", "name": "[AI/Video & Creative] Tao Prompts" },
-    { "id": "UUKBj5HPTd64zoQmkGNseKUw", "name": "[AI/Video & Creative] Jack Vs. AI" },
-    { "id": "UUEAbqW0HFB_UxZoUDO0kJBw", "name": "[AI/Video & Creative] Aitrepreneur" },
-    { "id": "UU4-5v-f-xKnbi1yaAuRSi_w", "name": "[AI/Video & Creative] Nerdy Rodent" },
-    { "id": "UUvKqTb-65iAmXK59sFNKINQ", "name": "[AI/Video & Creative] Sebastian Kamph" },
-    { "id": "UUXyqlW3MOTbhpQIMapXMOSQ", "name": "[AI/Video & Creative] Content Creators (ContentCreator.com)" },
-    { "id": "UUh13OyDSm-Kb8ij3yZArtFg", "name": "[AI/Video & Creative] Higgsfield AI" },
-    { "id": "UU-ew9TfeD887qUSiWWAAj1w", "name": "[AI/Video & Creative] ElevenLabs" },
-    { "id": "UUsOXR1n2MR15vuK2htE5EkQ", "name": "[AI/Video & Creative] ComfyUI" },
-    { "id": "UUWfFjWgS2zg7AXftSU0EStw", "name": "[AI/Video & Creative] AI Art Pipeline (ComfyUI & RunPod)" },
-    { "id": "UUVV5x_HogdNc1Yw_ZMvY1hQ", "name": "[AI/Video & Creative] Bjørn Furuknap (ComfyUI)" },
-    { "id": "UU4KbVbdWSX6TKPF7rZogyCQ", "name": "[AI/Video & Creative] HearmemanAI (ComfyUI & RunPod)" },
-    { "id": "UU6DRekY8uCmZ64EQM7S-WTg", "name": "[AI/Video & Creative] Magno Borgo (ComfyUI)" },
-    { "id": "UUPjNBjflYl0-HQtUvOx0Ibw", "name": "[AI/Business] Greg Isenberg" },
-    { "id": "UUGZoiBMCFQtd8jEc3ZSWh_Q", "name": "[AI/Business] The Boring Marketer" },
-    { "id": "UUdrYxpEy-e8uVDWYzFK3dCA", "name": "[AI/Business] Albert Olgaard" },
-    { "id": "UUTn3YJYhXhjWAJgRawrcS9g", "name": "[AI/Business] Weng AI | Invest 10x Smarter" },
-    { "id": "UUb9nQthIifgYhHvtU2i2mFg", "name": "[AI/Business] Richard Yu" },
-    { "id": "UUDz2eRrUEml5wgMdAFH775w", "name": "[AI/Business] Marchal Mboumba" },
-    { "id": "UUiGWNa6QK6CiKPvv5-YPv8g", "name": "[AI/Business] Sabrina Ramonov" },
-    { "id": "UUA-mWX9CvCTVFWRMb9bKc9w", "name": "[AI/Business] Dan Martell" },
-    { "id": "UU878Wt_K2I_xSWBt10ViekA", "name": "[AI/Business] Simon Beard" },
-    { "id": "UUHvRo9vBRlg66j5_bQLHw8w", "name": "[AI/Business] Jensen Tung" },
-    { "id": "UUuvjQYKukKjVyhSVxQibgOw", "name": "[AI/Business] The Calum Johnson Show" },
-    { "id": "UULOzkJ9W9fntCGyYfUwMPew", "name": "[AI/Business] Patrick Dang" },
-    { "id": "UU4FK5DEcMLB3CyJcbJfZEJA", "name": "[AI/Business] Nick Puru | AI Automation" }
+      },      
+      {
+        "heading": "Pop Culture",
+        "rows": [
+          [{ "label": "News" }, { "label": "Opinion" }],
+          [{ "label": "Marvel" }, { "label": "Zelda" }, { "label": "Consp" }],
+          [{ "label": "Review" }, { "label": "Trailer" }]
+        ]
+      },
+      {
+        "heading": "Learn Skills",
+        "rows": [
+          [
+            { "label": "AI film making", "filter": "AI/Video & Creative" },
+            { "label": "Video editing", "filter": "Education/Videoediting" },
+            { "label": "Stocks" }
+          ],
+          [
+            { "label": "Cooking" },
+            { "label": "Prepping" },
+            { "label": "Fitness" }
+          ]
+        ]
+      }
+    ]
+  },
+  { "group": "Mood" },
+  {
+    "id": "RD0EVVKs6DQLo",
+    "name": "[Mood/Music/FOMA or Keep the beat] `Top Music Videos (Shuffle)"
+  },
+  {
+    "id": "PLzg85AHZsA6YMUlYeIxM80Qm_wM1UbZda",
+    "name": "[Mood/Concentration] Environment Busy (Shuffle)"
+  },
+  {
+    "id": "PLzg85AHZsA6ZI6491YhRAMIniGZvY_yxW",
+    "name": "[Mood/Concentration] Studying music (Shuffle)"
+  },
+  {
+    "id": "PLzg85AHZsA6aMazn2DAMV-mscaVPONISA",
+    "name": "[Mood/Concentration] Coding music (ADHD-Stationary) (Shuffle)"
+  },
+  {
+    "id": "PLzg85AHZsA6Z3jwM_jYHoi40AMhPUeU7_",
+    "name": "[Mood/Concentration] Intense (ADHD-Stationary) (Shuffle)"
+  },
+  {
+    "id": "PLzg85AHZsA6Z0dmqF0A8LxVf1ojZZwfUm",
+    "name": "[Mood/Concentration] Keep the beat going (ADHD-Stationary) (Shuffle)"
+  },
+  {
+    "id": "PLzg85AHZsA6Zj3uvxiCgaiQH_ZqEuMZCz",
+    "name": "[Mood/Concentration] Coffee Shop Chill Playlist (Aka Starbucks Music) (Shuffle)"
+  },
+  {
+    "id": "PLzg85AHZsA6ZTv128rwSO691EMOVsOih1",
+    "name": "[Mood/Concentration] Time-Lapsed Background Music (Shuffle)"
+  },
+  {
+    "id": "PL0dHPmqhiLT5kz6MIyCd9pORdFBekkqRZ",
+    "name": "[Mood/Moving] K-Pop 1 (ADHD-Moving) (Shuffle)"
+  },
+  {
+    "id": "PLRE-KPKnAb-oqDKZCEbDN_Q8DnWPXxJr9",
+    "name": "[Mood/Moving] K-Pop 2 (ADHD-Moving) (Shuffle)"
+  },
+  {
+    "id": "PL6xWsUSPh7d7m6S_NQrArkUQknoj5HM6E",
+    "name": "[Mood/Moving] K-Pop 3 (ADHD-Moving) (Shuffle)"
+  },
+  {
+    "id": "UUYNGYQiB3tvOv8uza8cAjJQ",
+    "name": "[Mood/Music] Aluna George (Shuffle)"
+  },
+  {
+    "id": "UU5-gWZXAQqSGVfPHkA7NRiQ",
+    "name": "[Mood/Music] Bebe Rexha (Shuffle)"
+  },
+  {
+    "id": "UUiGm_E4ZwYSHV3bcW1pnSeQ",
+    "name": "[Mood/Music] Billie Eilish (Shuffle)"
+  },
+  {
+    "id": "UU-J-KZfRV8c13fOCkhXdLiQ",
+    "name": "[Mood/Music] Dua Lipa (Shuffle)"
+  },
+  {
+    "id": "PLUBfAAO0X0TfEgkI6c-nS8vcJ5UDiFnKI",
+    "name": "[Mood/Music] Halsey (Shuffle)"
+  },
+  {
+    "id": "PLt76zUfZPnMqP7ac510qBnSq1UIouv8GN",
+    "name": "[Mood/Music] Steve Aoki DJ / Ultra Music (Shuffle)"
+  },
+  {
+    "id": "PLI_7Mg2Z_-4JiTe-Mcr9XmxXJLQ53Pppq",
+    "name": "[Mood/Music] New Music Videos 2026 (Shuffle)"
+  },
+  {
+    "id": "RDAMVMNKM5BO0KmCk",
+    "name": "[Mood/Music/FOMA or Keep the beat] `Top Music (Shuffle)"
+  },
+  {
+    "id": "PLzg85AHZsA6ZlifEB2fPHGt8AKBThlV1H",
+    "name": "[Mood/Music/Lively] Concerts (Shuffle)"
+  },
+  {
+    "id": "UUDsYDtM5BNXz-6OzZlad4ew",
+    "name": "[Mood/Music/Video-Mashup] Lana Del Rey 1 (Shuffle)"
+  },
+  {
+    "id": "UUpqUuir75c-fuyvpMvyxbqQ",
+    "name": "[Mood/Music/Video-Mashup] Lana Del Rey 2 (Shuffle)"
+  },
+  {
+    "id": "UUTnnt5H-yzh-UJ9ZNbC6gtg",
+    "name": "[Mood/Music/Videogames/Zelda] Hero's Journey (Shuffle)"
+  },
+  {
+    "id": "PLzg85AHZsA6bv5Htvma3uonfFSrCoxjSz",
+    "name": "[Mood/Nostalgia] Nostalgia (Shuffle)"
+  },
+  {
+    "id": "PLAs1Kha_R9dLUSxTSb4wLHen4MAQDRIZ_",
+    "name": "[Mood/Nostalgia] Zelda OoT (Shuffle)"
+  },
+  {
+    "id": "UUynijyjqY-u6z8_sGKgCErg",
+    "name": "[Mood/Fun/Medieval-Remix] Beedle The Bardcore (Shuffle)"
+  },
+  {
+    "id": "UUtABl8Nh40_duYywblorlng",
+    "name": "[Mood/Fun/Medieval-Remix] Cornelius Link (Shuffle)"
+  },
+  {
+    "id": "UUoHADl4OyR5P7qaDNst28nQ",
+    "name": "[Mood/Fun/Medieval-Remix] Constantine Bard (Shuffle)"
+  },
+  {
+    "id": "UUOVcAiUMS7RZ6RVUcrwAYXA",
+    "name": "[Mood/Oldies] Nemo's Dreamscapes (Shuffle)"
+  },
+  {
+    "id": "UU4lp9Emg1ci8eo2eDkB-Tag",
+    "name": "[Mood/<b>Relaxed</b>] Nature Relaxation Films (Shuffle)"
+  },
+  {
+    "id": "PLzg85AHZsA6ZDbR6QIVy46mG1LBmnTVHn",
+    "name": "[Mood/Relaxed] Playlist (Shuffle)"
+  },
+  {
+    "id": "UU4738z_3cmq7Kppo7q8-6ZA",
+    "name": "[Mood/Scenic/Adventures] Brandon Gross (Shuffle)"
+  },
+  {
+    "id": "UUg8VTeeN4BglqmI1_CBlABg",
+    "name": "[Mood/Scenic/Animals] Ocean Conservation Namibia (Shuffle)"
+  },
+  {
+    "id": "PLhL_S0-viGyJIovS35m0Ei_CbXAqjdvOm",
+    "name": "[Mood/Sleep] _Sleep Playlist (Shuffle)"
+  },
+  {
+    "id": "PLzg85AHZsA6Z8EmcIryHG8yM7_qvkFCXE",
+    "name": "[Mood/Sleep] Boring Playlist (Shuffle)"
+  },
+  {
+    "id": "UUISMdsCs7nzk3spMuh7GFDA",
+    "name": "[Mood/Sleep] The Boring Channel (Lawn cut etc) (Shuffle)"
+  },
+  {
+    "id": "UUubqOcCz8wzk4y-sKrqjCRQ",
+    "name": "[Mood/Sleep] Stories from Sleepy Cat Meditations (Shuffle)"
+  },
+  {
+    "id": "PLzg85AHZsA6asto33Xtovd4vvnZku-UrC",
+    "name": "[Mood/Sleep] Yawning (Shuffle)"
+  },
+  {
+    "id": "PLzg85AHZsA6aPadUZd7IuCaCtXEDPqQLd",
+    "name": "[Mood/Sleep] White Noise (Shuffle)"
+  },
+  {
+    "id": "PLzg85AHZsA6ZR2sayII1ahKM5jiwQHTAY",
+    "name": "[Mood/Sleep] Tips (Shuffle)"
+  },
+  {
+    "id": "UUIrn3pSjhCLp8xA7JXxi6Bw",
+    "name": "[Mood/<b>Motivation</b>] MulliganBrothers Motivation (Shuffle)"
+  },
+  {
+    "id": "UU3gWv-0A3qEeFBJESlsJa0g",
+    "name": "[Mood/Motivation] HES Motivation (Shuffle)"
+  },
+  {
+    "id": "UUrTlvJkxo5LmCvwz8k3aXLA",
+    "name": "[Mood/Motivation/Workout] Beast Motivation (Shuffle)"
+  },
+  {
+    "id": "UUNMJLu39B4DPjSM_USGYTUw",
+    "name": "[Mood/Motivation/Workout] Alpha Motivation (Shuffle)"
+  },
+  { "group": "House Hearings" },
+  {
+    "id": "UUuwpe69VxVzy4maI6ymmm6A",
+    "name": "[House Hearings] 👂 House Oversight Hearings (Passive noise)"
+  },
+  {
+    "id": "PLMZ-tyaRIY2Me-okDj0xNSLGp2VlYAbvt",
+    "name": "[House Hearings] 👂 House Oversight Hearings 2025 (Passive noise)"
+  },
+  {
+    "id": "PLO_s2r_BcxYP8xG4vNxutKN3koV_2BdAL",
+    "name": "[House Hearings] 👂 House Hearings 2025 (Passive noise)"
+  },
+  {
+    "name": "[House Hearings] 👂 House Oversight Hearings in 2026 (Manual) (Passive noise)",
+    "open": "https://www.youtube.com/results?search_query=House+Oversight+Hearings&sp=EgIYAg%253D%253D",
+    "instructions": "There is no 2026 playlist yet, so a YouTube search for House Oversight Hearings (videos over 20 minutes) is open in a new tab. Play a 2026 hearing there as background audio. To play that channel’s uploads here instead, copy the channel URL, paste it into Playlist ID and press Run."
+  },
+  { "group": "Practice" },
+  { "section": "NLP" },
+  { "id": "PLzg85AHZsA6ZywR0RV2Qb_Ioycr0Kt3Ri", "name": "NLP (Shuffle)" },
+  { "id": "PLzg85AHZsA6YrbdijnTJb2RkdNj4sq1P9", "name": "NLP New Me" },
+  {
+    "id": "PLzg85AHZsA6aAzWkA7T8haO2Xgm6-AN2a",
+    "name": "NLP Appreciation (Shuffle)"
+  },
+  {
+    "id": "PLzg85AHZsA6YhmNUgr5q88EhI44COyPO1",
+    "name": "NLP Motivation (Shuffle)"
+  },
+  {
+    "id": "PLzg85AHZsA6YX5IsEVSBfIcn77PwoNGAj",
+    "name": "NLP Release (Shuffle)"
+  },
+  {
+    "id": "PLzg85AHZsA6bHNkRFFCfQ1b8niel-59P1",
+    "name": "NLP Tactile push (Shuffle)"
+  },
+  {
+    "id": "PLzg85AHZsA6aIplM6VEtNHYPzwJjpHxFZ",
+    "name": "NLP Do music (Shuffle)"
+  },
+  { "id": "PLzg85AHZsA6YeKXI8J1YX7CcQFk0zMPmr", "name": "NLP Gf (Shuffle)" },
+  { "id": "PLzg85AHZsA6bqXyObhmpKsHwvjx7fI6Ot", "name": "NLP Gym (Shuffle)" },
+  {
+    "id": "PLzg85AHZsA6YxeSrIsUii7t2KY7VkJkYz",
+    "name": "NLP Fit Pvt (Shuffle)"
+  },
+  {
+    "id": "PLzg85AHZsA6ai6VNbkZKw8jfTa31lInCA",
+    "name": "NLP Talk well (Shuffle)"
+  },
+  { "section": "Loopable Learning" },
+  { "name": "_Loopable passive learning____________________________________" },
+  {
+    "name": "_Squeezing in as background noise, and to play before bed__________"
+  },
+  {
+    "id": "PLzg85AHZsA6Y4k5I0lYuyS_NF0TNdzRTA",
+    "name": "Loopable Learning 1 - Z (Shuffle)"
+  },
+  {
+    "id": "PLzg85AHZsA6aXH61WJxmySOrXThJsul6p",
+    "name": "Loopable Learning 2 - JD (Shuffle)"
+  },
+  {
+    "id": "PLzg85AHZsA6azjyOhIGDW7xorhjAnuE-0",
+    "name": "Loopable Learning 3 - DH (Shuffle)"
+  },
+  {
+    "id": "PLzg85AHZsA6ZgE9P4rUv79hv6aEk4xgzp",
+    "name": "Loopable Learning 4 - DRP (Shuffle)"
+  },
+  {
+    "id": "PLzg85AHZsA6bmygq4JphSVOeGW3fm6kYz",
+    "name": "Loopable Learning 5 - DPP (Shuffle)"
+  },
+  { "group": "Comedy" },
+  {
+    "id": "UUqp9YsX6sR7i93CY4yGsAow",
+    "name": "[Comedy] Animated (Comedy Central)"
+  },
+  { "id": "UUu4X846OSea5YU6S8fIpy1A", "name": "[Comedy] BigDawsTV" },
+  { "id": "UU8OJagbECdNfwOpAxHPxSgg", "name": "[Comedy] Cassady Campbell" },
+  { "id": "UUcoDpbA4c9HQY0AjKHSlKLg", "name": "[Comedy] Cer Spence" },
+  { "id": "UUPHeAtHSXnymNh8b_Kkj2rw", "name": "[Comedy] Cherdleys" },
+  { "id": "UUR0VLWitB2xM4q7tjkoJUPw", "name": "[Comedy] Creations Ross" },
+  { "id": "UUGAY8t6KCq0tXyBFfjXeHZw", "name": "[Comedy] Ed Bassmaster" },
+  {
+    "id": "UU-sm0NsZ5p_q4xGlE--tHuA",
+    "name": "[Comedy] Eric Kanevsky Clips (Prev channel banned)"
+  },
+  { "id": "UUaMeP81UxZ8YVsREVS1aBHA", "name": "[Comedy] Everything Pokelawls" },
+  {
+    "id": "UU4PooiX37Pld1T8J5SYT-SQ",
+    "name": "[Comedy] Good Mythical Morning"
+  },
+  { "id": "UUCIVKWTfWQXrSPdIxnNlZ4Q", "name": "[Comedy] Jon Bravo" },
+  { "id": "UUpsSadsgX_Qk9i6i_bJoUwQ", "name": "[Comedy] Just For Laughs Gags" },
+  { "id": "UU7_YxT-KID8kRbqZo7MyscQ", "name": "[Comedy] Markiplier" },
+  { "id": "UUX6OQ3DkcsbYNE6H8uQQuVA", "name": "[Comedy] MrBeast" },
+  { "id": "UUdcUmdOxMrhRjKMw-BX19AA", "name": "[Comedy] Niko Omilana" },
+  { "id": "UUeE3lj6pLX_gCd0Yvns517Q", "name": "[Comedy] Ozzy Man Reviews" },
+  { "id": "UU6xZdbLoWpE07omW0xvBOBw", "name": "[Comedy] Professor Lando" },
+  { "id": "UUWGmhDFi3fB5DA1nuVRsPIQ", "name": "[Comedy] Reactistan" },
+  {
+    "id": "UUqYlcD2MurA9YWe7D911w7A",
+    "name": "[Comedy] Ross Smith aka Crazy Grandma"
+  },
+  { "id": "UUhQvODKsbmt-A8bgLauCMqA", "name": "[Comedy] Steezy Kane" },
+  { "id": "UUJv5T2W-D3K3fYO0prgv5uw", "name": "[Comedy] Steven Schapiro" },
+  { "id": "UU55JghDUfUatuLc1wp4uGoA", "name": "[Comedy] SteveWillDoIt" },
+  { "id": "UUSrnmu3W6YXWU_85DKT5arg", "name": "[Comedy] ThatWasEpic" },
+  { "id": "UUtfHXfx7Gz-drag8I67PTFQ", "name": "[Comedy] TheButtingHeads" },
+  { "id": "UUvkdpLN1agXoiRWEWTtXqjw", "name": "[Comedy] TopNotch Idiots" },
+  { "id": "UUYF1kiTFCcYPqGTqXKt3JJg", "name": "[Comedy] Papa Meat" },
+  { "id": "UUfBLdldyxStkLfACw2Zqoaw", "name": "[Comedy] Matthew McCleskey" },
+  { "id": "UUWBWgCD4oAqT3hUeq40SCUw", "name": "[Comedy] Sambucha" },
+  { "id": "UUsiqlKIUDHZJVG4smMvhF4w", "name": "[Comedy] N3ON" },
+  { "id": "UUeSBBbpfoHUe_ebif4p1D9A", "name": "[Comedy] Bonnie" },
+  { "id": "UU-Y6B7OAvwq7EeTR_FZeZyg", "name": "[Comedy] Brady Shepherd" },
+  {
+    "id": "UUInnDakt79ss0IWJfXcS8og",
+    "name": "[Comedy] Frankie LaPenna Vlogs"
+  },
+  { "id": "UUY4xpHkk6y-cBmdjWzwPANg", "name": "[Comedy] Eugene DingleBerry" },
+  { "id": "UUbaGn5VkOVlcRgIWAHcrJKA", "name": "[Comedy/Game Shows] Cut" },
+  {
+    "id": "UUWb0O7gdabdhZd62xiHTp0Q",
+    "name": "[Comedy/Game Shows] David Alvareeezy"
+  },
+  { "id": "UUEEYC7-n3iCQSyZBAZOmpEg", "name": "[Comedy/Game Shows] OG Crew" },
+  {
+    "id": "UU6IMI_my_euYVZBDTF7X1-Q",
+    "name": "[Comedy/Game Shows] Channel 4.0"
+  },
+  { "id": "UUJjSDX-jUChzOEyok9XYRJQ", "name": "[Comedy/Game Shows] Jubilee" },
+  {
+    "id": "UUY7jEIXpO4lYuRgKpreL0WQ",
+    "name": "[Comedy/Game Shows] The Last Talk Show"
+  },
+  {
+    "id": "UUP8dEm4e63fY8rG-cQXgo7A",
+    "name": "[Comedy/Game Shows] UDY (Loyalty Tests)"
+  },
+  { "id": "UUOYXMJcUXo58HmJN1vuzKUA", "name": "[Comedy/Game Shows] JOE UK" },
+  { "id": "UUP0_k4INXrwPS6HhIyYqsTg", "name": "[Comedy/Asian] Steven He" },
+  {
+    "id": "UUutXfzLC5wrV3SInT_tdY0w",
+    "name": "[Comedy/Asian] Wong Fu Productions"
+  },
+  {
+    "id": "UUfPhyExfcaqJBKc3HO3cNBw",
+    "name": "[Comedy/Asian] JustKiddingNews"
+  },
+  { "id": "UUpMNRVfCv9B_MdfJe6ij9Aw", "name": "[Comedy/Clips] Ghrey" },
+  { "id": "UUizbjdVRrT_lw85kV7iRUAQ", "name": "[Comedy/Clips] Twitch Lulz" },
+  {
+    "id": "UUReyCcM-8JXsstlj89R8kGQ",
+    "name": "[Comedy/Clips] Viral Monkey (Try not to laugh / WOW compilations)"
+  },
+  {
+    "id": "UUxOGHW-aqciBe5Wjq8ltzOg",
+    "name": "[Comedy/Prankcalls] Ownage Pranks"
+  },
+  {
+    "id": "UU7zsxKqd5MicTf4VhS9Y74g",
+    "name": "[Comedy & Opinion] Kurtis Conner"
+  },
+  {
+    "id": "UUNbphYSpy5vF1sGHB-RSmlQ",
+    "name": "[Behind-the-scenes/Comedy] Full Send (Nelk's MTVJesse)"
+  },
+  { "group": "Crimes" },
+  {
+    "id": "UUhaEeYV0iibwFqrmFYTweVA",
+    "name": "[Police Cams] Real World Police"
+  },
+  { "id": "UUjnYCUIym8wNRjLtZCc6gNg", "name": "[Police Cams] Dr Insanity" },
+  { "id": "UUfgNymyIyBieok94LRXPO1A", "name": "[Police Cams] Johnth Smith" },
+  { "id": "UUW8Oog9pSV5i4pC4aEB50dw", "name": "[Police Cams] Police Watch" },
+  { "id": "UUgG28RTH48Imf8feEUycW8A", "name": "[Police Cams] MrBroken" },
+  { "id": "UUCKkuXux09y-TCg-BQxCjNA", "name": "[Police Cams] Code Blue Cam" },
+  { "id": "UUhf3UCRLbu6n16wmqtKhs3w", "name": "[Police Cams] Midwest Crime" },
+  {
+    "id": "UUXmXcIYh5T29nmWKAZiEc6g",
+    "name": "[Police Cams] Crime Chronicles"
+  },
+  { "id": "UU_0osV_nf2b0sIbm4Wiw4RQ", "name": "[Scammers] IRLrosie" },
+  { "id": "UUBNG0osIBAprVcZZ3ic84vw", "name": "[Scammers] Jim Browning" },
+  { "id": "UUca2961Ton2js_f9IDXK9Wg", "name": "[Scammers] Trilogy Media" },
+  { "id": "UUm22FAXZMw1BaWeFszZxUKw", "name": "[Scammers] Kitboga" },
+  { "id": "UUC9EjyMN_hx5NdctLBx5X7w", "name": "[Scammers] Scammer Payback" },
+  { "id": "UU08wjDF9zjJuU8Y6cEG2pHA", "name": "[Scammers] mrwn" },
+  { "id": "UU31msahuXK0g6Keb27d1wog", "name": "[Scammers] NanoBaiter" },
+  { "id": "UUFQMnBA3CS502aghlcr0_aw", "name": "[Fraud] Coffeezilla" },
+  { "id": "UUFgSizoPkSkkldoDslZUaYQ", "name": "[Legal Cases] Nancy Grace" },
+  {
+    "id": "UUcQK1hgC7ZNy8VIzi_xJ_Ng",
+    "name": "[Legal Cases] PopCrimeTV with Lauren Conlin"
+  },
+  {
+    "id": "UUz8K1occVvDTYDfFo7N5EZw",
+    "name": "[Legal Cases] Law&Crime Network"
+  },
+  { "id": "UUXONTfGmLC7ltFgLAlHs24g", "name": "[Legal Cases] Ty Notts" },
+  { "id": "UUpa-Zb0ZcQjTCPP1Dx_1M8Q", "name": "[Legal Cases] LegalEagle" },
+  { "id": "UUrzUinriFHFAja2qZI_EyVw", "name": "[Legal Cases] Ed Hones" },
+  {
+    "id": "UURT5u7WaTrJVD_tdRpQIs5A",
+    "name": "[Body Language] The Behavioral Arts"
+  },
+  { "group": "Lifestyle" },
+  { "id": "UUU1iJ2ChGwaNLvBjip0p2Ag", "name": "[Lifestyle] Christian Guzman" },
+  { "id": "UURZAa0ay5dZT71_efD-YlOg", "name": "[Lifestyle] Maxx Chewning" },
+  { "id": "UU-vx7fOzDy5WL97MgSuJxXg", "name": "[Lifestyle] Henry Poston" },
+  { "id": "UUS6g_XbTbtngBmZxpydB5cQ", "name": "[Lifestyle] wenevergetyounger" },
+  { "id": "UUSevLAUXhhOm9dm_4SP0PYg", "name": "[Lifestyle] Christian Caniff" },
+  {
+    "id": "UUmRfQHc3U4fV1-i8Ry1HmtA",
+    "name": "[Lifestyle] Real Men Real Style"
+  },
+  {
+    "id": "UUcUZdQBi7LNeqEFbRcpRG5w",
+    "name": "[Lifestyle] Shahana Nunez, The Panamanian Mami"
+  },
+  { "id": "UUCrnYNYfnXgoW-29VZ-yg0w", "name": "[Lifestyle] Aaron Ramirez" },
+  {
+    "id": "UU2yE3ZkgDtsIlZqItwjiy0g",
+    "name": "[Lifestyle/Beauty] Nikotine Beauty"
+  },
+  {
+    "id": "UU4UmKCcnP0JbGPGrVxn8IPA",
+    "name": "[Lifestyle/Beauty] Chris Gibson"
+  },
+  {
+    "id": "UUW2QsWLZbChE9Y33k8vAELQ",
+    "name": "[Lifestyle/Witch] Rue the Witch"
+  },
+  {
+    "id": "UUEjIjshJ8bvvCkGNk0pkYcA",
+    "name": "[Lifestyle/Comedy] Jesse James West (Noelle)"
+  },
+  { "id": "UUkhxWF5CTMUgxneqAFP96LQ", "name": "[Lifestyle/Comedy] ❤️ Nelk" },
+  { "id": "UU6IijBsVf2PlWo_uq6P9wQw", "name": "[Lifestyle/Comedy] Gloom" },
+  {
+    "id": "UU7aE5B-ZFEAoumyj6FaJ7lg",
+    "name": "[Lifestyle/Comedy/Fitness] ❤️ Bradley Martyn (Nelk)"
+  },
+  {
+    "id": "UUWTQG2aMDYKGDqYEGqJb1FA",
+    "name": "[Lifestyle/Comedy/Fitness] Life of Bradley Martyn (Nelk)"
+  },
+  {
+    "id": "UUzGLDaTu81nJDtWK10MniGg",
+    "name": "[Lifestyle/Fitness] Mike Thurston"
+  },
+  {
+    "id": "UUVxro7WTQjdSglssa4dWiCw",
+    "name": "[Lifestyle/Fitness] Noelle Leyva"
+  },
+  {
+    "id": "UUSt7m67E9O8xONdHsNIy39A",
+    "name": "[Lifestyle/Fitness/Opinion] Bradley Martyn's Raw Talk (Nelk)"
+  },
+  {
+    "id": "UUtQEjfEFzba37ozoXK40r3w",
+    "name": "[Lifestyle/Relationships] How to Beast"
+  },
+  {
+    "id": "UUSw4GdHGBf4usbvuXa9652A",
+    "name": "[Lifestyle/Programmer] Marsela"
+  },
+  {
+    "id": "UU4xKdmAXFh4ACyhpiQ_3qBw",
+    "name": "[Lifestyle/Programmer] TechLead"
+  },
+  {
+    "id": "UUelp2mfpa0fors7HePAodoA",
+    "name": "[Lifestyle/Programmer] Jean Lee (ex-Meta, AI/CS careers)"
+  },
+  {
+    "id": "UUCIFp-Se_xjfYc94H04oK7Q",
+    "name": "[Lifestyle/Programmer] Brian Ruiz"
+  },
+  {
+    "id": "UUCSAXVRpbWa_0dt75XTOerw",
+    "name": "[Lifestyle/Events] The Art Mann Channel"
+  },
+  {
+    "id": "UUZetDLJfNLj3IkCASS0pIYA",
+    "name": "[Lifestyle/Japan Walks] JAPAN WALKING"
+  },
+  {
+    "id": "UUHWbZM3BIGgZksvXegx_h3w",
+    "name": "[Lifestyle/Luxury] Enes Yilmazer"
+  },
+  {
+    "id": "UULYrUmw0L_bjFeQCvWuiijg",
+    "name": "[Lifestyle/Luxury] The Luxury Home Show"
+  },
+  { "id": "UUq4mE1hPONE76rbGeRJQbfA", "name": "[Lifestyle/Luxury] Mo Vibes" },
+  { "id": "UU_RTbuujg9jK1VkVyZzyOcA", "name": "[Lifestyle/Luxury] Brez" },
+  { "id": "UUZyCposXwcyopaACep44maQ", "name": "[Lifestyle/Luxury] Alex Costa" },
+  {
+    "id": "UUG98giOsUxIlXV0rNUhxLew",
+    "name": "[Lifestyle/Luxury] Ryan Serhant"
+  },
+  {
+    "id": "UUp6IuTXWRkW2bCR-suMUHCg",
+    "name": "[Animals/Rescue and Pet] Brandon McMillan"
+  },
+  {
+    "id": "PLzg85AHZsA6ZXhcZqs8TbmuY50qDV7xK7",
+    "name": "[Animals/Pets] Playlist"
+  },
+  {
+    "id": "UU9avFXTdbSo5ATvzTRnAVFg",
+    "name": "[Asian Community/Lifestyle] ❤️ Fung Bros"
+  },
+  {
+    "id": "UUjbUKFFbH0JYU94ONGDeM-A",
+    "name": "[Asian Community/Lifestyle] Lit Nomad"
+  },
+  {
+    "id": "UUzMloFOYU9p0U6f-H4Q09RQ",
+    "name": "[Asian Community/Lifestyle] Timothy Hu"
+  },
+  {
+    "id": "UUnJMxPKyz6nj7qoMwY0LkSw",
+    "name": "[Asian Community/Lifestyle] Edvasian"
+  },
+  {
+    "id": "UULHs82CUh_zv1lga4QZJptA",
+    "name": "[Asian Community/Lifestyle] khagan rose"
+  },
+  {
+    "id": "UUt8OnQ7ztuLrPrehlj8ZuuQ",
+    "name": "[Asian Community/Lifestyle] David So"
+  },
+  {
+    "id": "UUZfsrIV68Oegr5bJgAMLBDA",
+    "name": "[Asian Community/Lifestyle] HuffPost"
+  },
+  {
+    "id": "UUAPUSRdDWx_QvdC1chMSziA",
+    "name": "[Asian Community/Lifestyle] Hans Why"
+  },
+  { "group": "Curiosity" },
+  {
+    "id": "UU4vaByCdTGINTTHez2B-vdQ",
+    "name": "[Curiosity/reddit] 👂 Ask Planet"
+  },
+  {
+    "id": "UU5twPj046X2ab0MNJiADnJA",
+    "name": "[Curiosity/reddit] 👂 My Life on Reddit"
+  },
+  {
+    "id": "UUHS7hIC7dYmul82KJ9p57Dw",
+    "name": "[Curiosity/reddit] 👂 Panda Reddit"
+  },
+  {
+    "id": "UUTUJrMRaPvlaqkQ6YpVM08w",
+    "name": "[Curiosity/reddit] 👂 Radio TTS"
+  },
+  {
+    "id": "UUMKvJ1qZWQfrO6t6inUGYPQ",
+    "name": "[Curiosity/reddit] 👂 Reddit & Chill"
+  },
+  {
+    "id": "UUBkiU4KW2amn5lI480LASgQ",
+    "name": "[Curiosity/reddit] 👂 Reddit Aliens (Paranormal)"
+  },
+  {
+    "id": "UU2sabBFKKPFcz8tg0lZwzvg",
+    "name": "[Curiosity/reddit] 👂 Reddit on Tap"
+  },
+  {
+    "id": "UUgSmBJD9imASmJRleycTCwQ",
+    "name": "[Curiosity/reddit] 👂 Sir Reddit"
+  },
+  {
+    "id": "UUegtkvhLG9XYzWfRR99ateQ",
+    "name": "[Curiosity/reddit] 👂 Updoot Everything"
+  },
+  {
+    "id": "UUEqKKebvZbAQoD3NRIn4jaQ",
+    "name": "[Curiosity/reddit] 👂 Updoot Studios"
+  },
+  {
+    "id": "UUmOv6mUj7ubA4BIDHM1N1_Q",
+    "name": "[Curiosity/reddit] Reddit Report"
+  },
+  {
+    "id": "UUqYPhGiB9tkShZorfgcL2lA",
+    "name": "[Curiosity/topics] 👂 What I've Learned"
+  },
+  { "id": "UUj57zIDx82Os1b2P7gk9vPA", "name": "[Curiosity/topics] 👂 HOVRAX" },
+  {
+    "id": "UUYwOOHF1BZ_hqPVnLnrT_fw",
+    "name": "[Curiosity/topics] 👂 Chill Dude Explains"
+  },
+  {
+    "id": "UUytgnJE6TrzTTq19GYCOyTg",
+    "name": "[Curiosity/topics] Tyler Blanchard"
+  },
+  { "id": "UURlICXvO4XR4HMeEB9JjDlA", "name": "[Curiosity/topics] Thoughty2" },
+  {
+    "id": "UU4gHARRmw40kcLZgINlTK_g",
+    "name": "[Curiosity/topics] Religion Camp"
+  },
+  {
+    "id": "UUIl5POJSql5EWQcd5NZYnsA",
+    "name": "[Curiosity/topics] A Brush with Bekah"
+  },
+  {
+    "id": "UUfdNM3NAhaBOXCafH7krzrA",
+    "name": "[Curiosity/topics] The Infographics Show"
+  },
+  {
+    "id": "UUP6H39ffiKmAS8Mhxb5gUmg",
+    "name": "[Curiosity/topics] Qual é a diferença?"
+  },
+  { "section": "Reacts-Paranormal/Conspiracies" },
+  {
+    "name": "_Entertaining reacts to supernatural/conspiracy clips____________________________________"
+  },
+  {
+    "id": "UUUrvQ_4fw01WfWWK-E2KLlA",
+    "name": "[Reacts-Paranormal/Conspiracies] 👁️ Modtricca"
+  },
+  {
+    "id": "UUVrikCMPVFjroP446nGcRIw",
+    "name": "[Reacts-Paranormal/Conspiracies] 👁️ IamQueHeff"
+  },
+  {
+    "id": "UUEcIpwumZcJuOjeyekslyug",
+    "name": "[Reacts-Paranormal/Conspiracies] 👁️ TheLuxeFamily"
+  },
+  {
+    "id": "UU-ocTFTWBWI0b-wjYoCKuPg",
+    "name": "[Reacts-Paranormal/Conspiracies] 👁️ Wright7x"
+  },
+  {
+    "id": "PLA7FAKanVMj6VVV23eTntG03VQcmpORxt",
+    "name": "[Reacts-Paranormal/Conspiracies] 👁️ Perkyy"
+  },
+  {
+    "id": "UURXd0B_X2qo2tK-t1IvVaMQ",
+    "name": "[Reacts-Paranormal/Conspiracies] 👁️ Eye_Trek"
+  },
+  {
+    "id": "UUiTMIiGJ0ZEIQB1JWU02IFQ",
+    "name": "[Reacts-Paranormal/Conspiracies] 👁️ Dre_OG_Reacts"
+  },
+  {
+    "id": "UUb2h-vtXFd5I-g8TFyOTXRA",
+    "name": "[Reacts-Paranormal/Conspiracies] 👁️ ArtOfKickz (More Talkative)"
+  },
+  {
+    "id": "UUnFU6GUUHHP08aztI4JHUvQ",
+    "name": "[Reacts-Paranormal/Conspiracies] 👁️ VizzGitt"
+  },
+  {
+    "id": "UUO9GsAnlLJquoX2gnK_9pzw",
+    "name": "[Reacts-Paranormal/Conspiracies] 👁️ LucidRob (More Talkative)"
+  },
+  {
+    "id": "UUA5OG8CrsXlh5MQdolEbl1g",
+    "name": "[Reacts-Paranormal/Conspiracies] 👀 Jaymez (More Talkative, More Long-Form)"
+  },
+  {
+    "id": "UUMEF8M-wGzwUIjqIR3GBSrQ",
+    "name": "[Reacts-Paranormal/Conspiracies] 👁️ DM React"
+  },
+  {
+    "id": "UUZwG3qnY1cEWtqsDc2U6gxg",
+    "name": "[Reacts-Paranormal/Conspiracies] 👁️ Fittie"
+  },
+  {
+    "id": "UUyri0rW1804x42FrnmJrI7Q",
+    "name": "[Reacts-Paranormal/Conspiracies] 👁️ Vandal Thawne"
+  },
+  {
+    "id": "UU--ZWWjLSOfuiatUrdr8lSA",
+    "name": "[Reacts-Paranormal/Conspiracies] 👁️ UNREAL REALITY (More Talkative, Intermittently Portrait)"
+  },
+  {
+    "id": "UUJ_FBrgbDJ4ehGmGW8ZTiqA",
+    "name": "[Reacts-Paranormal/Conspiracies] 👁️ NiTris Tv"
+  },
+  { "id": "UUEHSxkYx7WTdqkUpD9YOufA", "name": "[Conspiracy] MrLetGo" },
+  { "id": "UUx9wBvigx4-mEyjt3Y0M4Eg", "name": "[Conspiracy] Michelle Platti" },
+  {
+    "id": "PLzLczalZstCgTWF5zCrviC7I5gbdyUvtY",
+    "name": "[Conspiracy] Shattered Paradise"
+  },
+  { "id": "UU6c6Ocvzfn4t_7R4JsbCF6A", "name": "[Conspiracy] ItsWeirdTime" },
+  {
+    "id": "UURFF8xw5dg9mL4r5ryFOtKw",
+    "name": "[Conspiracy] Jumpers Jump (Podcast)"
+  },
+  { "id": "UULkC7MXQLYL2Z7w7HExNiwA", "name": "[Conspiracy] Curtis Akeem" },
+  { "id": "UUREm6JgmCNRisDaOGNNKmNw", "name": "[Conspiracy] Hustl" },
+  { "id": "UURBxiybrJl5YYJDJuKVVCsg", "name": "[Conspiracy] The Truth IS" },
+  { "id": "UUfeSDYrdwKD3Wf9JZhJvgRw", "name": "[Conspiracy] JW Tv" },
+  {
+    "id": "UUgiZs0J_0KaxmdccCUJuYdg",
+    "name": "[Conspiracy/Compilations] SKizzle"
+  },
+  {
+    "id": "UUI3u_6Sjlk0Hsbidtphk1ZA",
+    "name": "[Conspiracy/Compilations] Nightgod333 (Secrets Revealed)"
+  },
+  {
+    "id": "UUMlpLi-5fyGOy8IsD8SJi-w",
+    "name": "[Conspiracy/Compilations] cloutville"
+  },
+  {
+    "id": "UU97dm9B9hxIgtX3YavOhQAA",
+    "name": "[Conspiracy/Compilations] Best of Awaken Zone"
+  },
+  {
+    "name": "_Note: Mainstream News, Conspiracy Theories that left/right-leaning, or News that are religious/faith-based go in the News and Biases collection in order to help judge the information_"
+  },
+  { "group": "Animated History" },
+  {
+    "id": "UUINIK8ixul-otZPR36ud80w",
+    "name": "[Animated History] American Afterimage"
+  },
+  {
+    "id": "UUIdk7SzRoTyZp57HP0yN2zg",
+    "name": "[Animated History] TortureArchive"
+  },
+  {
+    "id": "UUAViD7PWlMm12zJJaYEfIcQ",
+    "name": "[Animated History] Medieval Archives"
+  },
+  {
+    "id": "UU714PX-D_8k8UuN2q7fVU1Q",
+    "name": "[Animated History] ANIMATED LIFE LINES"
+  },
+  {
+    "id": "UUicVSNyM7PMXEzdoAsTB02w",
+    "name": "[Animated History] Chat History"
+  },
+  {
+    "id": "UUXI2sj5kaCfMCkYcGk1m44A",
+    "name": "[Animated History] Serious History"
+  },
+  {
+    "id": "UU4GYgpgZzfMhYr9y6rs5O6Q",
+    "name": "[Animated History] Trust Me Bro"
+  },
+  {
+    "id": "UUI_V1m6_qLJi4D4R-vJ_biQ",
+    "name": "[Animated History] StickAndTellTV"
+  },
+  {
+    "id": "UUoZd78hRUdxxsuGiABuHF_A",
+    "name": "[Animated History] Historically"
+  },
+  {
+    "id": "UU2TsKs8KgTLPZf5d0hcJcGQ",
+    "name": "[Animated History] Chat History Compilations"
+  },
+  { "id": "UUEK374Y8TMu2DjHk0Pu4yog", "name": "[Animated History] StickTory" },
+  {
+    "id": "UU96yqt8xjtShTpgdoIo0Lqg",
+    "name": "[Animated History] Lost Legacy"
+  },
+  {
+    "id": "UUlUGqlzxWYha1H1wzNStNNw",
+    "name": "[Animated History] World Explainer"
+  },
+  {
+    "id": "UUGR-f4ZqHWxRx3AL_bUWv1w",
+    "name": "[Animated History] Crappy Crowns"
+  },
+  {
+    "id": "UUP90-2FKM7qiJ-c2XAFz8hQ",
+    "name": "[Animated History] Grim History"
+  },
+  {
+    "id": "UU0aVJ5Nj2Od5xyT-SktMVcA",
+    "name": "[Animated History] Mr. Mythology"
+  },
+  {
+    "id": "UU34vHh_He92j6--daE2GcLQ",
+    "name": "[Animated History] GenuinelyInterestingYT"
+  },
+  {
+    "id": "UU0nIUcf576Fded0xNNkAjkQ",
+    "name": "[Animated History] Forgotten Stories Ancient World"
+  },
+  { "id": "UUy9ljym76kfahuDrQ0-yKnQ", "name": "[Animated History] Eli" },
+  {
+    "id": "UUgAJ0oe5dV0XDVSZDWOMgBw",
+    "name": "[Animated History] HerStory Untold"
+  },
+  {
+    "id": "UUTIthlYBugk6JomVc0D1DJw",
+    "name": "[Animated History] Disowned Historian"
+  },
+  {
+    "id": "UUeXeKb9NzqPo2g5IOyWsijA",
+    "name": "[Animated History] medieval time travel"
+  },
+  {
+    "id": "UU-yCUq1xtoxlaCEpaBxHAeA",
+    "name": "[Animated History] Nutty History"
+  },
+  { "id": "UUHH2vhhi45Ar3fOl7SmUvnA", "name": "[Animated History] Art Deco" },
+  {
+    "id": "UUAGr8ZFg3DaWU6OXmDEf5dw",
+    "name": "[Animated History] The Wicked Historian"
+  },
+  {
+    "id": "UU44IsKZB1CIETb6KfFncycw",
+    "name": "[Animated History] Quiet Historians"
+  },
+  { "id": "UUJgTBuO9fbNvgL_IS8pqtqg", "name": "[Animated History] Maximus" },
+  {
+    "id": "UURi2h75k0cAsMin5TYxZJgw",
+    "name": "[Animated History] Agent Flappy"
+  },
+  {
+    "id": "UU3ZAb7FQnO99RkT4YAUklkg",
+    "name": "[Animated History] Crimson Historians"
+  },
+  {
+    "id": "UUZgPNAWn_EiWb9KJQqFAWwQ",
+    "name": "[Animated History] The Badd Lad"
+  },
+  {
+    "id": "UUJU2YFZ3-2u2O9tVxAFRXvA",
+    "name": "[Animated History] The Hollow Throne"
+  },
+  { "id": "UU_FStSURaDad8-xo6jH1j4Q", "name": "[Animated History] Bernard" },
+  { "id": "UU53wkzZ3aXyeH9-eIgi17WA", "name": "[Animated History] Stickly" },
+  { "id": "UUe75Q_5beGo_ge64I2zXiYg", "name": "[Animated History] Nolanzo" },
+  { "id": "UUYLrj-qIepJaPKCKeI9XVKg", "name": "[Animated History] Ancestral" },
+  {
+    "id": "UU35fL9KdO0OSC9CoQk5MLfg",
+    "name": "[Animated History] Professor Historian"
+  },
+  { "group": "Fictional Animations" },
+  {
+    "id": "UUsCAWoG-SagS7aFuWT1IZPw",
+    "name": "[Fictional Animations] Horror Shorts Party"
+  },
+  {
+    "id": "UUWgqgrauhCXBBvsOIomZo-w",
+    "name": "[Fictional Animations] WHY YOU"
+  },
+  {
+    "id": "UUnsQ2YDZKWp-YRZh28RCoUg",
+    "name": "[Fictional Animations] Life of W (Wojak Stories)"
+  },
+  {
+    "id": "UUGr3xDf5W2bh0l7o9BQB1oA",
+    "name": "[Fictional Animations] Martin Animations"
+  },
+  {
+    "id": "UURrZWZ8p_Jvhjc8w2KW3EBg",
+    "name": "[Fictional Animations] Wansee Entertainment"
+  },
+  {
+    "id": "UUCn62cYVpl0e_GN-yo1H9yQ",
+    "name": "[Fictional Animations/Videogame Fanfiction] Mashed"
+  },
+  {
+    "id": "UUHdos0HAIEhIMqUc9L3vh1w",
+    "name": "[Fictional Animations/Videogame Fanfiction] Dorkly"
+  },
+  {
+    "id": "UUlyYQ-G3BAdoqChzBne4X0w",
+    "name": "[Fictional Animations/Videogame Fanfiction] Poki-Dexo"
+  },
+  { "group": "Films" },
+  {
+    "id": "PUCuKxrg0JuF64CEtV0n9kKg",
+    "name": "[Films/Recaps] 👀 Daniel CC Movie"
+  },
+  { "id": "UCSJsjWw-wCypnQ_FBUqIpoA", "name": "[Films/Recaps] 👀 Flix Recap" },
+  {
+    "id": "UU_w3yPVKbPlbNMr8nwVvF3Q",
+    "name": "[Films/Recaps] 👀 Movies in Short"
+  },
+  {
+    "id": "UUyXD1jAZBdZ4u0K-GLYC77Q",
+    "name": "[Films/Recaps] 👀 Movies Recaps"
+  },
+  {
+    "id": "UU5NZ71oAHbXzhd-Mr1UxMNA",
+    "name": "[Films/Recaps] 👀 Story Recapped"
+  },
+  {
+    "id": "UUFG_8xY4egOBkPiaNl33vEA",
+    "name": "[Films/Recaps] 👀 Barely Enough"
+  },
+  {
+    "id": "UU5G9kWpdJq0bgtWSpLESDYg",
+    "name": "[Films/Recaps] 👀 Righti_ movies (DjRakeshdsr, Shorts)"
+  },
+  {
+    "id": "UUgXLVCDLCJ5eXZ7QUXuSzRQ",
+    "name": "[Films/Recaps] 👀 Dush Rush (Shorts)"
+  },
+  {
+    "id": "UUEmig2PwKGUmaQ9xzFWJ_xA",
+    "name": "[Films/Recaps/Mystery] 👀 Mystery Recapped"
+  },
+  {
+    "id": "UUIe1-mfFvuNJ3kx5xcU_31g",
+    "name": "[Films/Recaps/Mystery] 👀 Mystery's Plot"
+  },
+  {
+    "id": "UULyYSyzhbziC26bP0hXC51Q",
+    "name": "[Films/Recaps/Sci-Fi] 👀 Science Fiction Club"
+  },
+  {
+    "id": "UUy0DfsCqSX2esIsa4g6YTdQ",
+    "name": "[Films/Recaps/Manhwa] 👀 Manhwa World"
+  },
+  {
+    "name": "[Films/Trailers] Rotten Tomatoes Current Month (Manual)",
+    "open": "https://www.youtube.com/@RottenTomatoesTRAILERS/playlists",
+    "instructions": "The channel’s Playlists page is open in a new tab. Click the playlist for the current month, copy its URL, then paste it into Playlist ID and press Run."
+  },
+  {
+    "id": "PLScC8g4bqD44EJnOXpEHpv3BGrq0AN_sR",
+    "name": "[Films/Trailers] Rotten Tomatoes New Trailers This Week"
+  },
+  {
+    "id": "PLYNW0PN4_jrpd2rfXs5nworW7IGE6CnkR",
+    "name": "[Films/Trailers] AMC New Movies This Week"
+  },
+  { "id": "UUWOSgEKGpS5C026lY4Y4KGw", "name": "[Films/Trailers] FilmSpot" },
+  {
+    "id": "UUi8e0iOVk1fEOogdfu4YgfA",
+    "name": "[Films/Trailers] Movieclips Trailers"
+  },
+  { "id": "UUOo_v3eVbfET7_zi2KLOP9g", "name": "[Films/Scenes] Binge Society" },
+  { "id": "UU8n-7kb2RGV7TidMWzHl7EQ", "name": "[Films/Scenes] AsianCrush" },
+  { "id": "UUwBV-eg1dAkzrdjqJfyEj0w", "name": "[Films/Scenes] Moviegasm" },
+  { "id": "UUAkgcg5Sf2AnPhRpbownFUA", "name": "[Films/Scenes] Scene Slice" },
+  {
+    "id": "UUVlNy7BJcdqadEE10xkdX5Q",
+    "name": "[Films/Microdrama] CookieCan Drama"
+  },
+  {
+    "name": "[Films/Free Full Films] YouTube Movies - Free with ads (Manual)",
+    "open": "https://www.youtube.com/feed/storefront?bp=ogUCKAY%3D",
+    "instructions": "YouTube Movies’ Free with ads tab is open in a new tab. YouTube Movies has no public playlist of its free films (its uploads playlist is empty), so pick a film there."
+  },
+  {
+    "name": "[Films/Free Full Films] TV: Andromeda (Manual)",
+    "open": "https://www.youtube.com/show/SC9Q5Iw_3ORi0St-GNHujM1g",
+    "instructions": "The show page is open in a new tab. Its episodes are free with ads on YouTube, but YouTube does not let its TVSH season playlist play in the embedded player, so watch it there."
+  },
+  {
+    "name": "[Films/Free Full Films] TV: BeastMaster (Manual)",
+    "open": "https://www.youtube.com/show/SCAWqxXOkhiPBeh_Mv_4xXMg",
+    "instructions": "The show page is open in a new tab. Its episodes are free with ads on YouTube, but YouTube does not let its TVSH season playlist play in the embedded player, so watch it there."
+  },
+  {
+    "name": "[Films/Free Full Films] TV: 13 Nights of Elvira (Manual)",
+    "open": "https://www.youtube.com/show/SCWHyTNKSK2L66NyCTewKUUQ",
+    "instructions": "The show page is open in a new tab. Its episodes are free with ads on YouTube, but YouTube does not let its TVSH season playlist play in the embedded player, so watch it there."
+  },
+  {
+    "name": "[Films/Free Full Films] TV: The Carrie Diaries (Manual)",
+    "open": "https://www.youtube.com/show/SCslYV5sn49eaqQajVQ4Ozlg",
+    "instructions": "The show page is open in a new tab. Its episodes are free with ads on YouTube, but YouTube does not let its TVSH season playlist play in the embedded player, so watch it there."
+  },
+  {
+    "name": "[Films/Free Full Films] TV: Terminator: The Sarah Connor Chronicles (Manual)",
+    "open": "https://www.youtube.com/show/SC6Egm7yJHYldlwiwcKLbdhQ",
+    "instructions": "The show page is open in a new tab. Its episodes are free with ads on YouTube, but YouTube does not let its TVSH season playlist play in the embedded player, so watch it there."
+  },
+  {
+    "name": "[Films/Free Full Films] TV: The Outer Limits (Manual)",
+    "open": "https://www.youtube.com/show/SCjX1txOHNDUUNYS16kKvWXw",
+    "instructions": "The show page is open in a new tab. YouTube lists no free season playlist for this show, so check there which episodes are free."
+  },
+  { "group": "Videogames" },
+  {
+    "id": "UUG8zuw2qAEl7LSuzlBQFajg",
+    "name": "[Comedy/Videogames] Reckless Comedy"
+  },
+  {
+    "id": "UUchBatdUMZoMfJ3rIzgV84g",
+    "name": "[Comedy/Videogames] Viva La Dirt League"
+  },
+  { "id": "UUc6-zj4t7dlI2q5mojh_hbA", "name": "[Comedy/Videogames] Overload" },
+  {
+    "id": "UUn8wP2oAdHszutIE3kRa3lA",
+    "name": "[Comedy/Videogames] Silly Sasquatch"
+  },
+  {
+    "id": "UUkysZsPin4y9iQHS-QYygeQ",
+    "name": "[Opinion/Videogames] Around the Clock"
+  },
+  {
+    "id": "UUuJyaxv7V-HK4_qQzNK_BXQ",
+    "name": "[Opinion/Videogames] BeatEmUps"
+  },
+  { "id": "UUvNerWQ2d5YmFFZDkRKR09Q", "name": "[Opinion/Videogames] Chi Guy" },
+  {
+    "id": "UU0M0rxSz3IF0CsSour1iWmw",
+    "name": "[Opinion/Videogames] Cinemassacre aka Angry Video Game Nerd"
+  },
+  {
+    "id": "UUlosDr1syEuQtPCnpKu1hWA",
+    "name": "[Opinion/Videogames] DannyDinosaur"
+  },
+  {
+    "id": "PLmsMGFIWAJdKj1Wlxe3vR7q7zAb7oyr8i",
+    "name": "[Opinion/Videogames] Dorkly"
+  },
+  {
+    "id": "UUfAPTv1LgeEWevG8X_6PUOQ",
+    "name": "[Opinion/Videogames] GameXplain"
+  },
+  {
+    "id": "UUbDM52R_HA2UweV4IcwOT_w",
+    "name": "[Opinion/Videogames] GenerationGapGaming"
+  },
+  {
+    "id": "UUvBHFNnPXt_re1WSdsennJg",
+    "name": "[Opinion/Videogames] Hungrybox"
+  },
+  {
+    "id": "UUtyONPsbFgoDvVIVteK1dHg",
+    "name": "[Opinion/Videogames] Ircha Gaming"
+  },
+  {
+    "id": "UUPUfqC93SzLDOK2FC_c7bEQ",
+    "name": "[Opinion/Videogames] Kevin Kenson"
+  },
+  { "id": "UUcZ959PMwCmSG1mP1gMmDBw", "name": "[Opinion/Videogames] Mish Koz" },
+  {
+    "id": "UUL8xjX-8RM6SY3r0yh8GqSQ",
+    "name": "[Opinion/Videogames] Miss Click"
+  },
+  {
+    "id": "UUOuddH5GyBXp-_tv_ASdp_A",
+    "name": "[Opinion/Videogames] Nick Robinson"
+  },
+  {
+    "id": "PLFA10AF8790C9DFCA",
+    "name": "[Opinion/Videogames] Peanut Butter Gamer"
+  },
+  { "id": "UUaA_u7O9dKva5V4UC_xT3KQ", "name": "[Opinion/Videogames] Realm W" },
+  {
+    "id": "UUImU34iZhak7TN0IgNtUTdw",
+    "name": "[Opinion/Videogames] Robo Rob Gaming"
+  },
+  {
+    "id": "UUHLSJx9i-muMBcIWtZ-ofpg",
+    "name": "[Opinion/Videogames] Save Data"
+  },
+  {
+    "id": "UU5UYMeKfZbFYnLHzoTJB1xA",
+    "name": "[Opinion/Videogames] Schaffrillas Productions"
+  },
+  { "id": "UU0VVYtw21rg2cokUystu2Dw", "name": "[Opinion/Videogames] SmallAnt" },
+  {
+    "id": "UU7s6t5KCNwRkb7U_3-E1Tpw",
+    "name": "[Opinion/Videogames] Jake Baldino"
+  },
+  { "id": "UU5gHnZwAiQfDh_G3aS5QSyw", "name": "[Opinion/Videogames] SnugBoy" },
+  {
+    "id": "UUoIXnB865l9Ex9zs4OIXTdQ",
+    "name": "[Opinion/Videogames] Spawn Wave"
+  },
+  {
+    "id": "UUO2ccxQAQcCZq4zgNWBwnCQ",
+    "name": "[Opinion/Videogames] ❤️ 👂 Sunbro Nation"
+  },
+  {
+    "id": "UUF0SRAnWz56UBv-upYD0B5Q",
+    "name": "[Opinion/Videogames] SwankyBox"
+  },
+  {
+    "id": "UU8wucBti_VxVFhUAzOLyMHw",
+    "name": "[Opinion/Videogames] ❤️ 👂 SwitchForce"
+  },
+  {
+    "id": "UU_0e1271DHhRyiDIuX6B6aQ",
+    "name": "[Opinion/Videogames] ThatGuyGlen"
+  },
+  {
+    "id": "UUyy7dZhgfeMMctSoo3wDXlQ",
+    "name": "[Opinion/Videogames] Thomas Game Docs"
+  },
+  { "id": "UUZhGswZ7B6X7VRxGh6qDvLg", "name": "[Opinion/Videogames] WesNemo" },
+  {
+    "id": "UUyXITk1ZyctlZKKnOgipomg",
+    "name": "[Opinion/Videogames] Luis Alamilla"
+  },
+  {
+    "id": "UUQeRaTukNYft1_6AZPACnog",
+    "name": "[Opinion/Videogames] Asmongold TV"
+  },
+  {
+    "id": "UUMwJJL5FJFuTRT55ksbQ4GQ",
+    "name": "[Opinion/Videogames] Asmongold Clips"
+  },
+  {
+    "id": "UUCgG9KExe3OEOLcHO4z1B3g",
+    "name": "[Opinion/Videogames] FrameRater"
+  },
+  {
+    "id": "UUDnsSMQjZvPXp2k9-f0h92w",
+    "name": "[Opinion/Videogames] All Out Gaming"
+  },
+  {
+    "id": "UUkBPDp4Dn7ugmjgYILUy37Q",
+    "name": "[Opinion/Videogames] JCbackfire"
+  },
+  {
+    "id": "UUt4RLf6CSibXJcXerIZtT3w",
+    "name": "[Opinion/Videogames] Wilson108"
+  },
+  {
+    "id": "UUwR6DGUqtLNJ4fwVxOE_ftg",
+    "name": "[Opinion/Videogames] KrazyRabb1t"
+  },
+  {
+    "id": "UUBBJa__dFgXQgWBOI9TNxdw",
+    "name": "[Opinion/Videogames] Professor Khury"
+  },
+  { "id": "UUW1CGYCjfKhNLGp_Os1g_Pg", "name": "[Opinion/Videogames] Swagg" },
+  {
+    "id": "UU4rqhyiTs7XyuODcECvuiiQ",
+    "name": "[Opinion/Videogames/Nintendo and Comedy] Scott The Woz"
+  },
+  {
+    "id": "UUA5RGaQc-a8tIX_AqTTmWdw",
+    "name": "[Opinion/Videogames/Nintendo and Etc] ❤️ 👂 RGT 85"
+  },
+  {
+    "id": "UUNB1aK3_F9T8Mgkr--B5YwA",
+    "name": "[Opinion/Videogames/Nintendo and Etc] RGT Live"
+  },
+  {
+    "id": "UUIIPl-DSCC0prKxGGnJrdGQ",
+    "name": "[Opinion/Videogames/Nintendo and Playthroughts] Austin John Plays"
+  },
+  {
+    "id": "UUp-XZhyQLcJ8X65eT1T3XyQ",
+    "name": "[Opinion/Videogames/Nintendo] AntDude"
+  },
+  {
+    "id": "UU-9QiiVaViuqMhLp1XEwdxA",
+    "name": "[Opinion/Videogames/Nintendo] Arlo"
+  },
+  {
+    "id": "UUl7ZXbZUCWI2Hz--OrO4bsA",
+    "name": "[Opinion/Videogames/Nintendo] Nintendo Life"
+  },
+  {
+    "id": "UUc0qpQO6y4aB4IaZtLCZMXg",
+    "name": "[Opinion/Videogames/Nintendo] Nintendo Prime"
+  },
+  {
+    "id": "UU0A52SI3Z0GGKQGOQNg214g",
+    "name": "[Opinion/Videogames/Nintendo] Nintendo Prime Podcast"
+  },
+  {
+    "id": "UUmhLWUxwTyFJqHt4h0lSUsQ",
+    "name": "[Opinion/Videogames/Nintendo] Player Essence"
+  },
+  {
+    "id": "PLc3r8OvpITM7g8LLYnufVYlSaDg54fRgO",
+    "name": "[Opinion/Videogames/Nintendo] Wulff Den"
+  },
+  {
+    "id": "UU-vuyAjjilAgmvbY9rH-Qvg",
+    "name": "[Opinion/Videogames/Nintendo] NintenDeen"
+  },
+  {
+    "id": "UU6esFMAIud24sYSHfHGzPhg",
+    "name": "[Opinion/Videogames/Nintendo] Kosmic"
+  },
+  {
+    "id": "UUfJ2Rfswy2YklbYQyCiSo9Q",
+    "name": "[Opinion/Videogames/Nintendo] Roru Game Studio"
+  },
+  {
+    "id": "UU7yMooezVAKSTHrL-pG3sWg",
+    "name": "[Opinion/Videogames/Nintendo] MunchingOrange"
+  },
+  {
+    "id": "UU-YzOyNh3lucFu_mfLyNwFg",
+    "name": "[Opinion/Videogames/Nintendo] Nin10doland"
+  },
+  {
+    "id": "UUmm3qhYkdW699stV_28TQpw",
+    "name": "[Opinion/Videogames/Nintendo] Scott's Stash"
+  },
+  {
+    "id": "UUApc6D_HjrR10vpLc6CnvXQ",
+    "name": "[Opinion/Videogames/Nintendo] Joeshi"
+  },
+  {
+    "id": "UUHJgLYD96B0g1gtJO8BI3JA",
+    "name": "[Opinion/Videogames/Nintendo] PhillyBeatzU"
+  },
+  {
+    "id": "UUUHK7yJkA6w3uE-orq3HrgA",
+    "name": "[Opinion/Videogames/Nintendo] Fundores Files"
+  },
+  {
+    "id": "UUNaXc9XnbKuANOaR4tNSMfg",
+    "name": "[Opinion/Videogames/Nintendo] Upbeat Gamez"
+  },
+  {
+    "id": "UUvktOmcedeCvbw950wJ2hxg",
+    "name": "[Opinion/Videogames/Nintendo] Analog Den"
+  },
+  {
+    "id": "UUa8qBas58rCwW64PQLYd2_g",
+    "name": "[Opinion/Videogames/Nintendo] Clayton Morris"
+  },
+  {
+    "id": "UUWtXPCgzRPfvDszTmxMay9Q",
+    "name": "[Opinion/Videogames/Nintendo] Mr. Wright Way"
+  },
+  {
+    "id": "UUWMZ8UwScunBu0ZYRIwPDkw",
+    "name": "[Opinion/Videogames/Nintendo] Better Gaming (Switch Hacking)"
+  },
+  {
+    "id": "UUwp61vhrXzXdobn5czTFaaw",
+    "name": "[Opinion/Videogames/Nintendo] RogersBase"
+  },
+  {
+    "id": "UUZm4E1R3e_JM2bnWC-5wcaA",
+    "name": "[Opinion/Videogames/Nintendo] Jackaveli"
+  },
+  {
+    "id": "UU4WnO_3MJDqrkikeOgNaPPg",
+    "name": "[Opinion/Videogames/Nintendo] Nintenduo World"
+  },
+  {
+    "id": "UU4It_xPxQyCpyTJshlAQSgA",
+    "name": "[Opinion/Videogames/Zelda] 100 Percent Zelda"
+  },
+  {
+    "id": "UUOkE7SxzwKUII9CxfggMSIw",
+    "name": "[Opinion/Videogames/Zelda] Commonwealth Realm"
+  },
+  {
+    "id": "UUU3C2fxkkG2qPiVfxZH_7tw",
+    "name": "[Opinion/Videogames/Zelda] GameOver Jesse"
+  },
+  {
+    "id": "UUDgK6UKKrwcECeF-PcAd12A",
+    "name": "[Opinion/Videogames/Zelda] MaskedNintendoBandit"
+  },
+  {
+    "id": "UU11w8ajLyQJiD_69AHnROqQ",
+    "name": "[Opinion/Videogames/Zelda] Nayru"
+  },
+  {
+    "id": "UUftyIWbjCPJs4KSrFciMqkA",
+    "name": "[Opinion/Videogames/Zelda] NintendoBlackCrisis"
+  },
+  {
+    "id": "UUQAi3Q1KiKlOERMT6Uvnsvw",
+    "name": "[Opinion/Videogames/Zelda] Zelda Croton"
+  },
+  {
+    "id": "UU-ol6cvdiLjBn4FrGgvhdrA",
+    "name": "[Opinion/Videogames/Zelda] Zelda Master"
+  },
+  {
+    "id": "UUudx6plmpbs5WtWvsvu-EdQ",
+    "name": "[Opinion/Videogames/Zelda] Zelda Zeltik"
+  },
+  {
+    "id": "UUypIZ6o2KzW5IYO347YC16A",
+    "name": "[Opinion/Videogames/Zelda] Zeldom"
+  },
+  {
+    "id": "UUSEWYlR9QZd3MLFugA_95HA",
+    "name": "[Opinion/Videogames/Zelda] Lord Frogmire"
+  },
+  {
+    "id": "UUvA9RiP4JwuO77dVPTgezYA",
+    "name": "[Opinion/Videogames/Zelda] AndresRestart"
+  },
+  {
+    "id": "UU7UAJKeLQmsDQDjCQctEARA",
+    "name": "[Opinion/Videogames/Zelda] Dr.Wily"
+  },
+  {
+    "id": "UU4HnC-AS714lT2TCTJ-A1zQ",
+    "name": "[Opinion/Videogames/Zelda] MojoPlays"
+  },
+  {
+    "id": "UU9P0bchnch7IqfrbTib4nrA",
+    "name": "[Opinion/Videogames/Zelda] CodyCantEatThis"
+  },
+  {
+    "id": "UU8hzIfmxHk0xWsnXbemJpGA",
+    "name": "[Opinion/Videogames/Zelda] Triforce Times"
+  },
+  {
+    "id": "UUkThaWjAzNKQmZwDnIlKJPQ",
+    "name": "[Opinion/Videogames/Zelda] BlunderBeth"
+  },
+  {
+    "id": "UUsDtTzkvGxxw95C4IOfZ7dw",
+    "name": "[Opinion/Videogames/Zelda] AbdallahSmash"
+  },
+  {
+    "id": "UUtFgof0D-1KcsdG4kIXESjw",
+    "name": "[Opinion/Videogames/Zelda] Brodu"
+  },
+  {
+    "id": "UUk9RA3G-aVQXvp7-Q4Ac9kQ",
+    "name": "[Opinion/Videogames/Zelda] ZFG"
+  },
+  {
+    "id": "UUKB96A7eayr1L5hg60qcgLw",
+    "name": "[Opinion/Videogames/Zelda] The Basement"
+  },
+  {
+    "id": "UUANvsUMEkXmtzo8vCPsUD0A",
+    "name": "[Opinion/Videogames/Zelda] Loony Pound Cake"
+  },
+  {
+    "id": "UUbGkzGKIawvLz_wTICJ-F1w",
+    "name": "[Opinion/Videogames/Zelda] Paper Tales"
+  },
+  {
+    "id": "UUKX-Widxmokt8VyIblzdN3w",
+    "name": "[Opinion/Videogames/Zelda] Monster Maze"
+  },
+  {
+    "id": "UU9Ed9JvjK_UDDpj8C_tMaqg",
+    "name": "[Opinion/Videogames/Zelda] Deebeegeek"
+  },
+  {
+    "id": "UUMIrsAF_Df4TUmmhZXhXN5g",
+    "name": "[Opinion/Videogames/Zelda] Save File Stories"
+  },
+  {
+    "id": "UU4WRMZHYCvNRlaFe50px5Iw",
+    "name": "[Opinion/Videogames/Zelda] HMK"
+  },
+  {
+    "id": "UUXFJgx28dfAR4P7Wkn5oH7g",
+    "name": "[Opinion/Videogames/Zelda] ZeldLia"
+  },
+  {
+    "id": "UU-2Y8dQb0S6DtpxNgAKoJKA",
+    "name": "[Trailers/Videogames/Playstation] Playstation"
+  },
+  {
+    "id": "UUIajM7KQQ8wjOJ-aMnFealQ",
+    "name": "[Videogames/Modded Games] Snooplax"
+  },
+  {
+    "id": "UUmq-M0vLSS2-0ZYcFsK4LzQ",
+    "name": "[Videogames/Modded Games] Hack Games Longplay Channel"
+  },
+  {
+    "id": "UU-AbzOqCryvm1PaH5kLdVRA",
+    "name": "[Videogames/Modded Games] SoulsMidknight"
+  },
+  {
+    "id": "UUGna7b5LGTgF3r0iReHJV-Q",
+    "name": "[Videogames/Modded Games] MajinPhil VODS"
+  },
+  {
+    "id": "UUPdKq8Jiio2zueQtaH3NiIw",
+    "name": "[Videogames/Modded Games] MajinPhil"
+  },
+  { "id": "UUBtrwfkhpSSLZzmsZhVSdMQ", "name": "[Videogames/GTA] Rifle Gaming" },
+  {
+    "id": "UUcTa20zpKM6CkcvocFXVe6A",
+    "name": "[Videogames/GTA] Dan Allen Gaming"
+  },
+  { "id": "UU6vi73R2Z82ppU6OpFwml0A", "name": "[Videogames/GTA] BabyZone" },
+  { "id": "UU7eAfUjR9gdIjoaoQaS0W-A", "name": "[Videogames/GTA] Shirrako" },
+  { "id": "UUKThXzHZ351-auVmUFWT36Q", "name": "[Videogames/GTA] Ben-Gun" },
+  {
+    "id": "UURxIDzY5KZNRGerR6KaHxCw",
+    "name": "[Videogames/GTA] Abyss Breakdown"
+  },
+  { "id": "UUArLz8Nb6FpyKTrekbUgN9g", "name": "[Videogames/GTA] Vinny GTA" },
+  { "id": "UUAourbT202jwtNoPhRc5ldA", "name": "[Videogames/GTA] Vice UGC" },
+  { "id": "UU3PNJL7Q54FNKbVFAhdPIkg", "name": "[Videogames/GTA] Puzzle Knows" },
+  { "id": "UU0PMQXAwF6O6aeTpv962miA", "name": "[Videogames/GTA] MrBossFTW" },
+  {
+    "id": "UUmk5q7KuMEfAT6a_MF1Vp4w",
+    "name": "[Videogames/GTA] GTA Trend Boy"
+  },
+  {
+    "id": "UU0h8QDjOWzGp-FgC9Bj_igA",
+    "name": "[Videogames/GTA] Imani McNorton"
+  },
+  { "id": "UUf3Zt76FQmmKxtbouAfX13w", "name": "[Videogames/GTA] Brecci Plays" },
+  {
+    "id": "UURxJzp42KZM75Zc8XrbgWYA",
+    "name": "[Videogames/Guides] JA Guides Gaming"
+  },
+  { "group": "Videogame Playthroughs" },
+  { "section": "Videogame Playthroughs" },
+  { "id": "PLs1-UdHIwbo497viX2cCYHUNVBsORkhbl", "name": "Call of Duty WW2" },
+  { "id": "PL_sYhAj0WXROBlFPHkRJ2-AgOq8ndsPJK", "name": "Chrono Trigger" },
+  {
+    "id": "PL7RtZMiaOk8gRGz8Jr3DaLGcLo_Ai0_EE",
+    "name": "Demon's Souls Remake"
+  },
+  { "id": "PLD14CA711E34ACAFD", "name": "EarthBound" },
+  { "id": "PLs1-UdHIwbo4HiYSZ0ykpBhr86L8_AOL3", "name": "Cyberpunk 2077" },
+  {
+    "id": "PLSrhSY11mSeRS881PowQ5VPlI5bV70VRp",
+    "name": "Duck Tales (No commentary)"
+  },
+  { "id": "PLR2vpfke_UnB6o0t0bpiZo3wuUg0ql1pK", "name": "Half Life 1" },
+  { "id": "PLj_Goi54wf0d2xk_aLt-cFer_XTqI4qaN", "name": "Half Life 2" },
+  { "id": "PLMBYlcH3smRzz8VqMEUO2i9Vu3ynWAkQ0", "name": "God of War" },
+  {
+    "id": "PLSrhSY11mSeRIryReqfSzuzE7pP_OYUvJ",
+    "name": "God of War Ascension (No commentary)"
+  },
+  {
+    "id": "PLSrhSY11mSeSKT8-F2bBpUdsj_0Kmtzbs",
+    "name": "Final Fantasy VII / 7 (No commentary)"
+  },
+  { "id": "PLAnfG6CHIYjwTwqSJgWMFktc6Xo1VxJ8B", "name": "Halo 2" },
+  {
+    "id": "PLAnfG6CHIYjx8Da2Aw1q0hbhuKE3pbQYz",
+    "name": "Halo Combact Evolved"
+  },
+  {
+    "id": "PLs1-UdHIwbo6ayzHIHratdbJQ9i9XtrBh",
+    "name": "Immortals Fenyx Rising"
+  },
+  { "id": "PLTcoRMwrX2DgSi3zq02VC3itpGGiUcUHw", "name": "inFamous Second Son" },
+  { "id": "PL_sYhAj0WXRMFBAf-HK4XtmjWDNSKoPVI", "name": "Kid Icarus Uprising" },
+  {
+    "id": "PLSrhSY11mSeS8dRnime9Ox5koJIwOqPK7",
+    "name": "Kingdom Hearts HD 1.5 (No commentary)"
+  },
+  { "id": "PL8EC21DD302AEF995", "name": "Paper Mario" },
+  {
+    "id": "PLznsasHit-kr9FnqwKfnMMe2iSKAMpnFq",
+    "name": "Marvel's Avengers (No commentary)"
+  },
+  {
+    "id": "PLkR3RWLcKJUQxM_1P5fBuIzo51njAG1pV",
+    "name": "Paper Mario Color Splash"
+  },
+  {
+    "id": "PLkR3RWLcKJUTtbcVGfBfZi7Z4UvY7BZSv",
+    "name": "Paper Mario Sticker Star"
+  },
+  { "id": "PLCD434C085CB7C8EA", "name": "Paper Mario, Super" },
+  { "id": "PLF00C64B86BD75D79", "name": "Paper Mario Thousand-Year Door" },
+  {
+    "id": "UUYmGCAwhHmpV4LZrbvpjaTg",
+    "name": "Resident Evil 3 Remake ~Jill Mods"
+  },
+  {
+    "id": "PLge3N4cCvvHk8bBqbb3uy8WPsjUAVxu8W",
+    "name": "Super Mario - 3D World (No Commentary)"
+  },
+  {
+    "id": "PLrNMT_-mJKK-pmXEecV6eu7qreOu8tGz8",
+    "name": "Super Mario - 3D - Bowser's Fury (No Commentary)"
+  },
+  { "id": "PLkR3RWLcKJUQWf9JidznuOIvMWIBHmF2v", "name": "Super Mario 64" },
+  {
+    "id": "PLYpDU5ElRBfmvk3QM9tQ1mlIFUApk_s13",
+    "name": "Super Mario 64 (No Commentary)"
+  },
+  { "id": "PLkR3RWLcKJUTBMe6blf5YMaU2DhdtF4Iv", "name": "Super Mario Galaxy" },
+  {
+    "id": "PL_sYhAj0WXROScbAOakRhAsINVoa9sSmh",
+    "name": "Super Mario Galaxy 2"
+  },
+  { "id": "PL57hJfweW_2s1aLE9WtLCzKAAWWK0VJeH", "name": "Super Mario RPG" },
+  {
+    "id": "PLkR3RWLcKJUSMTYZ3NAXVCk4S3PflWaVf",
+    "name": "Super Mario Sunshine"
+  },
+  {
+    "id": "PL_sYhAj0WXRM5w3LkVEVGE_7dbvf4n41S",
+    "name": "Super Mario Superstar Saga"
+  },
+  { "id": "PL-7t9DoIELCQPdyHZAy5xdfDXM6HDpEkv", "name": "Super Mario Odyssey" },
+  {
+    "id": "PL7RjQqHgsQeSxnsxou5LKY5AXPr9ERE8_",
+    "name": "Super Mario Odyssey (No Commentary)"
+  },
+  { "id": "PLzg85AHZsA6aglhKWjYkDFci7FwrBpYJP", "name": "Torchlight 2" },
+  {
+    "id": "PL_sYhAj0WXRM2_xfO1O6P040gwIwlhqcP",
+    "name": "Xenoblade Chronicles"
+  },
+  {
+    "id": "PL_sYhAj0WXRPQf_RR-km-i34wPrQrhncN",
+    "name": "Xenoblade Chronicles 2"
+  },
+  { "id": "PLzg85AHZsA6YbtfGkRpvwToPqZe9ZzQF_", "name": "Zelda ~Mods" },
+  {
+    "id": "PLzg85AHZsA6bPdzwua1TSIrK2j4fG-3n3",
+    "name": "Zelda ~Mods Playlist"
+  },
+  {
+    "id": "PL-7t9DoIELCTaNipmD-W5tJ727C7c1z0N",
+    "name": "Zelda Hyrule Warriors 2014"
+  },
+  {
+    "id": "PL-7t9DoIELCSzP5rT-nmxOr5uvsgkG4ss",
+    "name": "Zelda Hyrule Warriors: Age of Calamity"
+  },
+  {
+    "id": "PL_sYhAj0WXRMHL_fIWlbHhyxh8d2GhM_r",
+    "name": "Zelda A Link to the Past"
+  },
+  {
+    "id": "PLFdQ3YMJDN9jbWIFvmjgvolBLieiUkP2o",
+    "name": "Zelda Breath of the Wild"
+  },
+  {
+    "id": "PLDgypNs3MY2RVI1ZpZX0tDE_JW3q3zgMT",
+    "name": "Zelda Breath of the Wild (No Commentary)"
+  },
+  {
+    "id": "PLn8dIoebjX4fZr1aDCUuFi4QWW2avSZN_",
+    "name": "Zelda Breath of the Wild (100% Completion) (No Commentary)"
+  },
+  { "id": "PLEE458B6CFC6D6035", "name": "Zelda Ocarina of Time" },
+  {
+    "id": "PLkBK2hrDcB5uN8x-McG7Wh9y2UCymjwB5",
+    "name": "Zelda Ocarina of Time (No Commentary)"
+  },
+  { "id": "PLF41D831CF4427BE5", "name": "Zelda Majora's Mask" },
+  {
+    "id": "PLkBK2hrDcB5sjkAl1icz7eLbpyg3gRisT",
+    "name": "Zelda Majora's Mask (No Commentary)"
+  },
+  {
+    "id": "PL_sYhAj0WXRNkqeo_T2DJ-pOVVlgzt_GW",
+    "name": "Zelda Phantom Hourglass "
+  },
+  { "id": "PL_sYhAj0WXRM_YCtn-d-RAh__2lNr-5ny", "name": "Zelda Skyward Sword" },
+  {
+    "id": "PLkBK2hrDcB5tgI0oUQ9xNXbfAgoJ0ikxd",
+    "name": "Zelda Skyward Sword (No Commentary)"
+  },
+  { "id": "PLjVFKssWdmrM85dM60UHoNkBKCXuq8IiS", "name": "Zelda Spirit Tracks" },
+  {
+    "id": "PL_sYhAj0WXRPVCwyLyphrwVDdqhhSyC9n",
+    "name": "Zelda Tri-Force Heroes"
+  },
+  {
+    "id": "PLFdQ3YMJDN9itelE3ZIIpsP0lPCuUWxtC",
+    "name": "Zelda Twilight Princess"
+  },
+  {
+    "id": "PLnLnphQz149XNtVFPqA8dX6uLDM3VmLTx",
+    "name": "Zelda Twilight Princess (No Commentary)"
+  },
+  { "id": "PL_lABM4PHKBKFfw25CMPWmsQYKtT2wDzx", "name": "Zelda Wind Waker" },
+  { "id": "UUc29c3RH2wdp8L9FO_hjwFQ", "name": "Game Cutscenes - doreimOnde" },
+  { "id": "UUFuYWS0U1bkbMhsqJRdHtTw", "name": "Let's Plays - Snake Eyes" },
+  {
+    "id": "UUx6im183dzW1krbqgmIveUQ",
+    "name": "Half-Life Mods Full Walkthroughs - Bolloxed"
+  },
+  {
+    "id": "UUqIBKM6GlakgCK1AaksSkeQ",
+    "name": "Game Cutscenes & No-HUD Walkthroughs - 4K no HUD Gameplay"
+  },
+  {
+    "id": "UUsSWLU23naHTjvKArfXlM_A",
+    "name": "WandaWillow (First Playthroughs)"
+  },
+  { "group": "Opinion" },
+  {
+    "id": "PL0XL5y5gdKf2RMGaGY9vDxjKVSUlmSJP2",
+    "name": "[Opinion] Anthony Padilla"
+  },
+  { "id": "UUJfJWct8jN1RpCuVWk3zHTA", "name": "[Opinion] Daryl Talks Games" },
+  { "id": "UUDBCCMlFD-hArPbWv38FINA", "name": "[Opinion] Daz Games" },
+  { "id": "UUhc-m3saf8K2oJHDSsnsj_A", "name": "[Opinion] Elvis The Alien" },
+  { "id": "UUex87CEaoqw365i63aKxepQ", "name": "[Opinion] Ice1Cube" },
+  { "id": "UUbQ4fbi0fy3d6Hb7q2FIATw", "name": "[Opinion] ItsAGundam" },
+  { "id": "UUr0XW6TU9XVWlWPpEwEyf3g", "name": "[Opinion] Jamari" },
+  { "id": "UUwM8W2IEsCLRQWc6krOlRVw", "name": "[Opinion] James Marriott" },
+  { "id": "UUoLUji8TYrgDy74_iiazvYA", "name": "[Opinion] Jarvis Johnson" },
+  { "id": "UULHsZ4X7YemjxRrvq0AI4LA", "name": "[Opinion] Leon Lush" },
+  { "id": "UUhhyfYkhuVrzmvDr-WqpDSw", "name": "[Opinion] Not Even Emily" },
+  { "id": "UUUWhqBJfvkZogLBxFttN4_g", "name": "[Opinion] Omni" },
+  { "id": "UUq6VFHwMzcMXbuKyG7SQYIg", "name": "[Opinion] penguinz0" },
+  { "id": "UUG6zBb8GZKo1XZW4eHdg-0Q", "name": "[Opinion] PointCrow" },
+  { "id": "UUsvUzBAxu2t5e_qOEr6iczQ", "name": "[Opinion] Psych IRL" },
+  { "id": "UUtMVHI3AJD4Qk4hcbZnI9ZQ", "name": "[Opinion] SomeOrdinaryGamers" },
+  { "id": "UU3jdnIP2u5hCJpVZ-TuDrCg", "name": "[Opinion] Whang!" },
+  { "id": "UUJ6z_yj_dDNrhn-c8ZyKV4g", "name": "[Opinion] TheGamerFromMars" },
+  { "id": "UUSUf5_EPEfl4zlBKZHkZdmw", "name": "[Opinion] Danny Gonzalez" },
+  { "id": "UUcw7PtnCzJJrvQEXbmM96mg", "name": "[Opinion] shira" },
+  { "id": "UUFaS5xcQPNyvA-Ysf0Nciaw", "name": "[Opinion] Katiclyzm" },
+  { "id": "UU40NAebPG9L7We6A-LBa7FA", "name": "[Opinion] The Cloud" },
+  { "id": "UUEDwgA3ZPJu6oR28mMvUqnQ", "name": "[Opinion] seanvvs" },
+  { "id": "UU9EuFi5tn3pSakbz5iQzTgg", "name": "[Opinion] Noah Jacob Tv" },
+  { "id": "UUtva7dADkHlOCXAoznLr6nQ", "name": "[Opinion] Nick Jones Too" },
+  {
+    "id": "UUHmq99a0Q5La7UmP0kYbUeQ",
+    "name": "[Opinion/Culture] zoeunlimited"
+  },
+  {
+    "id": "UUZQ0XPE7wxMafUf8dIHOxgQ",
+    "name": "[Opinion/Culture] Stephanie Lange"
+  },
+  { "id": "UU_Vl1oLTGjWYJLmbTpaqorQ", "name": "[Opinion/Culture] Spill" },
+  {
+    "id": "UU-91UA-Xy2Cvb98deRXuggA",
+    "name": "[Opinion/Anticorp] 👂 Joshua Fluke"
+  },
+  {
+    "id": "UUdC0An4ZPNr_YiFiYoVbwaw",
+    "name": "[Opinion/Clips] Daily Dose Of Internet"
+  },
+  { "id": "UUBh8XcZST_JTHt-IZDxT_pQ", "name": "[Opinion/Clips] FLuffeeTalks" },
+  { "id": "UU4QZ_LsYcvcq7qOsOhpAX4A", "name": "[Opinion/Doc] ColdFusion" },
+  { "id": "UUW39zufHfsuGgpLviKh297Q", "name": "[Opinion/Doc] DW Documentary" },
+  { "id": "UUT0dmfFCLWuVKPWZ6wcdKyg", "name": "[Opinion/Doc] James Jani" },
+  { "id": "UUHnyfMqiRRG1u-2MsSQLbXA", "name": "[Opinion/Doc] Veritasium" },
+  { "id": "UU-mP1nlk0qOutA08zuQHORA", "name": "[Opinion/Doc] Patrick Cc:" },
+  {
+    "id": "UU2Bm4qXVUx9Md-hmHz3WuXw",
+    "name": "[Opinion/Doc] Vanessa Wingårdh"
+  },
+  { "id": "UUPopwmOJk-C_0dhBPVw60yw", "name": "[Opinion/Doc] Atomic Abe" },
+  {
+    "id": "UUWLQLj9TeClrbjMY0zXsHTA",
+    "name": "[Opinion/Doc] The Untold by Tony"
+  },
+  {
+    "id": "UUjD2hhUF5R8G9oAjOzQo26w",
+    "name": "[Opinion/Doc] Documentary Vault"
+  },
+  { "id": "UUk2NR63vgSVfZ_D4Csd61XQ", "name": "[Opinion/Doc] Zandland" },
+  {
+    "id": "UUJnY1BvF8F5s2LDgxZgMxdw",
+    "name": "[Documentary/History] The Forgotten"
+  },
+  {
+    "id": "UUJ5kKhnQUbZmABUeJJvj9aw",
+    "name": "[Documentary/History] FORGOTTEN HISTORY"
+  },
+  {
+    "id": "UUsJBQ58WKbPfGpznP3y2Qdg",
+    "name": "[Documentary/History] Walk with History"
+  },
+  {
+    "id": "UU0PYHbRRqc8I0gkJlool0Zw",
+    "name": "[Documentary/History/Pirates] Pirate Times On TV"
+  },
+  {
+    "id": "UUwS7tk2pxX_PZQ5NtmnHgTA",
+    "name": "[Documentary/History-Medieval] Medieval Mindset"
+  },
+  {
+    "id": "UUIjGKyrdT4Gja0VLO40RlOw",
+    "name": "[Documentary/History-Medieval] Metatron"
+  },
+  {
+    "id": "UUTbDrG8gCbjLcMM-2qHIjfg",
+    "name": "[Documentary/FairyTales] The Resurrectionists"
+  },
+  {
+    "id": "UUbgDTQWjIFkSzI45S4KPOog",
+    "name": "[Documentary/FairyTales] Mythical Arcana"
+  },
+  {
+    "id": "UUySbEazLDnWFflcR7yI0Y8Q",
+    "name": "[Documentary/FairyTales] The Vault of The Forgotten"
+  },
+  { "id": "UUkFbAywlXz4W0BCle2eFyUw", "name": "[Opinion/Films] 3CFilms" },
+  { "id": "UU1BJTOC2ar_cIsaI4ggSq1Q", "name": "[Opinion/Films] Film Royalty" },
+  {
+    "id": "UU3WGuV8xgGZAk2B2itJqgDg",
+    "name": "[Opinion/Films] Let Me Explain"
+  },
+  {
+    "id": "UUCqEeDAUf4Mg0GgEN658tkA",
+    "name": "[Opinion/Films] Chris Stuckmann"
+  },
+  { "id": "UUYd_F_FODSuIbGTW7UWb9oQ", "name": "[Opinion/Films] Josh Keefe" },
+  {
+    "id": "UUo_1wUs8R4WXGx2leTXBbLg",
+    "name": "[Opinion/Films] Modern Intuitionist"
+  },
+  { "id": "UUWMmoNQsNKlXC5KofNO2w_g", "name": "[Opinion/Films] Wallace" },
+  { "id": "UU9to9MJHFod_HCb5QVRN3uQ", "name": "[Opinion/Films] Snarky Jay" },
+  { "id": "UUtGPrDwbbSuOWK7Cp96NTBg", "name": "[Opinion/Films] Zaffy" },
+  { "id": "UUGnTHU6UMQQlR6cl4CP3jlg", "name": "[Opinion/Films] Apesthetic" },
+  { "id": "UUR6Z38kGfq12msItL1_ozgQ", "name": "[Opinion/Films] Taylor Alesia" },
+  { "id": "UUY6Ij8zOds0WJEeqCLOnqOQ", "name": "[Opinion/Films] Alex Meyers" },
+  {
+    "id": "UUriil4aussYUAGVwpm_zI9w",
+    "name": "[Opinion/Films] Sarah Davis Baker"
+  },
+  { "id": "UUVjsbqKtxkLt7bal4NWRjJQ", "name": "[Opinion/Films] The Take" },
+  {
+    "id": "UUAXR2zenCwvRIyQd9ydtfaA",
+    "name": "[Opinion/Films] Beyond The Trailer"
+  },
+  {
+    "id": "UUa8VCGFAY0yjDrexYFeVoYg",
+    "name": "[Opinion/Films] Spikima Movies"
+  },
+  { "id": "UUk7X9Wzqmrgpv9TrBpUnT-g", "name": "[Opinion/Films] Disparu" },
+  {
+    "id": "UUm_ktkvon2hOkBN-dwseKrA",
+    "name": "[Opinion/Films] Nerdy Sage Dos"
+  },
+  {
+    "id": "UULuI5IP4nBr82VxClxp7Teg",
+    "name": "[Opinion/Films] Friendly Space Ninja"
+  },
+  {
+    "id": "UUQPd9NXALvXr8QvSXAUwH_g",
+    "name": "[Opinion/Films] Benjamin Vomastek"
+  },
+  { "id": "UUuCk_7b2_4uSr6y5hFmjuMQ", "name": "[Opinion/Films/Marvel] CBR" },
+  {
+    "id": "UUmA-0j6DRVQWo4skl8Otkiw",
+    "name": "[Opinion/Films/Marvel] Comicstorian - Pop Culture Lore Explained"
+  },
+  {
+    "id": "UUtImxuAZxeLOLx5fIxfZK-g",
+    "name": "[Opinion/Films/Marvel] Cosmic Culture"
+  },
+  {
+    "id": "UUlG1AcuVOU5Cn - ivHm3JRoA",
+    "name": "[Opinion/Films/Marvel] Cosmic Wonder"
+  },
+  {
+    "id": "UU7yRILFFJ2QZCykymr8LPwA",
+    "name": "[Opinion/Films/Marvel] New Rockstars"
+  },
+  {
+    "id": "UUlG1AcuVOU5Cn-ivHm3JRoA",
+    "name": "[Opinion/Films/Marvel] The Cosmic Wonder"
+  },
+  {
+    "id": "UUBS7ypf4ccm6e_bu35EiAAA",
+    "name": "[Opinion/Films/Marvel] Everything Always"
+  },
+  {
+    "id": "UUWWAgP_xPeTHJm5BS1eqkeg",
+    "name": "[Opinion/Films/Marvel] A bit of Everything"
+  },
+  {
+    "id": "UUDiFRMQWpcp8_KD4vwIVicw",
+    "name": "[Opinion/Films/Marvel] Emergency Awesome"
+  },
+  {
+    "id": "UUgMJGv4cQl8-q71AyFeFmtg",
+    "name": "[Opinion/Films/Marvel] ScreenCrush"
+  },
+  {
+    "id": "UUhJu8XIlFolshPWkZqMOlBQ",
+    "name": "[Opinion/Films/Marvel] NerdIntel"
+  },
+  {
+    "id": "UUhYWtKxnkm-5Yhp4rVP2mCA",
+    "name": "[Opinion/Films/Marvel] NerdDrop"
+  },
+  {
+    "id": "UUKtiMrNZq0gGbPTnsMu7Bsw",
+    "name": "[Opinion/Personality] Ruri Ohama"
+  },
+  { "id": "UUdYBVZV5eDmQjJmNcGdQJuQ", "name": "[Opinion/DBZ] BlackScape" },
+  { "id": "UUKaOcwliIgmzP87XMT0Arpw", "name": "[Opinion/DBZ] ExperGamez" },
+  { "id": "UUgIqhB8oD5SZ0yUSp71VCOQ", "name": "[Opinion/DBZ] Geekdom101" },
+  { "id": "UUObfIFcPxDOsyNXTG3ISyBg", "name": "[Opinion/DBZ] MaSTAR Media" },
+  { "id": "UUPWEBSv_6Fk8ADjejQs7EKA", "name": "[Opinion/DBZ] MrSenpai" },
+  { "id": "UUFNZ1cFq0TI6oL1UjFOv2Xw", "name": "[Opinion/DBZ] UnrealEntGaming" },
+  {
+    "id": "PLQe_V3YvF4f0Bo2kFz8OrbCKDdJQVufnb",
+    "name": "[Opinion/DBZ] UnrealEntGaming - Episode Spoilers/Leaks"
+  },
+  {
+    "id": "PLQe_V3YvF4f22hwm8afYk8ING5BTLt9Or",
+    "name": "[Opinion/DBZ] ❤️ UnrealEntGaming - Official Super Dragonball Episodes"
+  },
+  {
+    "id": "UUYVU6rModlGxvJbszCclGGw",
+    "name": "[Opinion/Security] Rob Braxman Tech"
+  },
+  { "id": "UUl2mFZoRqjw_ELax4Yisf6w", "name": "[Opinion/Tech] Louis Rossmann" },
+  { "id": "UU_nDTgBCpQx4qpTnu7ZYoHg", "name": "[Opinion/Tech] Loyal Moses" },
+  { "id": "UUuQ1Ops2K_Ud5_gb-xOqcCw", "name": "[Opinion/Tech] Elroddd" },
+  {
+    "id": "UUUyeluBRhGPCW4rPe_UvBZQ",
+    "name": "[Opinion/Tech] The PrimeTime (ThePrimeagen clips)"
+  },
+  { "id": "UU8ENHE5xdFSwx71u3fDH5Xw", "name": "[Opinion/Tech] ThePrimeagen" },
+  { "id": "UUE_M8A5yxnLfW0KghEeajjw", "name": "[Opinion/Tech] Apple" },
+  { "id": "UUs95gwav7frv5HTVqAGa7uQ", "name": "[Opinion/Tech] Tyrone Magnus" },
+  { "id": "UU4DRUh4X4lNz22WBbmkdiQQ", "name": "[Opinion/Tech] JCristina" },
+  {
+    "id": "UUi2G5aQTN0YwGIfnt1u7Nbg",
+    "name": "[Opinion/Tech] Dave Lee (Tesla & AI)"
+  },
+  {
+    "id": "UUORX3Cl7ByidjEgzSCgv9Yw",
+    "name": "[Opinion/Tech] Anastasi In Tech"
+  },
+  {
+    "id": "UUlFSU9_bUb4Rc6OYfTt5SPw",
+    "name": "[News-Influencer] 👂 Philip DeFranco"
+  },
+  {
+    "id": "UULFzPpbeK8ANcNKg5aoMB0miw",
+    "name": "[News-Influencer] 👂 Dylan Page"
+  },
+  {
+    "id": "UUM05jgFNwoeXvWfO9GuExzA",
+    "name": "[News-Influencer] 👂 Luke Beasley"
+  },
+  { "section": "News" },
+  { "id": "UUqcRTn-R_t1cPvbrmJJkjEg", "name": "[News] 👂 KLW World News" },
+  { "id": "UUwrpo8z3IgJln2ZidqBUiMA", "name": "[News] Cappy Army" },
+  { "id": "UUK7IIV6Q2junGSdYK3BmZMg", "name": "[News/Celebs] TMZ" },
+  { "id": "UUxVxcTULO9cFU6SB9qVaisQ", "name": "[News/AI] Jack Roberts" },
+  { "id": "UUziN2RSV1nTWRZ-HGwGP1Jw", "name": "[News/AI] Moe Alamawi" },
+  { "group": "Reviews" },
+  {
+    "id": "PLM-O7m9L2DCd3ZC_Uun-QmWbGQMGPhsen",
+    "name": "[Reviews/Restaurants] DeLaFoxChecks"
+  },
+  {
+    "id": "UUeR0n8d3ShTn_yrMhpwyE1Q",
+    "name": "[Reviews/Restaurants] TheReportOfTheWeek"
+  },
+  {
+    "id": "UUFahBOND03FOwD3FXNLeaBg",
+    "name": "[Reviews/Restaurants] Raina Huang"
+  },
+  {
+    "id": "PLD56YYhzWk5u1ETJ69VMGKnEefk-rgKO9",
+    "name": "[Reviews/Restaurants/626 & LA] From Fung Bros"
+  },
+  {
+    "id": "UUpkktpjoIt96VuIoq-jUx5Q",
+    "name": "[Reviews/Restaurants/626 & LA] How Kev Eats (Kevin Noparvar)"
+  },
+  {
+    "id": "UUBmaguWr8ng3t7uGT_FBFTg",
+    "name": "[Reviews/Products] Is It Worth It?"
+  },
+  {
+    "id": "UU2HphG58ZZXHMUp-6IO8Bjw",
+    "name": "[Reviews/Products] Der Druckt Schon Wieder (German, 3D printing)"
+  },
+  {
+    "id": "UUC_NjLEb2Sley94py4vSYTA",
+    "name": "[Reviews/Products] Andres Vidoza"
+  },
+  {
+    "id": "UU5rMneyhrBKrNuzJQkRy0uw",
+    "name": "[Reviews/Products] Tyriel Wood - VR Tech"
+  },
+  {
+    "id": "UU7JnBzUBLdAEGbfu-rlsZtw",
+    "name": "[Reviews/Products] Tech with Spencer"
+  },
+  {
+    "id": "UUXGgrKt94gR6lmN4aN3mYTg",
+    "name": "[Reviews/Products] Austin Evans"
+  },
+  {
+    "id": "UU7PYy5Tx1WhbnGKc3KJeRKw",
+    "name": "[Reviews/Deals] Rossen Reports"
+  },
+  { "group": "Travel" },
+  { "id": "UUKr68ZJ4vv6VloNdnS2hjhA", "name": "[Travel] Harald Baldr" },
+  { "id": "UUTmeE9XITcEDqpxYLbYQgNQ", "name": "[Travel] Jason Rupp" },
+  { "id": "UU3Vuq4Q1bKFtAiKYlwRv3oA", "name": "[Travel] Peter Santenello" },
+  { "id": "UUl7mAGnY4jh4Ps8rhhh8XZg", "name": "[Travel] Serpentza" },
+  { "id": "UU12jo_pTYrNmDAscoqfYIBg", "name": "[Travel] Tall Travels" },
+  { "id": "UU2LVhJH_9cT2XKp0VAfsKOQ", "name": "[Travel] The Tim Traveller" },
+  { "id": "UUpQu57KgT7gOoLCAu3FFQsA", "name": "[Travel] Voice of North Korea" },
+  { "id": "UUO5B9ZW7miyP97QN8NtU48w", "name": "[Travel] Way Beyond Pad Thai" },
+  { "id": "UUvK4bOhULCpmLabd2pDMtnA", "name": "[Travel] Yes Theory" },
+  { "id": "UUIzGv8Jk0j3AcNDgOoc8bjw", "name": "[Travel] Ina Yu" },
+  {
+    "id": "UUhoGTE4swSqP1wbTt8KC22w",
+    "name": "[Travel] Remember My Name (Thailand) [Engaging]"
+  },
+  {
+    "id": "UU7z6GkPAovKufa8dx0JYrRw",
+    "name": "[Travel] Dainty Wilder (Australia)"
+  },
+  { "id": "UUtMF_6vGZUMCBdEJewPZ1kg", "name": "[Travel] HistoricTours" },
+  { "id": "UUzGLDaTu81nJDtWK10MniGg", "name": "[Travel/Luxury] Mike Thurston" },
+  {
+    "id": "UUYxsXxbjJO1YYa9yQ3lKC8w",
+    "name": "[Travel/Luxury] Luxury Travel Expert"
+  },
+  { "id": "UU50xPFPma-nCS5GZpAFukpQ", "name": "[Travel/Luxury] Trek Trendy" },
+  { "id": "UUFeclNW0MMuoO00_BzISx0w", "name": "[Travel/Luxury] ST Travel" },
+  {
+    "id": "UUds9ox_aTIGDCpB6rODmS7w",
+    "name": "[Travel/Luxury] Walk With Me Tim"
+  },
+  { "id": "UUfYCRj25JJQ41JGPqiqXmJw", "name": "[Travel/Luxury] Sam Chui" },
+  { "id": "UUZUxfFjA98n1fuCfI_VH2ZA", "name": "[Travel/Luxury] Lounge Guru" },
+  { "id": "UUrLe85KbtkqnnSnIVc-KLjA", "name": "[Travel/Luxury] Nonstop Dan" },
+  { "id": "UUyEd6QBSgat5kkC6svyjudA", "name": "[Travel/Food] Mark Wiens" },
+  {
+    "id": "UUXOKEdfOFxsHO_-Su3K8SHg",
+    "name": "[Travel/Food] Strictly Dumpling"
+  },
+  {
+    "id": "UUYtsL6yATRwf7XuvyIfx8Lw",
+    "name": "[Travel/Food/Comedy] Ernest Eats"
+  },
+  {
+    "id": "UUGXQvAsqUJrthTvTorUAGAw",
+    "name": "[Travel/California] Vince Nguyen"
+  },
+  {
+    "id": "UUJb5MIGYcoXHKqMtom0kfhw",
+    "name": "[Travel/California/Socal] Bert Isobe"
+  },
+  {
+    "id": "UU-EwLNFl_BETcI1naM_6FcQ",
+    "name": "[Travel/California/Socal] CA Travel Tips"
+  },
+  {
+    "id": "UUWdcosWNz26bf9Jri8DTnow",
+    "name": "[Travel/California/Socal] Christophe Choo"
+  },
+  {
+    "id": "UUATNyKWUqlFenle37L4qk3Q",
+    "name": "[Travel/California/Socal] SoCalExploring"
+  },
+  {
+    "id": "UUw8_bi1G4duPevdfktipGOA",
+    "name": "[Travel/California/Socal] Yellow Productions"
+  },
+  {
+    "id": "UU6t4VKD_7ahac0NgrSDs6nA",
+    "name": "[Travel/California/Walking] Sunwalks [Passive]"
+  },
+  {
+    "id": "UUMonnTokw9e--l7wxeB3yoA",
+    "name": "[Travel/Japan] Twitch Highlights (ImJasmine) [Engaging]"
+  },
+  {
+    "id": "UUSkaixM5p8mYuBIdy2J0ZHw",
+    "name": "[Travel/Japan] Japan/Korea/Tokyo Walk - Watchers Club [Passive]"
+  },
+  {
+    "id": "UUcFrTxqQfEpbEsOOKPE32uA",
+    "name": "[Travel/Japan] Night Walk in JAPAN Ambience (Kabukicho) [Passive]"
+  },
+  {
+    "id": "UUGfM15CKSjHl8bGp16P6P8g",
+    "name": "[Travel/Japan] Japan Explorer [Engaging]"
+  },
+  {
+    "id": "UU_1HVMnw-610qx54iEiWk7A",
+    "name": "[Travel/Japan/Podcast] Akidearest"
+  },
+  {
+    "id": "UUib80j_q5o_C5XsCA9YsAFg",
+    "name": "[Travel/Latin/Walking] Sabbatical [Engaging]"
+  },
+  {
+    "id": "UUcPVzEbEIv1GUl_c4owKuhg",
+    "name": "[Travel/Latin/Walking] Volpe Where Are You [Engaging]"
+  },
+  {
+    "id": "UUZ4DuMSxrOpyQmipwlSugCQ",
+    "name": "[Travel/Latin/Walking] Rami Travel (Medellín nightlife) [Passive]"
+  },
+  {
+    "id": "UU29vLPlafHcsqZu3L-Rk_pA",
+    "name": "[Travel/Latin & Middle Eas/Walking] Kurt Caz [Engaging]"
+  },
+  {
+    "id": "UUxDZs_ltFFvn0FDHT6kmoXA",
+    "name": "[Travel/Soviet/Walking] Bald and bankrupt [Engaging]"
+  },
+  {
+    "id": "UUNB_Oqy28vN6GZxq-ILVzBw",
+    "name": "[Travel/Soviet/Walking] Johnny FD [Engaging]"
+  },
+  {
+    "id": "UUWf43GShTqMDdJN9pICYd2Q",
+    "name": "[Travel/Soviet/Walking] Yeah Russia [Engaging]"
+  },
+  {
+    "id": "UU_H5eI8VcRh7EZEXIwdRqyw",
+    "name": "[Travel/US/Driving] Dash Cam Tours [Engaging]"
+  },
+  {
+    "id": "UUBkcw8h7epT_bK0QzuY2Bmg",
+    "name": "[Travel/US/Walking] Action Kid [Engaging]"
+  },
+  {
+    "id": "UUoxR1hHK8Ip2IEnFvTpQ2_g",
+    "name": "[Travel/US/Walking] Action Kid Extra [Engaging]"
+  },
+  {
+    "id": "UU00mZumq_J4X9fSvXaBGWlA",
+    "name": "[Travel/US/Walking] Alien Alphabets - Walks (include live crimes) [Engaging]"
+  },
+  {
+    "id": "UU5Dpb8-CHq97Sg64iu_QHag",
+    "name": "[Travel/US/Walking] Truly wow (Beach & nightlife) [Passive]"
+  },
+  {
+    "id": "UUeYUKvRrRY9V3DYdZd1Z_eQ",
+    "name": "[Travel/NYC/Walking] Strolling The City [Passive]"
+  },
+  {
+    "id": "UUXdS9jTrUYHPJ2KTWRneHDQ",
+    "name": "[Travel/NYC/Walking] Julien In NYC [Passive]"
+  },
+  { "group": "One-offs" },
+  {
+    "id": "PLJMMfLBtUHMlUCynG24upluI_pE9WFlII",
+    "name": "[Script Automation] Random Videos"
+  },
+  { "group": "Cars" },
+  { "id": "UUSkfh3kBjW_iKO9vh9wVpdQ", "name": "[Car-buying] Your Car Angel" },
+  { "id": "UUfV0_wbjG8KJADuZT2ct4SA", "name": "[Car-buying] Rich Rebuilds" },
+  { "id": "UUau2zY8a55Eel7YGjl6O13A", "name": "[Car-shows] Cars Across Texas" },
+  { "id": "UUZpk9Hr33dOAw3HIbqPyWPQ", "name": "[Car-shows] REC Anything" },
+  { "id": "UUuxpxCCevIlF-k-K5YU8XPA", "name": "[Car-repair] Scotty Kilmer" },
+  { "id": "UUjnTllPyh_0vvIGrOtR6JwA", "name": "[Driving] Conduite Facile" },
+  { "id": "UUU6JPblkN0iPPUvFduzUCyg", "name": "[Driving] Driving TV" },
+  { "id": "UUuIP5FBHn7lcdGJNz3VsrmA", "name": "[Driving] Zula Driving School" },
+  { "group": "Fitness" },
+  {
+    "id": "PLzg85AHZsA6ZadXv0lxlUc-Ru89BzObZX",
+    "name": "<b>[Fitness]</b> ~Bodybuilding"
+  },
+  { "id": "PLzg85AHZsA6YV7yaU-Uk7Sl_od8dC5jS0", "name": "[Fitness] ~Design" },
+  {
+    "id": "PLzg85AHZsA6aYMCXUdkUqkzaOy73IyAhp",
+    "name": "[Fitness] ~Food Prep"
+  },
+  {
+    "id": "UUp3EQJtIdcyCVNASVN4UaYw",
+    "name": "[Fitness] Anabolic Doc (Actual MD)"
+  },
+  { "id": "UURLOLGZl3-QTaJfLmAKgoAw", "name": "[Fitness] Alan Thrall" },
+  { "id": "UUe0TLA0EsQbE-MjuHXevj2A", "name": "[Fitness] Athlean" },
+  { "id": "UUCV3bIgzH800SK0AodYKy1g", "name": "[Fitness] Barbell Brigade" },
+  { "id": "UUIR7ktjmCK43DG9zLSeDdlA", "name": "[Fitness] Brad Newton Fitness" },
+  { "id": "UUduKuJToxWPizJ7I2E6n1kA", "name": "[Fitness] BroScienceLife" },
+  { "id": "UUKf0UqBiCQI4Ol0To9V0pKQ", "name": "[Fitness] Buff Dudes" },
+  {
+    "id": "UUWZmmDqEJv277d7hBa1nRfg",
+    "name": "[Fitness] CanditoTrainingHQ (Maybe)"
+  },
+  { "id": "UU-xRkY_xTVAy0kwjlX8s_Xw", "name": "[Fitness] Cody Lefever (GZCL)" },
+  { "id": "UUok2_ygeKafNZRQm0HynTXw", "name": "[Fitness] Dr Gains" },
+  { "id": "UU_7lEuEKvFt63jtvZYwlHMQ", "name": "[Fitness] Eugene Teo" },
+  {
+    "id": "PLn_MmFRPrxm36CgR9nFHbUJkBGk9yLQ2y",
+    "name": "[Fitness] Garage Gym Reviews"
+  },
+  {
+    "id": "UU0CRYvGlWGlsGxBNgvkUbAg",
+    "name": "[Fitness] Gravity Transformation - Fat Loss Experts"
+  },
+  { "id": "UUg_tz2iw7_-gf2xIL-DdM2g", "name": "[Fitness] Kali Muscle" },
+  { "id": "UULqH-U2TXzj1h7lyYQZLNQQ", "name": "[Fitness] Greg Doucette" },
+  {
+    "id": "UUNqbcf-5nORpyfzrqQNLSVw",
+    "name": "[Fitness] Jason Blaha's Strength and Fitness"
+  },
+  { "id": "UU68TLK0mAEzUyHx5x5k-S1Q", "name": "[Fitness] Jeff Nippard" },
+  {
+    "id": "UUEhJV9hFtVMRwbBW41fXk1w",
+    "name": "[Fitness] Jesse Norris (Maybe)"
+  },
+  {
+    "id": "UULPy6BEgH1fD3DOgwX-x_Hg",
+    "name": "[Fitness] Mark Bell - Super Training Gym"
+  },
+  { "id": "UUHdt93DFIUVMMCPrKp6VHuQ", "name": "[Fitness] Mario Tomic" },
+  { "id": "UUYvInCvFq9mYzn6YsB5zsZQ", "name": "[Fitness] Matt Ogus" },
+  { "id": "UUaHx0T1LWrVKWF1XfWWLSuw", "name": "[Fitness] OmarIsuf" },
+  { "id": "UUykSWsfEKRES6RDotQF6ChQ", "name": "[Fitness] Paul Revelia" },
+  { "id": "UU1XHNZDn3btv7454Pkz7THg", "name": "[Fitness] Scooby1961" },
+  { "id": "UUEtMRF1ywKMc4sf3EXYyDzw", "name": "[Fitness] ScottHermanFitness" },
+  {
+    "id": "UUXrqErU_TjqiHAHJkzITAvg",
+    "name": "[Fitness] Shredded Sports Science"
+  },
+  { "id": "UUCCbzhtMMAxjSBmfRvd-7yw", "name": "[Fitness] Shytown Fitness" },
+  { "id": "UUcoMAyqHdAfLPD-1hAQ2r6A", "name": "[Fitness] Silent Mike (Maybe)" },
+  { "id": "UU4BvkJe2U4CnenW61nm_HOQ", "name": "[Fitness] SmashweRx" },
+  { "id": "UU0ASolYU_Yh3yShLFQC0stg", "name": "[Fitness] Strength Camp" },
+  { "id": "UUqjwF8rxRsotnojGl4gM0Zw", "name": "[Fitness] ThenX" },
+  { "id": "UU70SrI3VkT1MXALRtf0pcHg", "name": "[Fitness] Thomas DeLauer" },
+  { "id": "UUB2wtYpfbCpYDc5TeTwuqFA", "name": "[Fitness] Will Tennyson" },
+  {
+    "id": "UUfQgsKhHjSyRLOp9mnffqVg",
+    "name": "[Fitness] Renaissance Periodization (Dr. Mike)"
+  },
+  {
+    "id": "UUoR7CHkMETs3ByOv74OAbFw",
+    "name": "[Fitness] More Plates More Dates"
+  },
+  { "id": "UULHBb6YJWElf39xWmS77K0A", "name": "[Fitness] The Rep Theory" },
+  { "id": "UUxpO-f-ODJ5sWcd2WucMaKw", "name": "[Fitness] STRIQfit" },
+  { "id": "UU2Dt-QqN0GgdJhkdR2Z8yXA", "name": "[Fitness] Grey Guy" },
+  {
+    "id": "UU0r_-7jgl1yl0oWzGEJ6o3w",
+    "name": "[Fitness/Entertaining] Browney"
+  },
+  {
+    "id": "PLzg85AHZsA6bdXPppP_X4ohADNCzeMKj8",
+    "name": "[Fitness/Flexibility] Bob & Brad"
+  },
+  {
+    "id": "UUyA6KQ8PgP98E0ToIdq8c7A",
+    "name": "[Fitness/Flexibility] Chiropractor Dr. Alex Tubio (Is DC)"
+  },
+  {
+    "id": "UCMz0mrbKOtzAifLWkkFIrwQ",
+    "name": "[Fitness/Nutrition] Nutrition Library (Male Nutrition)"
+  },
+  {
+    "id": "UUFf3X-yOaDs6s23_z6PkIKQ",
+    "name": "[Fitness/Nutrition] Dr. Autumn Smith"
+  },
+  {
+    "id": "UUNi6v2iv_jMxCoYRBQQi7zg",
+    "name": "[Fitness/Meals] The Protein Chef"
+  },
+  { "id": "UUFYsO0t3zj0eJ_NcOlowTSA", "name": "[Fitness/Yoga] Ekhart Yoga" },
+  { "id": "UUR5v8bVAjoAc61deR_HVc8A", "name": "[Fitness/Yoga] YogaBody" },
+  {
+    "id": "UUwFplYvhHks5TV3bWxUrU9A",
+    "name": "[Fitness/Physical.Therapy] Back Intelligence"
+  },
+  {
+    "id": "UU4N_ZSgXi81y8dOVRDEFl6Q",
+    "name": "[Fitness/Physical.Therapy] Brian Abelson (Is DC)"
+  },
+  {
+    "id": "UUmTe0LsfEbpkDpgrxKAWbRA",
+    "name": "[Fitness/Physical.Therapy] Bob & Brad"
+  },
+  {
+    "id": "UUGybO-bWZ3W6URh42sdMQiw",
+    "name": "[Fitness/Physical.Therapy] Knees Over Toes Guy (Controversial)"
+  },
+  {
+    "id": "UUV40pJjeDHOu_67hEZsgtvw",
+    "name": "[Fitness/Physical.Therapy] Physio Fitness"
+  },
+  {
+    "id": "UUgtp61tf9tYF7nG_gIQ94LQ",
+    "name": "[Holistic and Nutrition] Dr Josh Axe DC (Is DC)"
+  },
+  {
+    "id": "UU3w193M5tYPJqF0Hi-7U-2g",
+    "name": "[Holistic and Nutrition] Dr. Eric Berg DC (Is DC)"
+  },
+  {
+    "id": "UUIe2pR6PE0dae9BunJ38F7w",
+    "name": "[Holistic and Nutrition] Dr. Sten Ekberg (Is DC)"
+  },
+  {
+    "id": "UUkaDPB2QgEkXkRFQaQEscOg",
+    "name": "[Holistic and Nutrition] Yvonne Burkart, PhD"
+  },
+  {
+    "id": "UUUh_MOM621MvpW_HLtfkLyQ",
+    "name": "[Holistic and Nutrition] Ben Azadi (Controversial)"
+  },
+  {
+    "id": "UUwQZjOOTYwzl4QFseBH_9wg",
+    "name": "[Holistic and Nutrition] Lillie Kane"
+  },
+  {
+    "id": "UUIAZtlZSFlnBp_hAlvB6QSw",
+    "name": "[Holistic and Nutrition] Dr David Jockers (Is DC)"
+  },
+  {
+    "id": "UUpcvPcHJVOkO9Qp79BOagTg",
+    "name": "[Health/Medical] Dr Brad Stanfield (Actual MD)"
+  },
+  {
+    "id": "UUwD5YYkbYmN2iFHON9FyDXg",
+    "name": "[Health/Medical] David Sinclair (Lifespan)"
+  },
+  {
+    "id": "UUKcWSiffY8MpZ3NKav8LeRA",
+    "name": "[Health/Medical] Motivational Doc (Is DC)"
+  },
+  {
+    "id": "UUZnfMdVCt4Wg7qP2YKCGvQA",
+    "name": "[Health/Medical] Dr. Mitch Rice (Actual MD)"
+  },
+  {
+    "id": "UUg4gnlhxX68sWQkGmY_XUGA",
+    "name": "[Health/Medical] Perfect Hair Health"
+  },
+  { "id": "UUoaI5is-bILT3XVctKl5hpA", "name": "[Health/Medical] The Bentist" },
+  { "id": "UUhy5xzO6JM4v221lU4Z0hpw", "name": "[Health/Medical] Neal K. Shah" },
+  {
+    "id": "UUzQIjWmkC8OTpbUrLuHPI8Q",
+    "name": "[Health/Medical] Tim Dyrdin (Holistic)"
+  },
+  { "id": "UUa09am-cOsC-FSgr_nLkFFA", "name": "[Health/Medical] ZOE" },
+  {
+    "id": "UUoMd8Ykj0UUZ0AFX6Ic7LMQ",
+    "name": "[Health/Medical] Leonid Kim MD (Actual MD)"
+  },
+  { "id": "UUAohrrjG-3gEp5QF1WlM9_w", "name": "[Health/Medical] Siim Land" },
+  {
+    "id": "UUosmc75v-B2Dk7GWyEyFFMw",
+    "name": "[Health/Medical] Nutrition Made Simple! (Actual MD)"
+  },
+  {
+    "id": "UUl5Wj0Pr0sz1yIB_emyNt5g",
+    "name": "[Health/Medical] TheKicksShrink (Actual MD)"
+  },
+  { "id": "UUSJZbHHH1udi1p6FPuW6Xzg", "name": "[Nootropics] Dorian Wilson" },
+  {
+    "id": "UU9OJP2cnNB04NacojV9MZWg",
+    "name": "[Nootropics] Nootropics Expert"
+  },
+  {
+    "id": "UUb5oHt9yTBD1lJSa5rKlKfQ",
+    "name": "[Nootropics] The Nootropic Reviewer"
+  },
+  { "id": "UU6eh59CVGAMTjxo6q9gCMZA", "name": "[Mewing] Orthotropics " },
+  { "group": "Self" },
+  {
+    "id": "PLzg85AHZsA6Z8920r4A-J0PFu80BxobeJ",
+    "name": "[Self-Improvement] Playlist"
+  },
+  {
+    "id": "UUgeicB5AuF3MyyUto0-M5Lw",
+    "name": "[Self-Improvement] Actualized.org"
+  },
+  {
+    "id": "UU7IcJI8PUf5Z3zKxnZvTBog",
+    "name": "[Self-Improvement] The School of Life"
+  },
+  {
+    "id": "UUmem-D5aeCsSRyXTZkH_gKQ",
+    "name": "[Self-Improvement] Jennifer Brick"
+  },
+  {
+    "id": "UUWUmBOOywBNM_MT-IO_iKqg",
+    "name": "[Self-Improvement] Spencer Kozej"
+  },
+  {
+    "id": "UUxkHxDw01hUk48UV_zlbaow",
+    "name": "[Self-Improvement] Casey Simpson"
+  },
+  {
+    "id": "UUmJWxL-S_cGLXsbx8vhbq9Q",
+    "name": "[Self-Improvement] Francesca Psychology"
+  },
+  {
+    "id": "UUyKHSaELniQfDSDjeMRdaoA",
+    "name": "[Self-Improvement] Ella Ringrose"
+  },
+  {
+    "id": "PLzg85AHZsA6YXdE0cUmaVVRNAPVQ6L3IO",
+    "name": "[Self-Improvement/Productive] Playlist: Productive"
+  },
+  {
+    "id": "PLPNW_gerXa4Pc8S2qoUQc5e8Ir97RLuVW",
+    "name": "[Self-Improvement/Productive] Andrew Huberman"
+  },
+  {
+    "id": "UU2UXDak6o7rBm23k3Vv5dww",
+    "name": "[Self-Improvement/Effectiveness] Tina Huang"
+  },
+  {
+    "id": "UUBPlelKqrYlM9gqoLC1R9Lg",
+    "name": "[Self-Improvement/Effectiveness] Natalie Dawson"
+  },
+  {
+    "id": "UU1Co9XZd52hiVrePGZ8qfoQ",
+    "name": "[Self-Improvement/Effectiveness] SpoonFedStudy"
+  },
+  {
+    "id": "UUL-ZkhwxdeNWlSn20MLmGDA",
+    "name": "[Self-Improvement/Effectiveness] Josh Isaac"
+  },
+  {
+    "id": "UU0H0V-Ilpug6IrnM0c-mJ1w",
+    "name": "[Self-Improvement/Effectiveness] Second Brain"
+  },
+  {
+    "id": "UUdMrj5kezVrTiqZoFRqGxAg",
+    "name": "[Self-Improvement/Effectiveness] BigDeal by Codie Sanchez"
+  },
+  {
+    "id": "UU9K9Wnz6t4cLnCdTzAVrXqQ",
+    "name": "[Self-Improvement/Effectiveness] Vinh Giang"
+  },
+  {
+    "id": "UUmC01dEB_LBMTYhSLPs1CWw",
+    "name": "[Self-Improvement/Effectiveness] erin meryl mcgurk"
+  },
+  {
+    "id": "UUK7_2_qMvynIBEyqdk-Vqcg",
+    "name": "[Self-Improvement/Effectiveness] Yasir Khan"
+  },
+  {
+    "id": "UUlOyeGUaCiw_S7QuOL_i0CA",
+    "name": "[Self-Improvement/Effectiveness] Leticia Pereira | Fluent 4 Life"
+  },
+  {
+    "id": "UUUxhEKduStxsNa4fSTOMUgw",
+    "name": "[Self-Improvement/Effectiveness] BetterSelf Audiobooks"
+  },
+  {
+    "id": "UU7rQ-jykacVtS8CaXoAEoyQ",
+    "name": "[Self-Improvement/Effectiveness] Andrew Godwin"
+  },
+  {
+    "id": "UUxCcu9pet4dljrBLf8R5nwA",
+    "name": "[Self-Improvement/Effectiveness] Leila Hormozi"
+  },
+  {
+    "id": "UUmFDDXHaFGL1cypYCvFXZlg",
+    "name": "[Self-Improvement/Effectiveness] Craig Valentine"
+  },
+  {
+    "id": "UUSvoBOtMz9AWVpk84XgVOeA",
+    "name": "[Self-Improvement/Effectiveness] Joseph Tsar"
+  },
+  {
+    "id": "UUBSEwijd0SPt38PYnL5a71Q",
+    "name": "[Self-Improvement/Effectiveness] AACRAO"
+  },
+  {
+    "id": "UUbKLRsBRSYDQwq8yd8C3ZYA",
+    "name": "[Self-Improvement/Effectiveness] Dropping In Podcast"
+  },
+  {
+    "id": "UU85D7ERwhke7wVqskV_DZUA",
+    "name": "[Self-Improvement/Effectiveness] Linking Your Thinking with Nick Milo"
+  },
+  {
+    "id": "UUoOae5nYA7VqaXzerajD0lg",
+    "name": "[Self-Improvement/Effectiveness] Ali Abdaal"
+  },
+  {
+    "id": "UUGq-a57w-aPwyi3pW7XLiHw",
+    "name": "[Self-Improvement/Interviews] The Diary Of A CEO (Steven Bartlett)"
+  },
+  {
+    "id": "UUIaH-gZIVC432YRjNVvnyCA",
+    "name": "[Self-Improvement/Interviews] Chris Williamson (Modern Wisdom)"
+  },
+  {
+    "id": "UUSHZKyawb77ixDdsGog4iWA",
+    "name": "[Self-Improvement/Interviews] Lex Fridman"
+  },
+  {
+    "id": "UUKsP3v2JeT2hWI_HzkxWiMA",
+    "name": "[Self-Improvement/Interviews] Lewis Howes (The School of Greatness)"
+  },
+  {
+    "id": "UUnYMOamNKLGVlJgRUbamveA",
+    "name": "[Self-Improvement/Interviews] Tom Bilyeu (Impact Theory)"
+  },
+  {
+    "id": "UUlhrZS07mQ_IgLIZwn52Efg",
+    "name": "[Self-Improvement/Interviews] Emmanuel Romanous"
+  },
+  {
+    "id": "UUeir7Wbzzfg43c1eL7PSa3g",
+    "name": "[Self-Improvement/Interviews] Lisa Bilyeu"
+  },
+  {
+    "id": "UUsEPI9OwGEw5Lm0E7Paq62g",
+    "name": "[Status] hoe_math (PsychoMath)"
+  },
+  { "id": "UUV66hp0qxx2Xq273N0bo7uQ", "name": "[Sx] Rena Malik, M.D." },
+  { "id": "UUKTwTio3tOv713CnIcxyLhA", "name": "[Sx] Dungeon Soup" },
+  {
+    "id": "PLzg85AHZsA6YF7gunvezRd6wB5loe_giG",
+    "name": "[GF Relationships] Relationships Playlist"
+  },
+  {
+    "id": "PL7267CDBCFA3172CE",
+    "name": "[GF Relationships] Body Language Playlist"
+  },
+  {
+    "id": "UUU_W0oE_ock8bWKjALiGs8Q",
+    "name": "[GF Relationships] Charisma on Command"
+  },
+  {
+    "id": "UU6Iaz96RkYE-MOjnq5NPgqw",
+    "name": "[GF Relationships] FarFromAverage"
+  },
+  {
+    "id": "UUEfwUiuU69mS19aJ_SveqDA",
+    "name": "[GF Relationships] Your Wingmam"
+  },
+  {
+    "id": "UU1PkRYud11ogYDqgdqd23Zw",
+    "name": "[GF Relationships] Benjamin Seda"
+  },
+  {
+    "id": "UUrkoNi_meqf7fQbxsueSdDw",
+    "name": "[GF Relationships] Secret Edne"
+  },
+  { "id": "UUT4rGeDXVKMzeHsTNsLklTw", "name": "[GF Relationships] Caitlin V" },
+  { "id": "UUlj7iD4ysGPs3NERzjQn6zA", "name": "[GF Relationships] OD Anthony" },
+  {
+    "id": "UULQi-KXolej9NTvLA4TxOxw",
+    "name": "[GF Relationships] High Integrity Skills"
+  },
+  {
+    "id": "UU48sg_YidfvH6ebLW1DSL-Q",
+    "name": "[GF Relationships] Prosper Chiu"
+  },
+  {
+    "id": "UUNzwsYxGc_AQSe5apbkIF6Q",
+    "name": "[GF Relationships] Poppies Studios"
+  },
+  {
+    "id": "UUo9XJennsRNhyPbXCq6e8aw",
+    "name": "[GF Relationships] Todd V Dating"
+  },
+  {
+    "id": "UUH7WRSfYKfLqEpepYQYby7w",
+    "name": "[GF Relationships] Love Made Logical"
+  },
+  {
+    "id": "UUyynbxkQukp0quCn7eHA8_A",
+    "name": "[GF Relationships] Fame & Fortune"
+  },
+  {
+    "id": "UUXam0UQg9Xr0_OarTKNMFCQ",
+    "name": "[GF Relationships] Andrew Bustamante"
+  },
+  {
+    "id": "UUGLcx_fFZ3GlLXO5anHSm9w",
+    "name": "[GF Relationships] The Jordan Harbinger Show"
+  },
+  {
+    "id": "UUQBzn-XGeA4sq9kB8Gl8iHg",
+    "name": "[GF Relationships] Victoria Pfeifer"
+  },
+  {
+    "id": "UUZnEvGsYHhEJUy0fpVLhfog",
+    "name": "[GF Relationships] Dawoon Kang"
+  },
+  {
+    "id": "UUCgrWW6fsUVdRD7xI52xhnQ",
+    "name": "[GF Relationships] Marni Your Personal Wing Girl"
+  },
+  {
+    "id": "UUjTMOi3cpslA7JUmPdfD6MQ",
+    "name": "[GF Relationships] Tripp Advice"
+  },
+  {
+    "id": "UULxpvEHi22zim8PqIwPmUog",
+    "name": "[GF Relationships] Jack Gordon"
+  },
+  { "id": "UUdga11a_dZ0d-_IYMcblsmA", "name": "[GF Relationships] Coach Kyle" },
+  {
+    "id": "UUFodtsNVUEiPMpH7Tk5S_6A",
+    "name": "[GF Relationships] Olivia Alexa"
+  },
+  { "id": "UUYsWqViUNFkLaXKNR9clGLQ", "name": "[Pronounce] Julien Miquel " },
+  { "group": "Skills" },
+  { "id": "UUSH9YxXcGCaKNh1JpUy9sMg", "name": "[Cooking] GrubMarket" },
+  { "id": "UU-dDfxr6895bBrAzkjEf21g", "name": "[Cooking] W2 Kitchen" },
+  { "id": "UU8gFadPgK2r1ndqLI04Xvvw", "name": "[Cooking/Korean] Maangchi" },
+  {
+    "id": "UUsE_m2z1NrvF2ImeNWh84mw",
+    "name": "[Survivalist/Defense] Active Self Protection"
+  },
+  {
+    "id": "UUS4LBgyn1WLSojiQI4aPjtg",
+    "name": "[Survivalist/Prepping] Survival Lilly"
+  },
+  {
+    "id": "UUmb2QRAjdnkse21CtxAQ-cA",
+    "name": "[Survivalist/Prepping] City Prepping"
+  },
+  {
+    "id": "PLzg85AHZsA6bCVAUt4xyrAA6sGR5uYD1T",
+    "name": "[Survivalist/Prepping] Prepping (Mines)"
+  },
+  {
+    "id": "UU1szFCBUWXY3ESff8dJjjzw",
+    "name": "[Programming/Cybersecurity] Loi Liang Yang"
+  },
+  {
+    "id": "UUN7-kwXujdA5ZGff6EGV1Wg",
+    "name": "[Programming/Cybersecurity] MAXI"
+  },
+  {
+    "id": "UU6biysICWOJ-C3P4Tyeggzg",
+    "name": "[Programming/Cybersecurity] Low Level"
+  },
+  { "id": "UUqndzS37vNHVrqLVAKEP2HQ", "name": "[Programming/iOS] Scott Smith" },
+  {
+    "id": "UUO1cgjhGzsSYb1rsB4bFe4Q",
+    "name": "[Programming/JS] Fun Fun Function"
+  },
+  { "id": "UUTiRXlOapSWfu02rtOdaGvA", "name": "[Programming/JS] Jan Joubran" },
+  {
+    "id": "UUsLo154Krjwhoz8W00N8ItA",
+    "name": "[Programming/JS] Keep On Coding"
+  },
+  {
+    "id": "UUPbwhExawYrn9xxI21TFfyw",
+    "name": "[Programming/JS] Pragmatic Engineer"
+  },
+  {
+    "id": "UUTBGXCJHORQjivtgtMsmkAQ",
+    "name": "[Programming/JS] Steve Griffith"
+  },
+  {
+    "id": "UUFbNIlppjAuEX4znoulh0Cw",
+    "name": "[Programming/JS] WebDevSimplified"
+  },
+  { "id": "UUW5YeuERMmlnqo4oq8vwUpg", "name": "[Programming/*] The Net Ninja" },
+  {
+    "id": "UUcgNiiErDGHICbNYtuyxW4A",
+    "name": "[Programming/*] Andrew Codesmith"
+  },
+  {
+    "id": "UUnd94o169CbOIJyiEUkTL2A",
+    "name": "[Programming/UML] Lucidchart - UML etc"
+  },
+  {
+    "id": "UUJf_2Ea75Wub1FHe6YjQ7Qw",
+    "name": "[Programming/Unreal] Alex Forsythe"
+  },
+  {
+    "id": "UUzGcYErpBX4ldvv0l7MWLfw",
+    "name": "[Programming/Hands-on Walkthrough] Samin Yasar"
+  },
+  {
+    "id": "UUCrOrYVof2KYArzTpiRJa-g",
+    "name": "[Programming/Hands-on Walkthrough] Marina"
+  },
+  {
+    "id": "UUsRvxZErBo0ByyWUX_aVuvg",
+    "name": "[Programming/Concept Walkthrough] Codacus"
+  },
+  {
+    "id": "UUsBjURrPoezykLs9EqgamOA",
+    "name": "[Programming/Concept Walkthrough] Fireship"
+  },
+  {
+    "id": "UUJXa3_WNNmIpewOtCHf3B0g",
+    "name": "[Programming/Concept Walkthrough] LaurieWired"
+  },
+  { "id": "UUZzpTW8C3tNuvX2XruN-uAg", "name": "[Leetcode] MartinY Tech" },
+  { "id": "UUevUmOfLTUX9MNGJQKsPdIA", "name": "[Leetcode] NeetCodeIO" },
+  { "id": "UU3Jz-i50ImlVOe3dKlfHlgQ", "name": "[Leetcode] Brute To Best" },
+  { "id": "UUzSTy21XYTz5bpc6iKonZvA", "name": "[Leetcode] Solve with Yogi" },
+  {
+    "id": "UUlZqy__jsIj_6RpuoJXPLjw",
+    "name": "[Leetcode (Indian)] Joey'sTech"
+  },
+  { "id": "UUO-kga_t6yFHa77wM63uNog", "name": "[Leetcode (Indian)] LeetQuest" },
+  { "id": "UU9bsV16gaWb9SwNuerTA00w", "name": "[Leetcode (Indian)] kawaki" },
+  {
+    "id": "UU4MU4CoZt0GidOCpJWOd25g",
+    "name": "[Leetcode (Indian)] CodeXtreme"
+  },
+  {
+    "id": "UUgscS8mBsQZ5sFRkJIFWD7Q",
+    "name": "[AI Leverage] Jay E | RoboNuggets"
+  },
+  {
+    "id": "UU37JpWP5PxLSma2lh79HU9A",
+    "name": "[AI Leverage] Duncan Rogoff | Learn Claude Code"
+  },
+  { "id": "UUPGrgwfbkjTIgPoOh2q1BAg", "name": "[AI Leverage] David Ondrej" },
+  {
+    "id": "UU_yjveGdyx6mqqHkHaD-_bg",
+    "name": "[Education/medical] Larry Mellick (ER procedures) (Actual MD)"
+  },
+  {
+    "id": "UUMSsLqxqvZsNXi0Z-VjN89A",
+    "name": "[Education/medical] Doctor Mike Hansen (Actual MD)"
+  },
+  {
+    "id": "UU6QYFutt9cluQ3uSM963_KQ",
+    "name": "[Education/medical] Ninja Nerd Lectures"
+  },
+  { "id": "UUKOvOaJv4GK-oDqx-sj7VVg", "name": "[Education/medical] Chubbyemu" },
+  {
+    "id": "UUEwEYnO7yey-oBzyNu-AauQ",
+    "name": "[Education/medical] Demystifying Medicine"
+  },
+  {
+    "id": "UUyjFUnWxd9ymR9Z8QXAlV3g",
+    "name": "[Education/medical] Dr Adeleke (Actual MD)"
+  },
+  { "id": "UUuDh74_iAumVGF8AM4FJoUw", "name": "[Education/medical] MainMD" },
+  {
+    "id": "UUG-iSMVtWbbwDDXgXXypARQ",
+    "name": "[Education/medical] MedCram (Actual MD)"
+  },
+  {
+    "id": "UUUgZq9PkDp1xaEivtcfJPSg",
+    "name": "[Education/medical] Neuroscientifically Challenged"
+  },
+  { "id": "UUjMCFF9O02YXlJ1MYll3k0Q", "name": "[Education/medical] Pharmacy" },
+  {
+    "id": "UUiamy6DLsjIeCgfz8TLXg9Q",
+    "name": "[Education/medical] Violin MD (Actual MD)"
+  },
+  {
+    "id": "UUU7QPxZjoJDx8Fes04GbpzA",
+    "name": "[Education/medical] Mehlmanmedical"
+  },
+  {
+    "id": "UUeTTmfuH2CbbBHWLiyrNsuQ",
+    "name": "[Education/nursing] AllNursingNotes"
+  },
+  {
+    "id": "UUgNlsWTmBV7s3yBqHjuqwXg",
+    "name": "[Education/nursing] Nursing Fundamentals (HawkNurse)"
+  },
+  { "id": "UUOKni4MYHRT45UgyMM2f0QQ", "name": "[Education/nursing] MaiMaryRN" },
+  {
+    "id": "UUUxQWmWk1_Hk9iDRKvhH29Q",
+    "name": "[Education/nursing] Simple Nursing"
+  },
+  {
+    "id": "PLzg85AHZsA6b9rFWGl5vOwkG5m6imCkwX",
+    "name": "[Education/nursing/ICU] CCRN Disks"
+  },
+  {
+    "id": "UUNH3JFcQiHZLDvs8XD4Ul6w",
+    "name": "[Education/nursing/ICU] David Woodruff (CC Made Incredibly Easy)"
+  },
+  {
+    "id": "PL2Fa-9lE-_PwvJECVPzyhTJCFq5nqOJHi",
+    "name": "[Education/nursing/ICU] ICU Documentary"
+  },
+  {
+    "id": "UU5ADeLt8ckSBvfz0C47qbGQ",
+    "name": "[Education/nursing/ICU] ICU Advantage"
+  },
+  {
+    "id": "UUUFoQUaVRt3MVFxqwPUMLCQ",
+    "name": "[Education/Videoediting] StudioBinder"
+  },
+  {
+    "id": "UU_HzoVeEzCUsHJtHCemb9sg",
+    "name": "[Education/Videoediting] Dylan John (Final Cut Pro)"
+  },
+  {
+    "id": "UUU88AMwgEL9An2HpdAV8DTA",
+    "name": "[Education/Videoediting] Max || Editor (DaVinci Resolve)"
+  },
+  { "id": "UUNEsahyXxNJvYNsMhru-UzQ", "name": "[Education/SEO] Nathan Gotch" },
+  { "id": "UUDxhBSgPvrFvyXLdpmygDhg", "name": "[Education/SEO] Edward Sturm" },
+  {
+    "id": "UUSQ6ebJE6MTrEAN_P-L-fuA",
+    "name": "[Education/YouTube] Film Booth"
+  },
+  {
+    "id": "UUGg-UqjRgzhYDPJMr-9HXCg",
+    "name": "[Education/YouTube] Creator Insider"
+  },
+  {
+    "id": "UUGxjDWAN1KwrkXYVi8CXtjQ",
+    "name": "[Education/YouTube] Think Media"
+  },
+  {
+    "id": "UU-PaZZpjgJ61wkK9yKfpe8w",
+    "name": "[Education/YouTube] Aprilynne Alter"
+  },
+  {
+    "id": "UUamLstJyCa-t5gfZegxsFMw",
+    "name": "[Education/YouTube] Colin and Samir"
+  },
+  {
+    "id": "UUlga3ybuyyjpvqsh-cf3DvQ",
+    "name": "[Education/YouTube] Paddy Galloway (Inactive since 2022)"
+  },
+  {
+    "id": "UUnl8_0CEX3mRPMeg4_xEF9w",
+    "name": "[Education/YouTube] Kallaway (Hooks)"
+  },
+  { "id": "UUZLFu8bHbwtnIgWLg5UtINw", "name": "[Education/YouTube] vidIQ" },
+  {
+    "id": "UU3c6jXLSMhDH6XlcoKXGryA",
+    "name": "[Education/YouTube] Sweat Equity (Podcast)"
+  },
+  {
+    "id": "UUUoSr3dQcE_MWlRY1WZmCZA",
+    "name": "[Education/YouTube] Jay Clouse (Creator Science)"
+  },
+  {
+    "id": "UUkRfArvrzheW2E7b6SVT7vQ",
+    "name": "[Education/YouTube] YouTube Creators"
+  },
+  {
+    "id": "UU27l2ej8HQZwXrGsvAoIGBg",
+    "name": "[Education/Tech Tips] GuideZone"
+  },
+  {
+    "id": "UU51UPs8iqgC6ugVROBcUQEQ",
+    "name": "[Education/Tech Tips] Matty McTech (SetupSpawn)"
+  },
+  {
+    "id": "UUfJT_eYDTmDE-ovKaxVE1ig",
+    "name": "[Education/Tech Tips] Kevin Stratvert"
+  },
+  {
+    "id": "UUQMyhrt92_8XM0KgZH6VnRg",
+    "name": "[Curiosity/business] Company Man"
+  },
+  {
+    "id": "UUP9RPj_BG0vit2TNM7LuRxA",
+    "name": "[Curiosity/business] Crayon Capital"
+  },
+  {
+    "id": "UUsdJxGA27BSz7IiPMn9VV1g",
+    "name": "[Curiosity/business] Jack Chapple"
+  },
+  {
+    "id": "UUhhw6DlKKTQ9mYSpTfXUYqA",
+    "name": "[Curiosity/business] Starter Story"
+  },
+  {
+    "id": "UU_IfCaHEYlyTBq0D8zuQndA",
+    "name": "[Curiosity/business] Founders School"
+  },
+  {
+    "id": "UUqbuQqbxx6Kl2X_fix_-KxQ",
+    "name": "[Curiosity/business] VrossaStudios"
+  },
+  {
+    "id": "UUuwpzP90g1LuGk6JUNms_AQ",
+    "name": "[Curiosity/business] Metics Media"
+  },
+  {
+    "id": "UU2j9uoi_sB8MjMVn5X7w9IQ",
+    "name": "[Curiosity/business] Grant Owen"
+  },
+  {
+    "id": "UUnjLwLiCVvpA5IHcMX9Ycxg",
+    "name": "[Curiosity/business] ResinSmart - Powered by RTi"
+  },
+  {
+    "id": "UUsZHgjREb2YZoN6G3JqFZvg",
+    "name": "[Curiosity/business] Steve Tan"
+  },
+  {
+    "id": "UU_GbPM8WZxhcsDozW5dyn0w",
+    "name": "[Curiosity/business] Noelle Randall"
+  },
+  {
+    "id": "UUc8mgmxzl_Yhf9PlvElZ68w",
+    "name": "[Curiosity/business] Marissa Van"
+  },
+  { "id": "UUVaGBS-_oxPlOlk05zTou6w", "name": "[Curiosity/business] Redbeard" },
+  {
+    "id": "UUeZLO2VgbZHeDcongKzzfOw",
+    "name": "[Curiosity/music] 8-bit Music Theory"
+  },
+  { "id": "UUnkp4xDOwqqJD7sSM3xdUiQ", "name": "[Curiosity/music] Adam Neely" },
+  {
+    "id": "UUUyeh8X37t_xJ77M6gHb1PQ",
+    "name": "[Curiosity/music] MangoldProject"
+  },
+  {
+    "id": "UU4qBiQMGSEH8f6JC5No75gQ",
+    "name": "[Education/music] Country Song Teacher"
+  },
+  {
+    "id": "PLzg85AHZsA6ZiXxYJant9PXtY9AB4aaJ4",
+    "name": "[Education/music] Music Theory"
+  },
+  {
+    "id": "UUMgtq3iKqYamt9C-xbxwjTA",
+    "name": "[Education/music] Jürgen Moßgraber (Music tech, MIDI & Bitwig)"
+  },
+  {
+    "id": "UUC552Sd-3nyi_tk2BudLUzA",
+    "name": "[Curiosity/science] AsapScience"
+  },
+  { "id": "UUVQGtUcRjHTQLTTu-5s9_4Q", "name": "[Curiosity/science] Brew" },
+  {
+    "id": "UUHYoe8kQ-7Gn9ASOlmI0k6Q",
+    "name": "[Curiosity/science] Food Theorist"
+  },
+  {
+    "id": "UUOT2iLov0V7Re7ku_3UBtcQ",
+    "name": "[Curiosity/science] Hank Green"
+  },
+  {
+    "id": "UUeiYXex_fwgYDonaTcSIk6w",
+    "name": "[Curiosity/science] MinuteEarth"
+  },
+  {
+    "id": "UUU3O44rsPrzWte1cTx4LXWw",
+    "name": "[Curiosity/science] EarthquakeSim"
+  },
+  {
+    "id": "UUY1kMZp36IQSyNx_9h4mpCg",
+    "name": "[Curiosity/science] Mark Rober"
+  },
+  {
+    "id": "UU513PdAP2-jWkJunTh5kXRw",
+    "name": "[Curiosity/science] CrunchLabs"
+  },
+  {
+    "id": "UUZYTClx2T1of7BRZ86-8fow",
+    "name": "[Curiosity/science] 👀 SciShow"
+  },
+  {
+    "id": "UUsXVk37bltHxD1rDPwtNM8Q",
+    "name": "[Curiosity/science] Kurzgesagt – In a Nutshell"
+  },
+  { "id": "UUM-z70LczaezwULslW3MclA", "name": "[Curiosity/science] Curio" },
+  {
+    "id": "UUdj81K2JUfniwCeplrLr7Hg",
+    "name": "[Curiosity/science] REK (Robot Fights)"
+  },
+  { "group": "Stocks" },
+  { "id": "UUEhlaz7bPPR0v3HwK6p2HXQ", "name": "[Stocks] Predicting Alpha" },
+  { "id": "UU0ep2A36j7gTFdqW2Yvngbg", "name": "[Stocks] Tori Trades" },
+  {
+    "id": "UUSDJl5c-AvvQvgsnKB4QKOA",
+    "name": "[Stocks] The Smart Option Seller"
+  },
+  { "id": "UUGy7SkBjcIAgTiwkXEtPnYg", "name": "[Stocks] Andrei Jikh" },
+  {
+    "id": "UUmrU1HFPpy5DfUySK6okqEA",
+    "name": "[Stocks] Lewis Jackson Investing"
+  },
+  { "id": "UUr9PVIuy5OEsu8QxqQ5AaVg", "name": "[Stocks] Peachy Investor" },
+  {
+    "id": "UUJl_pCriHDZMJ_cj_Hr3f8Q",
+    "name": "[Stocks/Fintech] The Financial News Network"
+  },
+  {
+    "id": "UUASM0cgfkJxQ1ICmRilfHLw",
+    "name": "[Stocks] Patrick Boyle (SocialProved:MultiManagerHedgeFunds)"
+  },
+  {
+    "id": "UUYOeHB_6qCe6dx0ElfbB2dA",
+    "name": "[Stocks] Fundamental Edge (SocialProved:MultiManagerHedgeFunds)"
+  },
+  {
+    "id": "UUVarqoASs10uJddcV8hNJeA",
+    "name": "[Stocks] Pitch The PM (SocialProved:MultiManagerHedgeFunds)"
+  },
+  { "group": "AI" },
+  { "id": "UU5l7RouTQ60oUjLjt1Nh-UQ", "name": "[AI/News] AI Revolution" },
+  { "id": "UUKL2vQojtllNDGFT9aAVpuA", "name": "[AI/News] AI Unfiltered" },
+  { "id": "UUA00QTLGuJ0I0wpEjLGAm9Q", "name": "[AI/News] Stacked Podcast" },
+  { "id": "UUrJrY9gMcbRL2APnFCXiuBQ", "name": "[AI/News] Christian Peverelli" },
+  { "id": "UUQYFDKmxPD2Nlbp5xvLMqPg", "name": "[AI/News] Applorable" },
+  {
+    "id": "UUHCCGSnjLpHwL2bv-d4yz7g",
+    "name": "[AI/News] There's An AI For That"
+  },
+  { "id": "UUkrTgKhXqEt_L9woc43K0BA", "name": "[AI/News] AI Honeycove" },
+  { "id": "UUawZsQWqfGSbCI5yjkdVkTA", "name": "[AI/News] Matthew Berman" },
+  {
+    "id": "UUzM9uwWhwEtoSeRre_bb63w",
+    "name": "[AI/News] The Humans In The Loop"
+  },
+  { "id": "UUx6DHDTNNfbrsQbtXK03sXg", "name": "[AI/News] 👂 STARTUP HAKK" },
+  { "id": "UUGIiO6Uo8V8vkuLOcFvf3ZQ", "name": "[AI/News] BitBiasedAI" },
+  { "id": "UUdXepVOHXZ-fMCA8eeXz5bw", "name": "[AI/News] The Logo Story" },
+  { "id": "UUCRxYlYOmLE2l5wxs3ckJtg", "name": "[AI/News] In the Loop AI" },
+  { "id": "UUT5UtQEMHA-aeg05xzCHFPw", "name": "[AI/News] Other Machine" },
+  { "id": "UUoLkl5BqGajdOq814nA9KdQ", "name": "[AI/News] Nikandr Surkov" },
+  { "id": "UUbYnO9HmW1MxJbTiMjp4-tQ", "name": "[AI/News] Soon" },
+  {
+    "id": "UU_RovKmk0OCbuZjA8f08opw",
+    "name": "[AI/Tools & Tutorials] Futurepedia"
+  },
+  {
+    "id": "UUPDm-rX4uEvJqAgFV6WBYWw",
+    "name": "[AI/Tools & Tutorials] AI Mind Revolution"
+  },
+  {
+    "id": "UU7dDxcJywuKqzvsoJLCM4bQ",
+    "name": "[AI/Tools & Tutorials] Mark Gadala-Maria"
+  },
+  {
+    "id": "UUKlytYAOLYsiz6sY0zzmY4A",
+    "name": "[AI/Tools & Tutorials] Krystian Wojtarowicz AI"
+  },
+  { "id": "UUKtumk72QC3XBb_VWSMQAHg", "name": "[AI/Tools & Tutorials] 9x" },
+  {
+    "id": "UUj2zirDn1hkPKSARbARfeQw",
+    "name": "[AI/Tools & Tutorials] Paul James (iampauljames)"
+  },
+  {
+    "id": "UUFeFVytEkT8kaqPCJZGFswg",
+    "name": "[AI/Tools & Tutorials] Austin Marchese"
+  },
+  { "id": "UU3KK7ENB_ierAXvrxVNnbZQ", "name": "[AI/Tools & Tutorials] Ben AI" },
+  {
+    "id": "UUQM_HxoKmza1simMUchYfVA",
+    "name": "[AI/Tools & Tutorials] Jon Law"
+  },
+  {
+    "id": "UUSZIWbIj5rI4GmzTMOX4zfQ",
+    "name": "[AI/Tools & Tutorials] Chad Sheppard"
+  },
+  {
+    "id": "UUjc1vfduI7BhVMXBLJLDjmA",
+    "name": "[AI/Tools & Tutorials] Brock Mesarich | AI for Non Techies"
+  },
+  {
+    "id": "UUmeU2DYiVy80wMBGZzEWnbw",
+    "name": "[AI/Tools & Tutorials] Paul J Lipsky"
+  },
+  {
+    "id": "UURYY7IEbkHLH_ScJCu9eWDQ",
+    "name": "[AI/Tools & Tutorials] How I AI"
+  },
+  {
+    "id": "UUgUfJoPtkt7-RiiuYh4vmGA",
+    "name": "[AI/Tools & Tutorials] Kai (Local AI - Maxxing)"
+  },
+  {
+    "id": "UUsKYafvITnbkdEdqwSzlW9Q",
+    "name": "[AI/Coding & Agents] Samnang Aing"
+  },
+  {
+    "id": "UUNZEktrsM5oJZ-MK4jKPMOQ",
+    "name": "[AI/Coding & Agents] The Next New Thing"
+  },
+  {
+    "id": "UUOXRjenlq9PmlTqd_JhAbMQ",
+    "name": "[AI/Coding & Agents] Eric Tech"
+  },
+  {
+    "id": "UUMcoud_ZW7cfxeIugBflSBw",
+    "name": "[AI/Coding & Agents] Riley Brown"
+  },
+  {
+    "id": "UUbo-KbSjJDG6JWQ_MTZ_rNA",
+    "name": "[AI/Coding & Agents] Nick Saraev"
+  },
+  {
+    "id": "UU2ojq-nuP8ceeHqiroeKhBA",
+    "name": "[AI/Coding & Agents] Nate Herk | AI Automation"
+  },
+  {
+    "id": "UUyAY55mVqpUOrEPz_OoA3yA",
+    "name": "[AI/Coding & Agents] Johnathan Mo"
+  },
+  {
+    "id": "UUruPFdKtGG8Oz5dvha6WWgA",
+    "name": "[AI/Coding & Agents] Tristen O'Brien"
+  },
+  {
+    "id": "UUl4nXWTkPOqmKlEmIN5_TJQ",
+    "name": "[AI/Coding & Agents] Hasan Aboul Hasan"
+  },
+  {
+    "id": "UUUX5AP1M0mBbgUi_WklPbOQ",
+    "name": "[AI/Coding & Agents] Nick Automates"
+  },
+  {
+    "id": "UUJKzyA7mf4L6CtdNuRFExTw",
+    "name": "[AI/Coding & Agents] Maddy Zhang"
+  },
+  { "id": "UUelfWQr9sXVMTvBzviPGlFw", "name": "[AI/Coding & Agents] AI LABS" },
+  {
+    "id": "UU4wbCxRPSrkbp5BNsNczbIQ",
+    "name": "[AI/Coding & Agents] ZazenCodes"
+  },
+  {
+    "id": "UUxLzvFAUbpdNUIh0hGsEH0w",
+    "name": "[AI/Coding & Agents] Sharbel A."
+  },
+  {
+    "id": "UUWKFTSo4DWC2dhFOsxMDyFA",
+    "name": "[AI/Coding & Agents] Fabian Markl"
+  },
+  {
+    "id": "UUZf_9SblvM8iTTkouFEcHtA",
+    "name": "[AI/Coding & Agents] Marina Wyss - AI & Machine Learning"
+  },
+  {
+    "id": "UUfQNB91qRP_5ILeu_S_bSkg",
+    "name": "[AI/Coding & Agents] Alex Finn"
+  },
+  { "id": "UUBX__dPYqDFqAN4QcWbnUbw", "name": "[AI/Coding & Agents] Ras Mic" },
+  {
+    "id": "UUbRP3c757lWg9M-U7TyEkXA",
+    "name": "[AI/Coding & Agents] Theo - t3.gg"
+  },
+  {
+    "id": "UUL9S_mHsL0ihkXQMh80WYtg",
+    "name": "[AI/Coding & Agents] Serop | AI Automation"
+  },
+  {
+    "id": "UUvM5YYWwfLwpcQgbRr68JLQ",
+    "name": "[AI/Coding & Agents] Adrian Twarog"
+  },
+  {
+    "id": "UUswG6FSbgZjbWtdf_hMLaow",
+    "name": "[AI/Coding & Agents] Matt Pocock"
+  },
+  {
+    "id": "UUnNA2EuEVybpo3WGEace4HQ",
+    "name": "[AI/Coding & Agents] AI Impact"
+  },
+  {
+    "id": "UUED3hlYdD0SlCff7jJ8tF3Q",
+    "name": "[AI/Video & Creative] AI Samson"
+  },
+  {
+    "id": "UU_fWblEU5ZbrsLZG5H4CZtA",
+    "name": "[AI/Video & Creative] Marcin AI"
+  },
+  {
+    "id": "UUqcCVUAeQg90KQknq7H-7uA",
+    "name": "[AI/Video & Creative] Sebastien Jefferies"
+  },
+  {
+    "id": "UURSGFmnr3FJ2NBdWaoqJrnQ",
+    "name": "[AI/Video & Creative] SimpliGen"
+  },
+  {
+    "id": "UUIcnYEnoWTaKD0XRzdH8Rtw",
+    "name": "[AI/Video & Creative] Dom the AI Tutor"
+  },
+  {
+    "id": "UUUb7KwmlVSSCnPu5KEhym8A",
+    "name": "[AI/Video & Creative] AI Video School"
+  },
+  {
+    "id": "UUlnFtyUEaxQOCd1s5NKYGFA",
+    "name": "[AI/Video & Creative] Curious Refuge"
+  },
+  {
+    "id": "UUdR7eGozLjafYMTd2BFnJaQ",
+    "name": "[AI/Video & Creative] Youri van Hofwegen"
+  },
+  { "id": "UUNuJJ38qSq8LMiltOZTgzaw", "name": "[AI/Video & Creative] Sirio" },
+  {
+    "id": "UURW08KcTVjXEmBzBsVl7XjA",
+    "name": "[AI/Video & Creative] Stefan 3D AI (AI games & 3D)"
+  },
+  {
+    "id": "UUdNj_PP__5kKtjZabuEjbqA",
+    "name": "[AI/Video & Creative] Dan Kieft"
+  },
+  {
+    "id": "UUKBURc62w9crMI1BhzHRnvw",
+    "name": "[AI/Video & Creative] Mickmumpitz"
+  },
+  {
+    "id": "UU9Ryt3XOGYBoAJVsBHNGDzA",
+    "name": "[AI/Video & Creative] Theoretically Media"
+  },
+  {
+    "id": "UU5Wz4fFacYuON6IKbhSa7Zw",
+    "name": "[AI/Video & Creative] MattVidPro"
+  },
+  {
+    "id": "UUc1qMq2UBJD9cSKbeBwGoZQ",
+    "name": "[AI/Video & Creative] Tao Prompts"
+  },
+  {
+    "id": "UUKBj5HPTd64zoQmkGNseKUw",
+    "name": "[AI/Video & Creative] Jack Vs. AI"
+  },
+  {
+    "id": "UUEAbqW0HFB_UxZoUDO0kJBw",
+    "name": "[AI/Video & Creative] Aitrepreneur"
+  },
+  {
+    "id": "UU4-5v-f-xKnbi1yaAuRSi_w",
+    "name": "[AI/Video & Creative] Nerdy Rodent"
+  },
+  {
+    "id": "UUvKqTb-65iAmXK59sFNKINQ",
+    "name": "[AI/Video & Creative] Sebastian Kamph"
+  },
+  {
+    "id": "UUXyqlW3MOTbhpQIMapXMOSQ",
+    "name": "[AI/Video & Creative] Content Creators (ContentCreator.com)"
+  },
+  {
+    "id": "UUh13OyDSm-Kb8ij3yZArtFg",
+    "name": "[AI/Video & Creative] Higgsfield AI"
+  },
+  {
+    "id": "UU-ew9TfeD887qUSiWWAAj1w",
+    "name": "[AI/Video & Creative] ElevenLabs"
+  },
+  { "id": "UUsOXR1n2MR15vuK2htE5EkQ", "name": "[AI/Video & Creative] ComfyUI" },
+  {
+    "id": "UUWfFjWgS2zg7AXftSU0EStw",
+    "name": "[AI/Video & Creative] AI Art Pipeline (ComfyUI & RunPod)"
+  },
+  {
+    "id": "UUVV5x_HogdNc1Yw_ZMvY1hQ",
+    "name": "[AI/Video & Creative] Bjørn Furuknap (ComfyUI)"
+  },
+  {
+    "id": "UU4KbVbdWSX6TKPF7rZogyCQ",
+    "name": "[AI/Video & Creative] HearmemanAI (ComfyUI & RunPod)"
+  },
+  {
+    "id": "UU6DRekY8uCmZ64EQM7S-WTg",
+    "name": "[AI/Video & Creative] Magno Borgo (ComfyUI)"
+  },
+  { "id": "UUPjNBjflYl0-HQtUvOx0Ibw", "name": "[AI/Business] Greg Isenberg" },
+  {
+    "id": "UUGZoiBMCFQtd8jEc3ZSWh_Q",
+    "name": "[AI/Business] The Boring Marketer"
+  },
+  { "id": "UUdrYxpEy-e8uVDWYzFK3dCA", "name": "[AI/Business] Albert Olgaard" },
+  {
+    "id": "UUTn3YJYhXhjWAJgRawrcS9g",
+    "name": "[AI/Business] Weng AI | Invest 10x Smarter"
+  },
+  { "id": "UUb9nQthIifgYhHvtU2i2mFg", "name": "[AI/Business] Richard Yu" },
+  { "id": "UUDz2eRrUEml5wgMdAFH775w", "name": "[AI/Business] Marchal Mboumba" },
+  { "id": "UUiGWNa6QK6CiKPvv5-YPv8g", "name": "[AI/Business] Sabrina Ramonov" },
+  { "id": "UUA-mWX9CvCTVFWRMb9bKc9w", "name": "[AI/Business] Dan Martell" },
+  { "id": "UU878Wt_K2I_xSWBt10ViekA", "name": "[AI/Business] Simon Beard" },
+  { "id": "UUHvRo9vBRlg66j5_bQLHw8w", "name": "[AI/Business] Jensen Tung" },
+  {
+    "id": "UUuvjQYKukKjVyhSVxQibgOw",
+    "name": "[AI/Business] The Calum Johnson Show"
+  },
+  { "id": "UULOzkJ9W9fntCGyYfUwMPew", "name": "[AI/Business] Patrick Dang" },
+  {
+    "id": "UU4FK5DEcMLB3CyJcbJfZEJA",
+    "name": "[AI/Business] Nick Puru | AI Automation"
+  }
 ]

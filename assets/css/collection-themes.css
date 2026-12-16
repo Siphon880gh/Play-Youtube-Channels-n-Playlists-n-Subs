@@ -108,10 +108,14 @@ html[data-yt-theme] .favs-history-link:visited,
 html[data-yt-theme] .quick-filters a,
 html[data-yt-theme] .quick-filters a:visited,
 html[data-yt-theme] .emoji-filters,
-html[data-yt-theme] .shortcut-heading,
 html[data-yt-theme] .section-label,
 html[data-yt-theme] .filter-bar label {
     color: var(--yt-accent);
+}
+
+html[data-yt-theme] .shortcut-heading {
+    color: var(--yt-heading);
+    border-bottom-color: var(--yt-border-strong);
 }
 
 html[data-yt-theme] .favs-title-link:hover,
@@ -123,16 +127,16 @@ html[data-yt-theme] .section-group-label {
     color: var(--yt-heading);
 }
 
-html[data-yt-theme] .quick-filters,
+html[data-yt-theme] .shortcut-card,
 html[data-yt-theme] .filter-bar {
     background: var(--yt-surface);
     border-color: var(--yt-border);
 }
 
-/* favs.css gives .quick-filters a white top highlight; on dark themes it reads as a gray line. */
-html[data-yt-theme="matrix-green"] .quick-filters,
-html[data-yt-theme="monochrome"] .quick-filters,
-html[data-yt-theme="velvet"] .quick-filters {
+/* favs.css gives .shortcut-card a white top highlight; on dark themes it reads as a gray line. */
+html[data-yt-theme="matrix-green"] .shortcut-card,
+html[data-yt-theme="monochrome"] .shortcut-card,
+html[data-yt-theme="velvet"] .shortcut-card {
     box-shadow: none;
 }
 

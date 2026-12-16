@@ -148,7 +148,7 @@ Shortcuts can be grouped under headings. An entry `{ "heading": "Mental State", 
 ] }
 ```
 
-Every collection also shows the same global links below them: [[Rand]], [[Motiv]], [EMDR] and [White Noise Background]. Those live in `favs.php`, not in the JSON files.
+Every collection also shows the same global links: [[Rand]], [[Motiv]], [EMDR] and [White Noise Background]. [[Rand]] and [[Motiv]] are in `config/global-shortcuts.json`, under `heading` (Global). `position` is `append`, so that group sits after the collection's shortcuts; `prepend` puts it first. [EMDR] and [White Noise Background] stay in `favs.php`.
 
 A section row has `section` and no playlist id. It starts a category for entries that have no `[brackets]`.
 

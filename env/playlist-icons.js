@@ -12,6 +12,13 @@
 // Set one of: emoji, font, svg, src.
 // font is a class from a library loaded by env/icon-fonts.php.
 var playlistIconRules = [
+  // Shortcut card headings. Exact labels, so they do not steal a playlist's icon.
+  { pattern: "(?:^Mental State$|\\[Mental State\\])", font: "fas fa-brain" },
+  { pattern: "(?:^Entertainment$|\\[Entertainment\\])", font: "fas fa-ticket-alt" },
+  { pattern: "(?:^Pop Culture$|\\[Pop Culture\\])", font: "fas fa-tv" },
+  { pattern: "(?:^Learn Skills$|\\[Learn Skills\\])", font: "fas fa-graduation-cap" },
+  { pattern: "(?:^Global$|\\[Global\\])", font: "fas fa-globe" },
+
   // Specific titles before the broader theme they belong to.
   { pattern: "Zelda", svg: "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='currentColor' d='M12 2.2 14.6 8H9.4L12 2.2zM6.2 21.5 8.8 15.2H3.6L6.2 21.5zM17.8 21.5 20.4 15.2h-5.2L17.8 21.5z'/></svg>" },
   { pattern: "\\bMario\\b(?! Esparza)", emoji: "🍄" },

@@ -1,11 +1,86 @@
 <script>window.parent.prependPath="./";</script>
-<?php $prependPath="./"; ?>
+<?php
+$prependPath="./";
+
+$globalShortcuts = array(
+    "heading" => "",
+    "position" => "append",
+    "shortcuts" => array(),
+);
+$globalShortcutsFile = __DIR__ . "/config/global-shortcuts.json";
+if (is_readable($globalShortcutsFile)) {
+    $decodedShortcuts = json_decode(file_get_contents($globalShortcutsFile), true);
+    if (is_array($decodedShortcuts)) {
+        $shortcutCount = count($decodedShortcuts);
+        $isList = $shortcutCount === 0 || array_keys($decodedShortcuts) === range(0, $shortcutCount - 1);
+        if ($isList) {
+            $globalShortcuts["shortcuts"] = $decodedShortcuts;
+        } else {
+            if (isset($decodedShortcuts["heading"]) && is_string($decodedShortcuts["heading"])) {
+                $globalShortcuts["heading"] = trim($decodedShortcuts["heading"]);
+            }
+            if (isset($decodedShortcuts["position"]) && $decodedShortcuts["position"] === "prepend") {
+                $globalShortcuts["position"] = "prepend";
+            }
+            if (isset($decodedShortcuts["shortcuts"]) && is_array($decodedShortcuts["shortcuts"])) {
+                $globalShortcuts["shortcuts"] = $decodedShortcuts["shortcuts"];
+            }
+        }
+    }
+}
+
+function yt_render_global_shortcuts($config) {
+    if (!is_array($config) || !isset($config["shortcuts"]) || !is_array($config["shortcuts"])) return;
+    $linkHtml = array();
+    foreach ($config["shortcuts"] as $shortcut) {
+        if (!is_array($shortcut)) continue;
+        $label = (isset($shortcut["label"]) && is_string($shortcut["label"])) ? $shortcut["label"] : "";
+        if ($label === "") continue;
+        $action = (isset($shortcut["action"]) && is_string($shortcut["action"])) ? $shortcut["action"] : "";
+        $href = (isset($shortcut["href"]) && is_string($shortcut["href"])) ? $shortcut["href"] : "";
+        $safeLabel = htmlspecialchars($label, ENT_QUOTES, "UTF-8");
+        $html = "";
+        if ($action === "random") {
+            $html = '<a href="javascript:void(0)" onclick=\'RandomPlaylist.select();\'>' . $safeLabel . '</a>';
+        } elseif (preg_match('#^(https?:)?//#i', $href)) {
+            $html = '<a target="_blank" href="' . htmlspecialchars($href, ENT_QUOTES, "UTF-8") . '">' . $safeLabel . '</a>';
+        }
+        if ($html === "") continue;
+        $linkHtml[] = $html;
+    }
+    $heading = (isset($config["heading"]) && is_string($config["heading"])) ? trim($config["heading"]) : "";
+    echo '<div class="global-shortcuts shortcut-card">' . "\n";
+    if ($heading !== "") {
+        echo '        <div class="shortcut-heading">' . htmlspecialchars($heading, ENT_QUOTES, "UTF-8") . "</div>\n";
+    }
+    if (count($linkHtml) > 0) {
+        echo '        <div class="shortcut-row">' . yt_shortcut_row_html($linkHtml) . "</div>\n";
+    }
+    echo '        <div class="shortcut-row">' . yt_shortcut_row_html(array(
+        '<a target="_blank" href="//www.youtube.com/watch?v=q1YVvndNyqM">[EMDR]</a>',
+        '<a target="_blank" href="//www.youtube.com/watch?v=nMfPqeZjc2c">[White Noise Background]</a>',
+    )) . "</div>\n";
+    echo "      </div>\n";
+}
+
+function yt_shortcut_row_html($linkHtml) {
+    $html = "";
+    foreach ($linkHtml as $index => $link) {
+        if ($index === 0) {
+            $html .= $link;
+        } else {
+            $html .= '<span class="shortcut-pair"><span class="shortcut-sep">|</span>' . $link . '</span>';
+        }
+    }
+    return $html;
+}
+?>
 <script src="//code.jquery.com/jquery-2.1.4.min.js"></script>
 <script src="//maxcdn.bootstrapcdn.com/bootstrap/3.3.4/js/bootstrap.min.js"></script>
-<link href="<?php echo $prependPath; ?>assets/css/favs.css?v=13" rel="stylesheet"></link>
-<link href="<?php echo $prependPath; ?>assets/css/collection-themes.css?v=8" rel="stylesheet"></link>
+<link href="<?php echo $prependPath; ?>assets/css/favs.css?v=20" rel="stylesheet"></link>
+<link href="<?php echo $prependPath; ?>assets/css/collection-themes.css?v=10" rel="stylesheet"></link>
 <script src="<?php echo $prependPath; ?>assets/js/favs.js"></script>
-<script src="<?php echo $prependPath; ?>env/playlist-icons.js?v=9"></script>
+<script src="<?php echo $prependPath; ?>env/playlist-icons.js?v=10"></script>
 <script src="<?php echo $prependPath; ?>env/playlist-actions.js?v=1"></script>
 <?php include __DIR__ . "/env/icon-fonts.php"; ?>
 <div id="favs">
@@ -14,18 +89,10 @@
   <div class="favs-controls">
     <div class="quick-filters">
       <!-- Collection shortcuts: rendered from the open collection's { "shortcuts": [...] } row. See renderCollectionShortcuts(). -->
+      <!-- Global shortcuts: config/global-shortcuts.json. position "prepend" sits above this block; "append" sits below it. -->
+      <?php if ($globalShortcuts["position"] === "prepend") yt_render_global_shortcuts($globalShortcuts); ?>
       <div class="collection-shortcuts"></div>
-
-      <!-- Global shortcuts: shown for every collection. -->
-      <a href="javascript:void(0)" onclick='RandomPlaylist.select();'>[[Rand]]</a>
-      <span>|</span>
-      <a target="_blank" href="https://docs.google.com/spreadsheets/d/12kDsyiiyeEgl7t87sRy1TkOd4XH4cRa-/edit?gid=409693151#gid=409693151">[[Motiv]]</a>
-
-      <div style="width:1px; height:5px;"></div>
-      <a target="_blank" href="//www.youtube.com/watch?v=q1YVvndNyqM">[EMDR]</a>
-      <span>|</span>
-      <a target="_blank" href="//www.youtube.com/watch?v=nMfPqeZjc2c">[White Noise Background]</a>
-
+      <?php if ($globalShortcuts["position"] !== "prepend") yt_render_global_shortcuts($globalShortcuts); ?>
     </div>
 
     <div class="filter-bar">
@@ -246,7 +313,7 @@ function fetchPlaylist(calledCollection) {
 
   // Collection shortcuts: a row like
   //   { "shortcuts": [ { "label": "Travel" }, { "label": "Comedy/Wake", "filter": "Comedy" }, { "label": "Marvel", "row": 2 } ] }
-  // adds links above the global ones (Rand, Motiv, EMDR, White Noise Background) while that collection is open.
+  // Collection shortcuts for the open collection. Global shortcuts from config/global-shortcuts.json sit above or below this block, from that file's position.
   // label shows in [brackets]. filter is the text put in the Filter box (default: label); clicking again clears it.
   // open, instead of a filter, opens that URL in a new tab. row picks the line (default 1); lines show in number order.
   // "plain": true shows the label without brackets (for emoji shortcuts such as 👀).
@@ -315,24 +382,59 @@ function fetchPlaylist(calledCollection) {
     return $a;
   }
 
+  function buildShortcutHeading(heading) {
+    var $heading = $('<div class="shortcut-heading"></div>');
+    var icon = (typeof window.playlistIconHtml === "function") ? window.playlistIconHtml(heading) : "";
+    if(icon) $heading.append(icon);
+    $heading.append($('<span class="shortcut-heading-label"></span>').text(heading));
+    return $heading;
+  }
+
+  function decorateShortcutHeadings() {
+    $(".shortcut-heading").each(function() {
+      var $heading = $(this);
+      if($heading.find(".playlist-icon").length) return;
+      var label = $heading.text().trim();
+      if(!label) return;
+      var icon = (typeof window.playlistIconHtml === "function") ? window.playlistIconHtml(label) : "";
+      if(!icon) return;
+      $heading.empty();
+      $heading.append(icon);
+      $heading.append($('<span class="shortcut-heading-label"></span>').text(label));
+    });
+  }
+
   function renderCollectionShortcuts(collection) {
     var $target = $(".collection-shortcuts");
     $target.empty();
 
     groupCollectionShortcuts(getCollectionShortcuts(collection)).forEach(function(group) {
+      var rowNumbers = Object.keys(group.rows).map(Number).sort(function(a, b) { return a - b; });
+      if(!rowNumbers.length) return;
+
+      var $card = $('<div class="shortcut-card"></div>');
       if(group.heading) {
-        $target.append($('<div class="shortcut-heading"></div>').text(group.heading));
+        $card.append(buildShortcutHeading(group.heading));
       }
-      Object.keys(group.rows).map(Number).sort(function(a, b) { return a - b; }).forEach(function(rowNumber) {
+      rowNumbers.forEach(function(rowNumber) {
+        var $row = $('<div class="shortcut-row"></div>');
         group.rows[rowNumber].forEach(function(shortcut, index) {
-          if(index > 0) {
-            $target.append(document.createTextNode(" "), $("<span>|</span>"), document.createTextNode(" "));
+          var $link = buildShortcutLink(shortcut);
+          if(index === 0) {
+            $row.append($link);
+          } else {
+            $row.append(
+              $('<span class="shortcut-pair"></span>')
+                .append('<span class="shortcut-sep">|</span>')
+                .append($link)
+            );
           }
-          $target.append(buildShortcutLink(shortcut));
         });
-        $target.append('<div style="width:1px; height:5px;"></div>');
+        $card.append($row);
       });
+      $target.append($card);
     });
+    decorateShortcutHeadings();
   }
 
   // Applies the theme to this iframe and to the parent page around it.

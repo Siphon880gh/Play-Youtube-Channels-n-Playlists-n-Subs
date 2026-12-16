@@ -1,0 +1,14 @@
+{
+  "heading": "Global",
+  "position": "append",
+  "shortcuts": [
+    {
+      "label": "[[Rand]]",
+      "action": "random"
+    },
+    {
+      "label": "[[Motiv]]",
+      "href": "https://docs.google.com/spreadsheets/d/12kDsyiiyeEgl7t87sRy1TkOd4XH4cRa-/edit?gid=409693151#gid=409693151"
+    }
+  ]
+}

@@ -246,20 +246,67 @@ a:visited {
 }
 
 .favs-controls {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
     text-align: center;
     margin-top: 4px;
     margin-bottom: 20px;
 }
 
 .quick-filters {
-    display: inline-block;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: stretch;
+    gap: 12px;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    padding: 0 12px;
+    line-height: 1.95;
+}
+
+.collection-shortcuts {
+    display: contents;
+}
+
+.shortcut-card {
+    flex: 0 1 auto;
+    box-sizing: border-box;
+    width: max-content;
+    min-width: 0;
     max-width: 100%;
     padding: 14px 18px 16px 18px;
     border-radius: 18px;
     border: 1px solid rgba(188, 35, 46, 0.1);
     background: rgba(255, 255, 255, 0.78);
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+.shortcut-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: baseline;
+    column-gap: 0.45em;
+    row-gap: 2px;
     line-height: 1.95;
+}
+
+.shortcut-row > a,
+.shortcut-pair {
+    white-space: nowrap;
+}
+
+.shortcut-pair {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.45em;
+}
+
+.shortcut-row + .shortcut-row {
+    margin-top: 2px;
 }
 
 .quick-filters a,
@@ -276,17 +323,25 @@ a:visited {
 }
 
 .shortcut-heading {
-    margin-top: 8px;
-    color: inherit;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4em;
+    margin: 0 0 8px;
+    padding-bottom: 3px;
+    border-bottom: 1px solid rgba(61, 16, 22, 0.16);
+    color: #3d1016;
     font-size: var(--type-label, 0.833rem);
-    font-weight: 700;
-    letter-spacing: 0.04em;
+    font-weight: 800;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
-    line-height: 1.6;
+    line-height: 1.4;
 }
 
-.collection-shortcuts > .shortcut-heading:first-child {
-    margin-top: 0;
+.shortcut-heading .playlist-icon {
+    margin-right: 0;
+    letter-spacing: 0;
+    text-transform: none;
 }
 
 .emoji-filters {
@@ -497,6 +552,10 @@ a.not-link {
     }
 
     .quick-filters {
+        padding: 0;
+    }
+
+    .shortcut-card {
         padding: 12px 12px 14px 12px;
     }
 
