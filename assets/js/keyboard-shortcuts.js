@@ -1,0 +1,443 @@
+/*
+ * Keyboard shortcuts for index.php, plus a bottom panel that lists them while a modifier key is held.
+ * The panel follows the one in Weng's sp/rehearse app: Shift held alone (after a short hold),
+ * or Ctrl / Alt / Cmd held, shows it. It hides on key release, window blur and tab hide.
+ *
+ *   L      toggle looping the current video (uses the existing Loop video button)
+ *   M      toggle mute on the player
+ *   Down   scroll to the active playlist (same as the floating down arrow)
+ *   Up     scroll back to the top (same as the floating up arrow)
+ *   C      jump to Collections, opening the collections panel if it is closed
+ *   F      jump to Favorites, the shortcut links above the playlist list
+ *   P      jump to the playlist list
+ */
+(function () {
+    "use strict";
+
+    var SHORTCUTS = [
+        { keys: ["L"], label: "Loop or stop looping the current video" },
+        { keys: ["M"], label: "Mute or unmute the player" },
+        { keys: ["\u2193"], label: "Go to the active playlist" },
+        { keys: ["\u2191"], label: "Go back up to the player" },
+        { keys: ["C"], label: "Jump to Collections (opens them if closed)" },
+        { keys: ["F"], label: "Jump to Favorites (shortcuts)" },
+        { keys: ["P"], label: "Jump to Playlists" },
+        { keys: ["Shift", "Ctrl", "Alt", "\u2318"], label: "Hold to show these shortcuts", or: true }
+    ];
+
+    var SHIFT_HOLD_MS = 400;
+    var TOAST_MS = 1800;
+    var PENDING_TOAST_KEY = "YT__shortcutPendingToast";
+    var PENDING_TOAST_MAX_AGE = 15000;
+
+    var toastEl = null;
+    var toastTimer = 0;
+    var panelEl = null;
+    var panelVisible = false;
+    var shiftHints = false;
+    var shiftHoldTimer = 0;
+    var boundDocs = [];
+
+    // ---------- helpers ----------
+
+    function isEditableTarget(target) {
+        if (!target || target.nodeType !== 1) return false;
+        var tag = target.tagName;
+        if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return true;
+        if (target.isContentEditable) return true;
+        return !!(target.closest && target.closest("[contenteditable=''], [contenteditable='true'], [contenteditable='plaintext-only']"));
+    }
+
+    function favsIframe() {
+        return document.querySelector("#favs-wrapper iframe");
+    }
+
+    function favsDoc() {
+        try {
+            var frame = favsIframe();
+            return frame ? frame.contentDocument : null;
+        } catch (e) {
+            return null;
+        }
+    }
+
+    // True when focus is in a text field on the page or inside the favs iframe
+    function focusInTextField(eventTarget) {
+        if (isEditableTarget(eventTarget)) return true;
+        if (isEditableTarget(document.activeElement)) return true;
+        var doc = favsDoc();
+        if (doc && isEditableTarget(doc.activeElement)) return true;
+        return false;
+    }
+
+    // While a dialog is open, letters and arrows belong to the dialog (e.g. reordering filter views with Up/Down)
+    function dialogOpen() {
+        return !!document.querySelector(".modal.in, .modal.show, dialog[open], #watch-history-root.is-open");
+    }
+
+    function reducedMotion() {
+        return typeof prefersReducedMotion === "function" ? prefersReducedMotion() : false;
+    }
+
+    // ---------- toast ----------
+
+    function ensureToast() {
+        if (toastEl) return toastEl;
+        toastEl = document.createElement("div");
+        toastEl.id = "kb-shortcut-toast";
+        toastEl.className = "kb-shortcut-toast";
+        toastEl.setAttribute("role", "status");
+        toastEl.setAttribute("aria-live", "polite");
+        toastEl.hidden = true;
+        document.body.appendChild(toastEl);
+        return toastEl;
+    }
+
+    function showToast(message) {
+        var el = ensureToast();
+        el.textContent = message;
+        el.hidden = false;
+        // restart the fade-in if a toast is already showing
+        el.classList.remove("is-visible");
+        void el.offsetWidth;
+        el.classList.add("is-visible");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+            el.classList.remove("is-visible");
+            toastTimer = setTimeout(function () { el.hidden = true; }, 220);
+        }, TOAST_MS);
+    }
+
+    // Looping reloads the page, so the toast is saved and shown after the reload
+    function setPendingToast(message) {
+        try {
+            sessionStorage.setItem(PENDING_TOAST_KEY, JSON.stringify({ message: message, at: Date.now() }));
+        } catch (e) {}
+    }
+
+    function showPendingToast() {
+        var raw = null;
+        try {
+            raw = sessionStorage.getItem(PENDING_TOAST_KEY);
+            if (raw) sessionStorage.removeItem(PENDING_TOAST_KEY);
+        } catch (e) {}
+        if (!raw) return;
+        try {
+            var data = JSON.parse(raw);
+            if (data && data.message && Date.now() - data.at < PENDING_TOAST_MAX_AGE) {
+                showToast(data.message);
+            }
+        } catch (e) {}
+    }
+
+    // ---------- actions ----------
+
+    function toggleLoop() {
+        var btn = document.querySelector(".loop-btn");
+        if (!btn || typeof handleLoopBtn !== "function") return;
+        var wasActive = btn.classList.contains("active");
+        setPendingToast(wasActive ? "Exited Loop" : "Loop");
+        try {
+            handleLoopBtn(window.jQuery ? window.jQuery(btn) : null);
+        } catch (e) {
+            // Player not ready yet, so the page didn't change
+            try { sessionStorage.removeItem(PENDING_TOAST_KEY); } catch (e2) {}
+        }
+    }
+
+    function toggleMute() {
+        var player = window.player1;
+        if (!player || typeof player.isMuted !== "function" || typeof player.mute !== "function") {
+            showToast("Player not ready");
+            return;
+        }
+        try {
+            if (player.isMuted()) {
+                player.unMute();
+                showToast("Unmuted");
+            } else {
+                player.mute();
+                showToast("Muted");
+            }
+        } catch (e) {
+            showToast("Player not ready");
+        }
+    }
+
+    function goToPlaylist() {
+        if (typeof jumpToActivePlaylist !== "function") return;
+        // Run after this keydown finishes: the playlist scroll cancels itself on any keydown
+        setTimeout(function () {
+            if (activePlaylistMissing()) {
+                scrollToFavsElement(favsQuery(".playlists-target"));
+                return;
+            }
+            jumpToActivePlaylist();
+        }, 0);
+    }
+
+    function activePlaylistMissing() {
+        return typeof activePlaylistScrollTarget === "function" && !activePlaylistScrollTarget();
+    }
+
+    function goBackUp() {
+        if (typeof scrollToPageTop === "function") {
+            scrollToPageTop();
+        } else {
+            window.scrollTo(0, 0);
+        }
+    }
+
+    function favsQuery(selector) {
+        var doc = favsDoc();
+        if (!doc) return null;
+        return doc.querySelector(selector);
+    }
+
+    function scrollToFavsElement(el) {
+        if (!el) return false;
+        if (typeof scrollPageToFavsElement === "function") {
+            return scrollPageToFavsElement(el, "fast");
+        }
+        return false;
+    }
+
+    function scrollToPageElement(el) {
+        if (!el) return;
+        var top = Math.max(Math.round(el.getBoundingClientRect().top + window.scrollY - 8), 0);
+        window.scrollTo({ top: top, behavior: reducedMotion() ? "auto" : "smooth" });
+    }
+
+    function jumpToCollections() {
+        var panel = document.getElementById("fav-collections-panel");
+        if (panel && panel.hidden && typeof openFavCollectionsPanel === "function") {
+            openFavCollectionsPanel();
+        }
+        scrollToPageElement(document.getElementById("section-nav-parent") || panel);
+    }
+
+    function jumpToFavorites() {
+        var el = favsQuery(".favs-controls .quick-filters") || favsQuery(".favs-controls");
+        // Deferred like goToPlaylist: the favs scroll cancels itself on any keydown
+        setTimeout(function () {
+            if (el) {
+                scrollToFavsElement(el);
+            } else {
+                scrollToPageElement(document.getElementById("favs-section"));
+            }
+        }, 0);
+    }
+
+    function jumpToPlaylists() {
+        var el = favsQuery(".playlists-target") || favsQuery("#favs");
+        setTimeout(function () {
+            if (el) {
+                scrollToFavsElement(el);
+            } else {
+                scrollToPageElement(document.getElementById("favs-wrapper"));
+            }
+        }, 0);
+    }
+
+    // ---------- bottom panel ----------
+
+    function ensurePanel() {
+        if (panelEl) return panelEl;
+        panelEl = document.createElement("div");
+        panelEl.id = "kb-shortcuts-lower-third";
+        panelEl.className = "kb-shortcuts-lower-third";
+        panelEl.hidden = true;
+        panelEl.setAttribute("aria-hidden", "true");
+
+        var box = document.createElement("div");
+        box.className = "kb-shortcuts-panel";
+        var list = document.createElement("ul");
+        list.className = "kb-shortcuts-list";
+
+        SHORTCUTS.forEach(function (item) {
+            var li = document.createElement("li");
+            var keys = document.createElement("span");
+            keys.className = "kb-shortcuts-list__keys";
+            item.keys.forEach(function (key, index) {
+                if (index > 0) {
+                    var or = document.createElement("span");
+                    or.className = "kb-shortcuts-list__or";
+                    or.textContent = item.or ? "/" : "+";
+                    keys.appendChild(or);
+                }
+                var kbd = document.createElement("kbd");
+                kbd.textContent = key;
+                keys.appendChild(kbd);
+            });
+            var label = document.createElement("span");
+            label.className = "kb-shortcuts-list__label";
+            label.textContent = item.label;
+            li.appendChild(keys);
+            li.appendChild(label);
+            list.appendChild(li);
+        });
+
+        box.appendChild(list);
+        panelEl.appendChild(box);
+        document.body.appendChild(panelEl);
+        return panelEl;
+    }
+
+    function setPanelVisible(visible) {
+        var next = !!visible;
+        if (panelVisible === next) return;
+        panelVisible = next;
+        var el = ensurePanel();
+        el.hidden = !next;
+        el.classList.toggle("is-visible", next);
+        el.setAttribute("aria-hidden", next ? "false" : "true");
+    }
+
+    function setShiftHints(next) {
+        shiftHints = !!next;
+    }
+
+    function clearShiftHoldTimer() {
+        if (!shiftHoldTimer) return;
+        clearTimeout(shiftHoldTimer);
+        shiftHoldTimer = 0;
+    }
+
+    function hidePanel() {
+        clearShiftHoldTimer();
+        setShiftHints(false);
+        setPanelVisible(false);
+    }
+
+    function syncPanel(event) {
+        if (focusInTextField(event.target)) {
+            hidePanel();
+            return;
+        }
+
+        var showShift = event.shiftKey && !event.ctrlKey && !event.altKey && !event.metaKey;
+        var otherModifiers = event.ctrlKey || event.altKey || event.metaKey;
+
+        if (showShift) {
+            // Wait past a quick Shift + letter combo so the panel doesn't flash
+            if (shiftHints) {
+                setPanelVisible(true);
+                return;
+            }
+            if (!shiftHoldTimer) {
+                shiftHoldTimer = setTimeout(function () {
+                    shiftHoldTimer = 0;
+                    setShiftHints(true);
+                    setPanelVisible(true);
+                }, SHIFT_HOLD_MS);
+            }
+            return;
+        }
+
+        clearShiftHoldTimer();
+        setShiftHints(false);
+        setPanelVisible(otherModifiers);
+    }
+
+    // ---------- key handling ----------
+
+    function onKeyDown(event) {
+        syncPanel(event);
+
+        if (event.defaultPrevented) return;
+        if (event.ctrlKey || event.metaKey || event.altKey) return;
+        if (event.repeat || event.isComposing) return;
+        if (focusInTextField(event.target)) return;
+        if (dialogOpen()) return;
+
+        var key = event.key;
+        var handled = true;
+
+        switch (key) {
+            case "l":
+            case "L":
+                toggleLoop();
+                break;
+            case "m":
+            case "M":
+                toggleMute();
+                break;
+            case "ArrowDown":
+                if (event.shiftKey) { handled = false; break; }
+                goToPlaylist();
+                break;
+            case "ArrowUp":
+                if (event.shiftKey) { handled = false; break; }
+                goBackUp();
+                break;
+            case "c":
+            case "C":
+                jumpToCollections();
+                break;
+            case "f":
+            case "F":
+                jumpToFavorites();
+                break;
+            case "p":
+            case "P":
+                jumpToPlaylists();
+                break;
+            default:
+                handled = false;
+        }
+
+        if (handled) {
+            event.preventDefault();
+        }
+    }
+
+    function onKeyUp(event) {
+        syncPanel(event);
+    }
+
+    function bindDoc(doc) {
+        if (!doc || boundDocs.indexOf(doc) !== -1) return;
+        boundDocs.push(doc);
+        doc.addEventListener("keydown", onKeyDown);
+        doc.addEventListener("keyup", onKeyUp);
+    }
+
+    function bindFavsIframe() {
+        var frame = favsIframe();
+        if (!frame) return;
+        var attach = function () {
+            var doc = favsDoc();
+            if (doc) bindDoc(doc);
+        };
+        frame.addEventListener("load", attach);
+        attach();
+    }
+
+    function init() {
+        bindDoc(document);
+        bindFavsIframe();
+        // The iframe is added on document ready, so look again if it wasn't there yet
+        if (!favsIframe()) {
+            window.addEventListener("load", bindFavsIframe);
+            setTimeout(bindFavsIframe, 500);
+        }
+
+        window.addEventListener("blur", hidePanel);
+        document.addEventListener("visibilitychange", function () {
+            if (document.hidden) hidePanel();
+        });
+        window.addEventListener("pagehide", hidePanel);
+
+        showPendingToast();
+        // Coming back from the browser's back/forward cache after leaving loop
+        window.addEventListener("pageshow", function (event) {
+            if (event.persisted) showPendingToast();
+        });
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", init);
+    } else {
+        init();
+    }
+})();
