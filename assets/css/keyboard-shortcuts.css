@@ -1,0 +1,129 @@
+/* Keyboard shortcut toast and the modifier-key shortcut panel (assets/js/keyboard-shortcuts.js).
+   The panel is modeled on the lower-third shortcut bar in sp/rehearse, using this app's theme colors. */
+
+.kb-shortcut-toast {
+    position: fixed;
+    z-index: 10050;
+    left: 50%;
+    bottom: 28px;
+    transform: translate(-50%, 10px);
+    max-width: calc(100vw - 32px);
+    padding: 10px 22px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, rgba(188, 35, 46, 0.94), rgba(214, 97, 82, 0.92));
+    color: #fff;
+    font-size: 1.1rem;
+    font-weight: 700;
+    text-align: center;
+    box-shadow: 0 18px 36px rgba(0, 0, 0, 0.25);
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 200ms ease, transform 200ms ease;
+}
+
+.kb-shortcut-toast[hidden] {
+    display: none;
+}
+
+.kb-shortcut-toast.is-visible {
+    opacity: 0.97;
+    transform: translate(-50%, 0);
+}
+
+.kb-shortcuts-lower-third {
+    position: fixed;
+    z-index: 10040;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: flex;
+    justify-content: center;
+    padding: 0.85rem 1rem calc(0.85rem + env(safe-area-inset-bottom, 0px));
+    pointer-events: none;
+    opacity: 0;
+    transform: translateY(12px);
+    transition: opacity 180ms ease-out, transform 220ms ease-out;
+    visibility: hidden;
+}
+
+.kb-shortcuts-lower-third[hidden] {
+    display: flex !important;
+}
+
+.kb-shortcuts-lower-third.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+    visibility: visible;
+}
+
+.kb-shortcuts-panel {
+    width: max-content;
+    max-width: min(34rem, calc(100vw - 2rem));
+    margin: 0;
+    padding: 0.7rem 0.9rem;
+    border: 1px solid var(--yt-border-strong, rgba(204, 0, 0, 0.34));
+    border-radius: 8px;
+    background: var(--yt-surface, #ffffff);
+    color: var(--yt-text, #0f0f0f);
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.22);
+}
+
+.kb-shortcuts-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.kb-shortcuts-list li {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    column-gap: 0.6rem;
+    font-size: 0.85rem;
+    line-height: 1.25;
+}
+
+.kb-shortcuts-list__keys {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    white-space: nowrap;
+}
+
+.kb-shortcuts-panel kbd {
+    display: inline-grid;
+    place-items: center;
+    min-width: 1.55rem;
+    min-height: 1.55rem;
+    padding: 0.15rem 0.4rem;
+    border: 1px solid var(--yt-accent, #cc0000);
+    border-radius: 3px;
+    background: var(--yt-accent, #cc0000);
+    color: var(--yt-accent-contrast, #ffffff);
+    font-family: inherit;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.25);
+}
+
+.kb-shortcuts-list__or {
+    color: var(--yt-text-muted, #6b5b5e);
+    font-size: 0.7rem;
+    font-style: italic;
+}
+
+.kb-shortcuts-list__label {
+    color: var(--yt-text-muted, #6b5b5e);
+    font-style: italic;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .kb-shortcut-toast,
+    .kb-shortcuts-lower-third {
+        transition: none;
+    }
+}
