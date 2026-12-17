@@ -14,8 +14,7 @@
  *   data-theme       light (default) or dark                      data-accent   button colour
  *   data-parent      optional parent folder name, shown as a hint when the folder name is generic
  *   data-avoid       CSS selector(s) of fixed bottom bars; the floating button sits above whichever is showing
- *   data-above       CSS selector(s) of fixed corner buttons; the floating button keeps data-gap (default 14px) above them
- *   data-gap         gap above data-above elements          data-dismiss   "true" adds an × beside the floating button that hides it until reload */
+ *   data-collapsible "true": the floating button starts as a round icon and expands to show its label on hover, focus or click */
 (function () {
   'use strict';
   var script = document.currentScript;
@@ -58,10 +57,6 @@
     '.hai{--hai-bg:' + (dark ? '#22262c' : '#ffffff') + ';--hai-ink:' + (dark ? '#e8eaed' : '#111827') + ';--hai-muted:' + (dark ? '#9aa3ad' : '#4b5563') + ';--hai-line:' + (dark ? '#3a414b' : '#d1d5db') + ';--hai-soft:' + (dark ? '#2a2f36' : '#f3f4f6') + ';--hai-accent:' + accent + ';--hai-accent-ink:' + accentInk + ';font-family:inherit;}',
     '.hai-float{position:fixed;z-index:2147483000;display:flex;flex-direction:column;gap:8px;pointer-events:none;}',
     '.hai-float>*{pointer-events:auto;}',
-    '.hai-float[hidden]{display:none!important;}',
-    '.hai-trigger{display:inline-flex;align-items:center;gap:6px;}',
-    '.hai-dismiss{display:inline-flex;flex:none;align-items:center;justify-content:center;width:32px;height:32px;padding:0;border:0;border-radius:50%;background:var(--hai-accent);color:var(--hai-accent-ink);font:inherit;font-size:20px;line-height:1;box-shadow:0 6px 20px rgba(0,0,0,.25);cursor:pointer;opacity:.92;}',
-    '.hai-dismiss:hover{filter:brightness(1.1);opacity:1;}',
     '.hai-fab{display:inline-flex;align-items:center;gap:.45rem;min-height:44px;padding:.55rem 1rem;border:0;border-radius:999px;background:var(--hai-accent);color:var(--hai-accent-ink);font:inherit;font-size:.875rem;font-weight:600;line-height:1.1;box-shadow:0 6px 20px rgba(0,0,0,.25);cursor:pointer;}',
     '.hai-fab:hover{filter:brightness(1.1);}',
     '.hai-btn-short{display:none;}',
@@ -114,6 +109,11 @@
     '.hai-status{margin:6px 0 0!important;font-size:12px;color:var(--hai-muted)!important;}',
     '.hai-status:empty{display:none;}',
     '@media (max-width:640px){.hai-float .hai-btn-label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}.hai-float .hai-fab{width:48px;height:48px;padding:0;justify-content:center;font-size:18px;}}',
+    '.hai-float .hai-fab--collapse{box-sizing:border-box;gap:0;width:auto;min-width:48px;max-width:48px;height:48px;min-height:48px;padding:0;justify-content:center;overflow:hidden;transition:max-width .25s ease,padding .25s ease,gap .25s ease,filter .15s ease;}',
+    '.hai-float .hai-fab--collapse .hai-btn-label{display:inline-block;position:static;width:auto;height:auto;clip:auto;max-width:0;opacity:0;overflow:hidden;white-space:nowrap;transition:max-width .25s ease,opacity .2s ease;}',
+    '.hai-float .hai-fab--collapse:hover,.hai-float .hai-fab--collapse:focus-visible,.hai-float .hai-fab--collapse[aria-expanded="true"]{gap:.45rem;max-width:min(320px,calc(100vw - 32px));padding:.55rem 1rem;}',
+    '.hai-float .hai-fab--collapse:hover .hai-btn-label,.hai-float .hai-fab--collapse:focus-visible .hai-btn-label,.hai-float .hai-fab--collapse[aria-expanded="true"] .hai-btn-label{max-width:240px;opacity:1;}',
+    '@media (prefers-reduced-motion:reduce){.hai-float .hai-fab--collapse,.hai-float .hai-fab--collapse .hai-btn-label{transition:none;}}',
     '@media print{.hai,.hai-mounted{display:none!important;}}'
   ].join('\n');
 
@@ -196,34 +196,14 @@
       sw.textContent = '.hai-mounted .hai-btn-short{display:none;}@media (max-width:640px){.hai-mounted .hai-btn-label{display:none;}.hai-mounted .hai-btn-short{display:inline;}}';
       document.head.appendChild(sw);
     } else {
-      btn.className = 'hai-fab';
+      btn.className = 'hai-fab' + (cfg.collapsible === 'true' ? ' hai-fab--collapse' : '');
       root = document.createElement('div');
       root.className = 'hai hai-float';
       var left = cfg.position === 'bl';
       root.style[left ? 'left' : 'right'] = '16px';
       root.style.alignItems = left ? 'flex-start' : 'flex-end';
       root.appendChild(panel);
-      if (cfg.dismiss === 'true') {
-        var trig = document.createElement('div');
-        trig.className = 'hai-trigger';
-        var dismiss = document.createElement('button');
-        dismiss.type = 'button';
-        dismiss.className = 'hai-dismiss';
-        dismiss.setAttribute('aria-label', 'Dismiss ' + label);
-        dismiss.title = 'Hide until the page is reloaded';
-        dismiss.innerHTML = '&times;';
-        trig.appendChild(btn);
-        trig.appendChild(dismiss);
-        root.appendChild(trig);
-        // Not saved anywhere: a refresh brings the button back
-        dismiss.addEventListener('click', function (e) {
-          e.stopPropagation();
-          if (isOpen()) close(false);
-          root.hidden = true;
-        });
-      } else {
-        root.appendChild(btn);
-      }
+      root.appendChild(btn);
       document.body.appendChild(root);
       var lift = function () {
         var extra = 0;
@@ -234,37 +214,10 @@
           });
         }
         root.style.bottom = 'calc(16px + ' + Math.round(extra) + 'px + ' + (cfg.offsetBottom || '0px') + ')';
-        if (cfg.above) {
-          // Keep a clear gap above fixed corner buttons (which may move, e.g. lift over a video)
-          var gap = parseFloat(cfg.gap) || 14;
-          var top = Infinity;
-          Array.prototype.forEach.call(document.querySelectorAll(cfg.above), function (el) {
-            var r = el.getBoundingClientRect();
-            var cs = getComputedStyle(el);
-            if (r.width > 0 && r.height > 0 && cs.visibility !== 'hidden' && cs.display !== 'none') top = Math.min(top, r.top);
-          });
-          if (top !== Infinity) {
-            var cur = parseFloat(getComputedStyle(root).bottom) || 0;
-            var need = window.innerHeight - top + gap;
-            if (need > cur + 0.5) root.style.bottom = Math.ceil(need) + 'px';
-          }
-        }
       };
       lift();
       window.addEventListener('resize', lift);
       setTimeout(lift, 800);
-      if (cfg.above) {
-        // Follow the corner buttons as they fold, slide or lift while the page scrolls
-        var tracking = 0;
-        var track = function () {
-          var until = performance.now() + 500;
-          if (tracking) { tracking = until; return; }
-          tracking = until;
-          (function step() { lift(); if (performance.now() < tracking) requestAnimationFrame(step); else tracking = 0; })();
-        };
-        window.addEventListener('scroll', track, { passive: true, capture: true });
-        window.addEventListener('resize', track);
-      }
     }
 
     var status = panel.querySelector('[data-hai-status]');
