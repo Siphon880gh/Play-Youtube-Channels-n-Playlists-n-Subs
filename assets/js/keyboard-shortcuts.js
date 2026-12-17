@@ -8,7 +8,7 @@
  *   Down   scroll to the active playlist (same as the floating down arrow)
  *   Up     scroll back to the top (same as the floating up arrow)
  *   C      jump to Collections, opening the collections panel if it is closed
- *   F      jump to Favorites, the shortcut links above the playlist list
+ *   S / F  jump to Favorites, the shortcut links above the playlist list
  *   P      jump to the playlist list
  */
 (function () {
@@ -20,7 +20,7 @@
         { keys: ["\u2193"], label: "Go to the active playlist" },
         { keys: ["\u2191"], label: "Go back up to the player" },
         { keys: ["C"], label: "Jump to Collections (opens them if closed)" },
-        { keys: ["F"], label: "Jump to Favorites (shortcuts)" },
+        { keys: ["S", "F"], label: "Jump to shortcuts aka favorites", or: true },
         { keys: ["P"], label: "Jump to Playlists" },
         { keys: ["Shift", "Ctrl", "Alt", "\u2318"], label: "Hold to show these shortcuts", or: true }
     ];
@@ -374,6 +374,8 @@
             case "C":
                 jumpToCollections();
                 break;
+            case "s":
+            case "S":
             case "f":
             case "F":
                 jumpToFavorites();
