@@ -2,6 +2,7 @@
 // Optional YouTube Data API helper for player UI extras (YOUTUBE_API_KEY in .env):
 //   - ?id=VIDEO_ID  → upload date / title / channel for the current video
 //   - ?ids=id1,id2  → batch titles for the playlist list (chunks of up to 50)
+//   - ?playlistId=&videoId=  → zero-based position of that video in the playlist
 // Missing or invalid key returns JSON that lets the client degrade gracefully
 // (hide upload date; playlist list keeps working with "Video N" placeholders).
 header('Content-Type: application/json; charset=utf-8');
@@ -364,6 +365,142 @@ function respondChannelPlaylist($pageUrl, $apiQuery) {
     exit;
 }
 
+function isValidPlaylistId($playlistId) {
+    return is_string($playlistId) && preg_match('/^[A-Za-z0-9_-]{2,80}$/', $playlistId) === 1;
+}
+
+function fetchPlaylistVideoPosition($apiKey, $playlistId, $videoId) {
+    if ($apiKey === '' || $playlistId === '' || $videoId === '') {
+        return [
+            'ok' => false,
+            'error' => 'invalid_request',
+            'position' => null,
+        ];
+    }
+
+    $query = http_build_query([
+        'part' => 'snippet',
+        'maxResults' => 1,
+        'playlistId' => $playlistId,
+        'videoId' => $videoId,
+        'key' => $apiKey,
+    ]);
+    $url = 'https://www.googleapis.com/youtube/v3/playlistItems?' . $query;
+    $referer = getRequestReferer();
+    $raw = false;
+
+    if (function_exists('curl_init')) {
+        $headers = [];
+        if ($referer !== '') {
+            $headers[] = 'Referer: ' . $referer;
+        }
+
+        $ch = curl_init($url);
+        curl_setopt_array($ch, [
+            CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_TIMEOUT => 8,
+            CURLOPT_CONNECTTIMEOUT => 4,
+            CURLOPT_HTTPHEADER => $headers,
+        ]);
+        $raw = curl_exec($ch);
+        $httpCode = (int) curl_getinfo($ch, CURLINFO_HTTP_CODE);
+        curl_close($ch);
+
+        if ($raw === false || $httpCode < 200 || $httpCode >= 300) {
+            return [
+                'ok' => false,
+                'error' => 'upstream_failed',
+                'position' => null,
+            ];
+        }
+    } else {
+        $httpHeader = "User-Agent: yt-shuffler\r\n";
+        if ($referer !== '') {
+            $httpHeader .= 'Referer: ' . $referer . "\r\n";
+        }
+
+        $context = stream_context_create([
+            'http' => [
+                'method' => 'GET',
+                'timeout' => 8,
+                'ignore_errors' => true,
+                'header' => $httpHeader,
+            ],
+        ]);
+        $raw = @file_get_contents($url, false, $context);
+        if ($raw === false) {
+            return [
+                'ok' => false,
+                'error' => 'upstream_failed',
+                'position' => null,
+            ];
+        }
+    }
+
+    $data = json_decode($raw, true);
+    if (!is_array($data) || isset($data['error'])) {
+        return [
+            'ok' => false,
+            'error' => 'api_error',
+            'position' => null,
+        ];
+    }
+
+    $position = null;
+    if (
+        isset($data['items'][0]['snippet']['position']) &&
+        is_numeric($data['items'][0]['snippet']['position'])
+    ) {
+        $position = (int) $data['items'][0]['snippet']['position'];
+    }
+
+    return [
+        'ok' => true,
+        'error' => '',
+        'position' => $position,
+    ];
+}
+
+function respondPlaylistVideoPosition() {
+    $playlistId = isset($_GET['playlistId']) ? trim((string) $_GET['playlistId']) : '';
+    $videoId = isset($_GET['videoId']) ? trim((string) $_GET['videoId']) : '';
+
+    if (!isValidPlaylistId($playlistId) || !isValidYoutubeVideoId($videoId)) {
+        http_response_code(400);
+        echo json_encode([
+            'enabled' => true,
+            'error' => 'invalid_request',
+        ]);
+        exit;
+    }
+
+    $apiKey = getYoutubeApiKey();
+    if ($apiKey === '') {
+        echo json_encode([
+            'enabled' => false,
+        ]);
+        exit;
+    }
+
+    $result = fetchPlaylistVideoPosition($apiKey, $playlistId, $videoId);
+    if (!$result['ok']) {
+        http_response_code(502);
+        echo json_encode([
+            'enabled' => true,
+            'error' => $result['error'],
+        ]);
+        exit;
+    }
+
+    echo json_encode([
+        'enabled' => true,
+        'playlistId' => $playlistId,
+        'videoId' => $videoId,
+        'position' => $result['position'],
+    ]);
+    exit;
+}
+
 if (isset($_GET['channelHandle']) || isset($_GET['channelKind']) || isset($_GET['channelSlug'])) {
     $handle = isset($_GET['channelHandle']) ? trim((string) $_GET['channelHandle']) : '';
     $kind = isset($_GET['channelKind']) ? trim((string) $_GET['channelKind']) : '';
@@ -401,6 +538,10 @@ if (isset($_GET['channelHandle']) || isset($_GET['channelKind']) || isset($_GET[
         'error' => 'Paste a playlist ID, a playlist URL, or a channel URL.',
     ]);
     exit;
+}
+
+if (isset($_GET['videoId']) && isset($_GET['playlistId']) && !isset($_GET['id']) && !isset($_GET['ids'])) {
+    respondPlaylistVideoPosition();
 }
 
 $apiKey = getYoutubeApiKey();

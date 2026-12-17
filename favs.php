@@ -210,6 +210,7 @@ function filteredViewShareUrl(term) {
   }
   url.searchParams.delete("playlistId");
   url.searchParams.delete("playlistStart");
+  url.searchParams.delete("playlistVideo");
   url.searchParams.delete("loop-video-id");
   url.searchParams.delete("fit-video");
   url.hash = "";

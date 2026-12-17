@@ -24,7 +24,7 @@ header("Referrer-Policy: strict-origin-when-cross-origin");
     <script src="assets/js/favs.js?v=2"></script>
     <?php include __DIR__ . "/env/icon-fonts.php"; ?>
     <script src="env/playlist-icons.js?v=10"></script>
-    <link rel="stylesheet" href="assets/css/index.css?v=34">
+    <link rel="stylesheet" href="assets/css/index.css?v=36">
     <link rel="stylesheet" href="assets/css/collection-themes.css?v=11">
     <!-- <script src="https://www.youtube.com/iframe_api"></script> -->
 
@@ -335,6 +335,7 @@ header("Referrer-Policy: strict-origin-when-cross-origin");
             // Change URL
             var params = new URLSearchParams(window.location.search);
             params.delete("loop-video-id"); // User clicked Most recent or Next random, so no more looping
+            params.delete("playlistVideo");
             params.set("playlistId", playlistId);
 
             // Set URL so can load the same extended playlist collection
@@ -359,6 +360,7 @@ header("Referrer-Policy: strict-origin-when-cross-origin");
 
             var params = new URLSearchParams(window.location.search);
             params.delete("loop-video-id"); // User clicked Most recent or Next random, so no more looping
+            params.delete("playlistVideo");
             params.delete("playlistStart");
 
             var userWantsRandom = arg1==="RANDOM";
@@ -1286,6 +1288,7 @@ header("Referrer-Policy: strict-origin-when-cross-origin");
         let params = new URLSearchParams(window.location.search);
         params.set("playlistId", playlistId);
         params.delete("loop-video-id");
+        params.delete("playlistVideo");
         if(favs) {
             params.set("favs", favs);
         }
@@ -1475,6 +1478,7 @@ header("Referrer-Policy: strict-origin-when-cross-origin");
         } else {
             var $a = $("#favs-wrapper iframe").contents().find(`[data-playlist-id]`).first();
             debugger;
+            searchParams.delete("playlistVideo");
             searchParams.set("playlistId", $a.data("playlist-id"));
             var urlTrailing = searchParams.toString();
             window.location.search = urlTrailing;
@@ -1493,6 +1497,7 @@ header("Referrer-Policy: strict-origin-when-cross-origin");
             // debugger;
         } else {
             var $a = $("#favs-wrapper iframe").contents().find(`[data-playlist-id]`).first();
+            searchParams.delete("playlistVideo");
             searchParams.set("playlistId", $a.data("playlist-id"));
             var urlTrailing = searchParams.toString();
             window.location.search = urlTrailing;
@@ -1861,31 +1866,53 @@ header("Referrer-Policy: strict-origin-when-cross-origin");
                 title = "Video " + (index + 1);
             }
 
-            let $btn = $("<button/>", {
-                type: "button",
-                class: "playlist-videos-item" + (index === details.playlistIndex ? " is-current" : ""),
+            let isCurrent = index === details.playlistIndex;
+            let $row = $("<div/>", {
+                class: "playlist-videos-item" + (isCurrent ? " is-current" : ""),
+                role: "listitem",
                 "data-index": String(index),
                 "data-video-id": videoId
             });
-            if(index === details.playlistIndex) {
-                $btn.attr("aria-current", "true");
+            if(isCurrent) {
+                $row.attr("aria-current", "true");
             }
 
-            $btn.append($("<span/>", {
+            let $play = $("<button/>", {
+                type: "button",
+                class: "playlist-videos-item-play"
+            });
+            $play.append($("<span/>", {
                 class: "playlist-videos-item-index",
                 text: String(index + 1)
             }));
-            $btn.append($("<span/>", {
+            $play.append($("<span/>", {
                 class: "playlist-videos-item-title",
                 text: title
             }));
-            $btn.on("click", function(event) {
+            $play.on("click", function(event) {
                 event.preventDefault();
                 event.stopPropagation();
                 playPlaylistVideoAt(index);
             });
 
-            $list.append($btn);
+            let $open = $("<button/>", {
+                type: "button",
+                class: "playlist-videos-item-open",
+                title: "Open in new tab",
+                "aria-label": "Open in new tab"
+            });
+            $open.append($("<i/>", {
+                class: "fa fa-external-link-alt",
+                "aria-hidden": "true"
+            }));
+            $open.on("click", function(event) {
+                event.preventDefault();
+                event.stopPropagation();
+                openPlaylistVideoInNewTab(videoId, index);
+            });
+
+            $row.append($play, $open);
+            $list.append($row);
         });
 
         scrollPlaylistVideosCurrentIntoView();
@@ -2042,6 +2069,43 @@ header("Referrer-Policy: strict-origin-when-cross-origin");
 
         highlightPlaylistVideosCurrent(index);
         queuePlaylistPositionIndicatorRefresh();
+    }
+
+    function openPlaylistVideoInNewTab(videoId, index) {
+        if(!/^[A-Za-z0-9_-]{11}$/.test(String(videoId || ""))) {
+            return;
+        }
+
+        try {
+            if(window.player1 && typeof window.player1.pauseVideo === "function") {
+                window.player1.pauseVideo();
+            }
+        } catch(e) {
+            console.log("Unable to pause current video", e);
+        }
+
+        let params = new URLSearchParams(window.location.search);
+        params.delete("loop-video-id");
+        params.set("playlistId", params.get("playlistId") || window.playlistId || "");
+        params.set("playlistVideo", videoId);
+        // Latest keeps this row's playlist index. Shuffle order is different on each load,
+        // so the new tab finds the video by id and then keeps shuffling.
+        if(isShuffleMode()) {
+            params.delete("playlistStart");
+        } else if(typeof index === "number" && index >= 0) {
+            params.set("playlistStart", String(index));
+        }
+
+        try {
+            let iframeHref = $("#favs-wrapper iframe")[0].contentWindow.location.href;
+            let favs = new URL(iframeHref).searchParams.get("favs");
+            if(favs) {
+                params.set("favs", favs.replace(/\.php$/, ""));
+            }
+        } catch(e) {}
+
+        let url = window.location.origin + window.location.pathname + "?" + params.toString();
+        window.open(url, "_blank", "noopener");
     }
 
     function openPlaylistVideosPanel() {
@@ -3164,7 +3228,7 @@ header("Referrer-Policy: strict-origin-when-cross-origin");
                     </button>
                     <div id="playlist-videos-panel" class="playlist-videos-panel" hidden>
                         <div class="playlist-videos-heading">Playlist videos</div>
-                        <div id="playlist-videos-list" class="playlist-videos-list" role="listbox" aria-label="Videos in this playlist"></div>
+                        <div id="playlist-videos-list" class="playlist-videos-list" role="list" aria-label="Videos in this playlist"></div>
                         <div id="playlist-videos-status" class="playlist-videos-status d-none" aria-live="polite"></div>
                     </div>
                 </div>
@@ -3855,6 +3919,196 @@ header("Referrer-Policy: strict-origin-when-cross-origin");
 
 } // end onYouTubeIframeAPIReady`;
 
+    function readPinnedPlaylistStart() {
+        var raw = String(window.playlistStartIndex || "");
+        if(!raw.length) {
+            return null;
+        }
+        var index = parseInt(raw, 10);
+        if(isNaN(index) || index < 0) {
+            return null;
+        }
+        return index;
+    }
+
+    function playerCurrentVideoId(player) {
+        try {
+            var data = player.getVideoData();
+            return data && typeof data.video_id === "string" ? data.video_id : "";
+        } catch(e) {
+            return "";
+        }
+    }
+
+    function playlistIndexOfVideo(player, videoId) {
+        try {
+            var list = player.getPlaylist() || [];
+            return list.indexOf(videoId);
+        } catch(e) {
+            return -1;
+        }
+    }
+
+    function playPlaylistIndex(player, index) {
+        try {
+            if(player.getPlaylistIndex() !== index) {
+                player.playVideoAt(index);
+            }
+            player.playVideo();
+        } catch(e) {
+            console.log("Unable to start the selected playlist video", e);
+        }
+    }
+
+    function lookupPlaylistVideoPosition(playlistId, videoId) {
+        var deferred = $.Deferred();
+        if(!playlistId || !videoId) {
+            deferred.resolve(-1);
+            return deferred.promise();
+        }
+        $.ajax({
+            url: "video-meta.php",
+            data: {
+                playlistId: playlistId,
+                videoId: videoId
+            },
+            dataType: "json",
+            timeout: 12000
+        }).done(function(data) {
+            if(data && typeof data.position === "number" && data.position >= 0) {
+                deferred.resolve(data.position);
+                return;
+            }
+            deferred.resolve(-1);
+        }).fail(function() {
+            deferred.resolve(-1);
+        });
+        return deferred.promise();
+    }
+
+    function continuePinnedVideoInMode(player, videoId) {
+        if(!isShuffleMode()) {
+            try {
+                player.playVideo();
+            } catch(e) {}
+            return;
+        }
+
+        // Stay on the chosen video. Shuffle applies to the videos that follow.
+        try {
+            player.setShuffle(true);
+            player.setLoop(true);
+        } catch(e) {}
+
+        setTimeout(function() {
+            if(playerCurrentVideoId(player) === videoId) {
+                try {
+                    player.playVideo();
+                } catch(e) {}
+                return;
+            }
+            var shuffledIndex = playlistIndexOfVideo(player, videoId);
+            if(shuffledIndex >= 0) {
+                playPlaylistIndex(player, shuffledIndex);
+                return;
+            }
+            try {
+                player.playVideo();
+            } catch(e) {}
+        }, 450);
+    }
+
+    function startPlaylistWithoutPinnedVideo(player) {
+        if(isShuffleMode() || getVideoIndexOrNull()===null) {
+            try {
+                player.pauseVideo();
+            } catch(e) {}
+            setTimeout(function() {
+                try {
+                    player.setShuffle(true);
+                    player.setLoop(true);
+                    player.nextVideo();
+                    player.playVideo();
+                } catch(e) {
+                    console.log("Unable to start shuffled playlist", e);
+                }
+            }, 300);
+            return;
+        }
+        try {
+            player.playVideo();
+        } catch(e) {}
+    }
+
+    function startPlaylistAtVideo(player, videoId) {
+        var playlistStart = readPinnedPlaylistStart();
+        var tries = 0;
+        var handedOff = false;
+
+        if(isShuffleMode()) {
+            try {
+                player.pauseVideo();
+            } catch(e) {}
+        }
+
+        function land(index) {
+            if(handedOff) {
+                return;
+            }
+            handedOff = true;
+            if(playerCurrentVideoId(player) !== videoId) {
+                playPlaylistIndex(player, index);
+            }
+            var waits = 0;
+            (function waitForTarget() {
+                if(playerCurrentVideoId(player) === videoId || waits++ > 12) {
+                    continuePinnedVideoInMode(player, videoId);
+                    return;
+                }
+                setTimeout(waitForTarget, 200);
+            })();
+        }
+
+        (function seek() {
+            if(handedOff) {
+                return;
+            }
+            if(playerCurrentVideoId(player) === videoId) {
+                handedOff = true;
+                continuePinnedVideoInMode(player, videoId);
+                return;
+            }
+            var found = playlistIndexOfVideo(player, videoId);
+            if(found >= 0) {
+                land(found);
+                return;
+            }
+            if(!isShuffleMode() && playlistStart !== null && tries >= 3) {
+                land(playlistStart);
+                return;
+            }
+            if(tries++ < 8) {
+                setTimeout(seek, 200);
+                return;
+            }
+            lookupPlaylistVideoPosition(window.playlistId, videoId).done(function(position) {
+                if(handedOff) {
+                    return;
+                }
+                if(typeof position === "number" && position >= 0) {
+                    land(position);
+                    return;
+                }
+                if(playlistStart !== null) {
+                    land(playlistStart);
+                    return;
+                }
+                handedOff = true;
+                startPlaylistWithoutPinnedVideo(player);
+            });
+        })();
+    }
+
     var ytPlaylist = `
     function onYouTubeIframeAPIReady() {
         watchPlayerIframeReferrer();
@@ -3869,7 +4123,7 @@ header("Referrer-Policy: strict-origin-when-cross-origin");
                 listType:'playlist',
                 list: playlistId,
                 index: window.playlistStartIndex.length?window.playlistStartIndex:null,
-                autoplay: 1,
+                autoplay: (window.playlistVideoId && isShuffleMode()) ? 0 : 1,
             },
             events: {
                 'onReady': function (event) {
@@ -3879,6 +4133,10 @@ header("Referrer-Policy: strict-origin-when-cross-origin");
                     startPlayerWatchdog();
                     logPlayerStateChange({data: event.target.getPlayerState()}, "playlist:onReady");
                     if(consumePendingRestore(event.target)) {
+                        return;
+                    }
+                    if(window.playlistVideoId) {
+                        startPlaylistAtVideo(event.target, window.playlistVideoId);
                         return;
                     }
                     if(isShuffleMode() || getVideoIndexOrNull()===null) {
@@ -3912,8 +4170,11 @@ header("Referrer-Policy: strict-origin-when-cross-origin");
 
     let params = new URLSearchParams(document.location.search);
     let loopVideoId = params.get("loop-video-id");
+    window.playlistVideoId = (/^[A-Za-z0-9_-]{11}$/.test(params.get("playlistVideo") || ""))
+        ? params.get("playlistVideo")
+        : "";
 
-    if(loopVideoId===null) {
+    if(window.playlistVideoId || loopVideoId===null) {
         $(".loop-btn").removeClass("active");
         syncLoopBtnState($(".loop-btn"));
         eval(ytPlaylist);
