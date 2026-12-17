@@ -449,6 +449,13 @@ a:visited {
     gap: 8px;
 }
 
+/* A filter is on: the remaining playlists sit in like a blockquote. */
+#favs ul.playlists-target.is-filtered {
+    margin-left: 4px;
+    padding-left: 14px;
+    border-left: 6px solid var(--yt-accent, #cc0000);
+}
+
 .playlists-target li {
     list-style: none;
     margin: 0;

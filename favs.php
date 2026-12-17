@@ -77,7 +77,7 @@ function yt_shortcut_row_html($linkHtml) {
 ?>
 <script src="//code.jquery.com/jquery-2.1.4.min.js"></script>
 <script src="//maxcdn.bootstrapcdn.com/bootstrap/3.3.4/js/bootstrap.min.js"></script>
-<link href="<?php echo $prependPath; ?>assets/css/favs.css?v=22" rel="stylesheet"></link>
+<link href="<?php echo $prependPath; ?>assets/css/favs.css?v=23" rel="stylesheet"></link>
 <link href="<?php echo $prependPath; ?>assets/css/collection-themes.css?v=11" rel="stylesheet"></link>
 <script src="<?php echo $prependPath; ?>assets/js/favs.js"></script>
 <script src="<?php echo $prependPath; ?>env/playlist-icons.js?v=10"></script>
@@ -163,6 +163,8 @@ function filterListItems(userFilterText, listItems) {
   } else {
     $allListItems.show();
   }
+
+  listItems.toggleClass("is-filtered", String(userFilterText || "").length > 0);
 
   syncCategoryBrowser();
   syncFilterShare(userFilterText);
