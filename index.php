@@ -26,6 +26,7 @@ header("Referrer-Policy: strict-origin-when-cross-origin");
     <script src="env/playlist-icons.js?v=10"></script>
     <link rel="stylesheet" href="assets/css/index.css?v=36">
     <link rel="stylesheet" href="assets/css/collection-themes.css?v=11">
+    <link rel="stylesheet" href="assets/css/keyboard-shortcuts.css?v=1">
     <!-- <script src="https://www.youtube.com/iframe_api"></script> -->
 
     <style>
@@ -6081,6 +6082,7 @@ header("Referrer-Policy: strict-origin-when-cross-origin");
     </div>
 
     <script src="assets/js/app.js?v=5"></script>
+    <script src="assets/js/keyboard-shortcuts.js?v=1"></script>
     <script src="assets/js/harness-ai.js" defer data-app-id="app/yt" data-role="primary" data-input="the YouTube channels, videos and playlists in your collections (`favs/*.json`)" data-folder="<?= htmlspecialchars(basename(__DIR__), ENT_QUOTES) ?>" data-app="YouTube shuffler" data-parent="app" data-offset-bottom="64px" data-accent="#c62828" data-ask="<?= htmlspecialchars('Give it YouTube channel, video, or playlist links and ask it to add them with the `adding-youtube-playlists` skill (`.agents/skills/`). Collections live in `favs/*.json`; reload to see them.', ENT_QUOTES) ?>"></script>
     <div id="playlist-guide-modal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="playlist-guide-title">
         <div class="modal-dialog" role="document">
