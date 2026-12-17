@@ -746,14 +746,17 @@ function fetchPlaylist(calledCollection) {
         $playlistContainer.append(li);
       }
 
-      // ?search= on this frame or the player page wins over the last filter saved in this browser.
+      // ?search= or ?filter= on this frame or the player page wins over the last filter saved in this browser.
       // The list is built here, after the JSON loads, so this is the moment the box can actually filter it.
+      function playlistSearchTerm(searchParams) {
+        return searchParams.get("search") || searchParams.get("filter") || "";
+      }
       var urlSearch = "";
       try {
-        urlSearch = new URLSearchParams(window.parent.location.search).get("search") || "";
+        urlSearch = playlistSearchTerm(new URLSearchParams(window.parent.location.search));
       } catch (e) {}
       if(!urlSearch) {
-        urlSearch = params.get("search") || "";
+        urlSearch = playlistSearchTerm(params);
       }
       urlSearch = String(urlSearch).trim();
       let lastFiltered = localStorage.getItem("YT__last-filtered");

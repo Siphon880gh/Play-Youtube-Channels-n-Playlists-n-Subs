@@ -523,7 +523,7 @@ header("Referrer-Policy: strict-origin-when-cross-origin");
     // Pre-search
     $(()=>{
         var paramsSearch = new URLSearchParams(window.location.search);
-        var search = paramsSearch.get("search");
+        var search = paramsSearch.get("search") || paramsSearch.get("filter");
         if(search) {
             setTimeout(()=>{
                 let $filter = $("#favs").contents().find("#playlist-filter");
@@ -3933,7 +3933,7 @@ header("Referrer-Policy: strict-origin-when-cross-origin");
     // If from a bookmark that has search playlist keywords
     $(()=>{
         let params = new URLSearchParams(document.location.search);
-        let search = params.get("search");
+        let search = params.get("search") || params.get("filter");
         if(search)
             $("#playlist-filter").val(search).trigger("input")
     });
