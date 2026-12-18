@@ -3,7 +3,7 @@
  * The panel follows the one in Weng's sp/rehearse app: Shift held alone (after a short hold),
  * or Ctrl / Alt / Cmd held, shows it. It hides on key release, window blur and tab hide.
  *
- *   L      toggle looping the current video (uses the existing Loop video button)
+ *   L / O  toggle looping the current video (uses the existing Loop video button)
  *   M      toggle mute on the player
  *   Down   scroll to the active playlist (same as the floating down arrow)
  *   Up     scroll back to the top (same as the floating up arrow)
@@ -15,7 +15,7 @@
     "use strict";
 
     var SHORTCUTS = [
-        { keys: ["L"], label: "Loop or stop looping the current video" },
+        { keys: ["L", "O"], label: "Loop or stop looping the current video", or: true },
         { keys: ["M"], label: "Mute or unmute the player" },
         { keys: ["\u2193"], label: "Go to the active playlist" },
         { keys: ["\u2191"], label: "Go back up to the player" },
@@ -356,6 +356,8 @@
         switch (key) {
             case "l":
             case "L":
+            case "o":
+            case "O":
                 toggleLoop();
                 break;
             case "m":
