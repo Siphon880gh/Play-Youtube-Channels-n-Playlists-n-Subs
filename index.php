@@ -24,7 +24,7 @@ header("Referrer-Policy: strict-origin-when-cross-origin");
     <script src="assets/js/favs.js?v=2"></script>
     <?php include __DIR__ . "/env/icon-fonts.php"; ?>
     <script src="env/playlist-icons.js?v=10"></script>
-    <link rel="stylesheet" href="assets/css/index.css?v=40">
+    <link rel="stylesheet" href="assets/css/index.css?v=42">
     <link rel="stylesheet" href="assets/css/collection-themes.css?v=11">
     <link rel="stylesheet" href="assets/css/keyboard-shortcuts.css?v=1">
     <!-- <script src="https://www.youtube.com/iframe_api"></script> -->
@@ -212,7 +212,8 @@ header("Referrer-Policy: strict-origin-when-cross-origin");
             return;
         }
         button.classList.toggle("category-browser-btn--hidden", hidden);
-        if(hidden) {
+        let conceal = hidden || button.classList.contains("category-browser-scroll--over-video");
+        if(conceal) {
             button.setAttribute("aria-hidden", "true");
             button.setAttribute("tabindex", "-1");
             if(document.activeElement === button) {
@@ -3490,6 +3491,9 @@ header("Referrer-Policy: strict-origin-when-cross-origin");
         });
 
         queuePlaylistPositionIndicatorRefresh();
+        if(typeof updateCategoryBrowserVisibility === "function") {
+            updateCategoryBrowserVisibility();
+        }
         if(
             snapshot.videoId &&
             (
@@ -3910,6 +3914,87 @@ header("Referrer-Policy: strict-origin-when-cross-origin");
         $("#category-browser-empty").prop("hidden", visibleCount > 0);
     }
 
+    function isVideoPlaying() {
+        if(typeof YT === "undefined" || !YT.PlayerState || !window.player1 || typeof window.player1.getPlayerState !== "function") {
+            return false;
+        }
+        try {
+            let state = window.player1.getPlayerState();
+            return state === YT.PlayerState.PLAYING || state === YT.PlayerState.BUFFERING;
+        } catch(e) {
+            return false;
+        }
+    }
+
+    let playbackBubbleOverlayTimer = null;
+
+    // One line for both bubbles: the higher of the two resting tops. The down arrow
+    // is taller than the AI button, so measuring each box shows them a few pixels apart.
+    function playbackBubbleBandTop() {
+        let downInset = window.innerWidth <= 768 ? 14 : 24;
+        let downTop = window.innerHeight - downInset - 58;
+        let aiTop = window.innerHeight - 16 - 48;
+        return Math.min(downTop, aiTop);
+    }
+
+    function playerReachesBubbleCorner(playerRect, side) {
+        let size = side === "left" ? 48 : 58;
+        let inset = side === "left" ? 16 : (window.innerWidth <= 768 ? 14 : 24);
+        let left = side === "left" ? inset : window.innerWidth - inset - size;
+        let right = left + size;
+        return playerRect.left < right && playerRect.right > left;
+    }
+
+    function playbackCoversBubbles(playerRect) {
+        if(!isVideoPlaying() || !playerRect) {
+            return false;
+        }
+        let hitsBand = playerRect.bottom > playbackBubbleBandTop() + 1 && playerRect.top < window.innerHeight;
+        if(!hitsBand) {
+            return false;
+        }
+        return playerReachesBubbleCorner(playerRect, "left") || playerReachesBubbleCorner(playerRect, "right");
+    }
+
+    // Hide both bubbles together while playback covers that band, and bring them
+    // back on the same scroll position once the player has cleared it.
+    function syncPlaybackBubbleOverlay(playerRect) {
+        if(typeof updateScrollArrowButtons === "function") {
+            updateScrollArrowButtons();
+        }
+
+        let scrollBtn = document.getElementById("category-browser-scroll");
+        let fab = document.querySelector(".hai-float .hai-fab");
+        let cover = playbackCoversBubbles(playerRect);
+
+        if(scrollBtn) {
+            scrollBtn.classList.toggle("category-browser-scroll--over-video", cover);
+            let foldedAway = scrollBtn.classList.contains("category-browser-btn--hidden");
+            if(cover) {
+                scrollBtn.setAttribute("aria-hidden", "true");
+                scrollBtn.setAttribute("tabindex", "-1");
+                if(document.activeElement === scrollBtn) {
+                    scrollBtn.blur();
+                }
+            } else if(!foldedAway) {
+                scrollBtn.removeAttribute("aria-hidden");
+                scrollBtn.removeAttribute("tabindex");
+            }
+        }
+
+        document.documentElement.classList.toggle("hai-clear-of-video", cover && !!fab);
+        if(fab) {
+            if(cover) {
+                fab.setAttribute("aria-hidden", "true");
+                if(document.activeElement === fab) {
+                    fab.blur();
+                }
+            } else {
+                fab.removeAttribute("aria-hidden");
+            }
+        }
+    }
+
     function updateCategoryBrowserVisibility() {
         let $browser = $("#category-browser");
         let player = document.getElementById("player");
@@ -3925,7 +4010,8 @@ header("Referrer-Policy: strict-origin-when-cross-origin");
         let visibleAreaRatio = (visibleWidth * visibleHeight) / totalArea;
         let shouldHideBrowser = visibleAreaRatio > 0.5;
 
-        // Hides the tag and up buttons only; the down arrow stays so the playlist is one tap away
+        // Tag and up fold away while the player fills the view. The down arrow stays
+        // unless playback would put it on top of the video.
         $browser.toggleClass("category-browser-hidden", shouldHideBrowser);
         $("#category-browser-toggle").attr("aria-hidden", shouldHideBrowser ? "true" : null).attr("tabindex", shouldHideBrowser ? "-1" : null);
 
@@ -3933,7 +4019,24 @@ header("Referrer-Policy: strict-origin-when-cross-origin");
             closeCategoryBrowser();
         }
 
-        liftCategoryBrowserAbovePlayerControls($browser[0], rect);
+        let browserEl = $browser[0];
+        if(playbackCoversBubbles(rect)) {
+            browserEl.style.setProperty("--category-browser-lift", "0px");
+        } else {
+            liftCategoryBrowserAbovePlayerControls(browserEl, rect);
+        }
+        syncPlaybackBubbleOverlay(player.getBoundingClientRect());
+
+        // Sibling buttons collapse over 180ms and slide the down arrow into the corner.
+        if(shouldHideBrowser) {
+            clearTimeout(playbackBubbleOverlayTimer);
+            playbackBubbleOverlayTimer = setTimeout(function() {
+                let playerEl = document.getElementById("player");
+                if(playerEl) {
+                    syncPlaybackBubbleOverlay(playerEl.getBoundingClientRect());
+                }
+            }, 220);
+        }
     }
 
     // If the player's bottom edge is on screen and reaches the corner, raise the buttons above its control bar

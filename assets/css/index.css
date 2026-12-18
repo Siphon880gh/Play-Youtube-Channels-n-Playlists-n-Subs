@@ -1653,9 +1653,24 @@ body::before {
     margin-left: -12px;
 }
 
-/* A light ring keeps the arrow readable if it ends up over the video */
+/* A light ring keeps the arrow readable if it ends up over a paused video */
 .category-browser.category-browser-hidden .category-browser-scroll {
     box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.9), 0 12px 28px rgba(0, 0, 0, 0.35);
+}
+
+/* Keep the box size so overlap checks don't flicker as the button hides */
+.category-browser-scroll.category-browser-scroll--over-video {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    box-shadow: none;
+    transition: none;
+}
+
+html.hai-clear-of-video .hai-float .hai-fab {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
 }
 
 .category-browser-toggle {
@@ -1683,7 +1698,8 @@ body::before {
     outline-offset: 3px;
 }
 
-/* Up/down arrows fold away when they'd do nothing; the tag button stays anchored on the right */
+/* Up/down arrows fold away when they'd do nothing; the tag button stays anchored on the right.
+   The down arrow skips an opacity fade so it appears with the AI bubble on the same scroll. */
 .category-browser-top,
 .category-browser-scroll {
     flex: 0 0 auto;
@@ -1692,6 +1708,14 @@ body::before {
         width 0.18s ease,
         margin 0.18s ease,
         opacity 0.18s ease,
+        transform 0.18s ease,
+        visibility 0s linear 0s;
+}
+
+.category-browser-scroll {
+    transition:
+        width 0.18s ease,
+        margin 0.18s ease,
         transform 0.18s ease,
         visibility 0s linear 0s;
 }
