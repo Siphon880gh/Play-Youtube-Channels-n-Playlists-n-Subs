@@ -24,7 +24,7 @@ header("Referrer-Policy: strict-origin-when-cross-origin");
     <script src="assets/js/favs.js?v=2"></script>
     <?php include __DIR__ . "/env/icon-fonts.php"; ?>
     <script src="env/playlist-icons.js?v=10"></script>
-    <link rel="stylesheet" href="assets/css/index.css?v=36">
+    <link rel="stylesheet" href="assets/css/index.css?v=40">
     <link rel="stylesheet" href="assets/css/collection-themes.css?v=11">
     <link rel="stylesheet" href="assets/css/keyboard-shortcuts.css?v=1">
     <!-- <script src="https://www.youtube.com/iframe_api"></script> -->
@@ -330,32 +330,390 @@ header("Referrer-Policy: strict-origin-when-cross-origin");
     }
 
 
+    function favsCollectionName() {
+        var favIframeLink = $("#favs-wrapper iframe")[0].contentWindow.location.href;
+        var matchBundle = favIframeLink.match(new RegExp("favs=(.*)"));
+        var matched = matchBundle&&matchBundle.length>1?matchBundle[1]:"Default";
+        if(matched) matched = matched.replaceAll(".php", "");
+        return matched;
+    }
+
+    function playlistLabelWantsShuffle(name) {
+        var text = String(name || "").toLowerCase();
+        return text.includes("(shuffle)") || text.includes("(shuffled)");
+    }
+
+    function playlistOpenPlan($el, playlistId) {
+        if($el && !$el.jquery && $el.nodeType) {
+            $el = $($el);
+        }
+
+        var params = new URLSearchParams(window.location.search);
+        params.delete("loop-video-id"); // User clicked Most recent or Next random, so no more looping
+        params.delete("playlistVideo");
+        params.delete("ytTabMode");
+        params.delete("ytTabShuffle");
+        params.set("playlistId", playlistId);
+        params.set("favs", favsCollectionName());
+
+        // The next playlist's name may override Mode; the user's own Mode stays untouched
+        var nextName = $el && $el.length ? $el.text() : getPlaylistNameById(playlistId);
+        var nameMode = getModeFromPlaylistName(nextName);
+        var nextIsLatest = nameMode ? nameMode === "latest" : localStorage.getItem("YT__shuffle_mode") === "0";
+        if(nextIsLatest && !params.has("playlistStart")) {
+            params.set("playlistStart", 1);
+        }
+        return { params: params, nextName: nextName, nameMode: nameMode };
+    }
+
+    function pauseCurrentWindowPlayback() {
+        try {
+            if(window.player1 && typeof window.player1.pauseVideo === "function") {
+                window.player1.pauseVideo();
+            }
+        } catch(e) {
+            console.log("Unable to pause current video", e);
+        }
+
+        try {
+            var media = document.querySelectorAll("video, audio");
+            for(var i = 0; i < media.length; i++) {
+                if(!media[i].paused) {
+                    media[i].pause();
+                }
+            }
+        } catch(e) {}
+
+        try {
+            var favsFrame = $("#favs-wrapper iframe")[0];
+            var favsDoc = favsFrame && favsFrame.contentWindow && favsFrame.contentWindow.document;
+            if(favsDoc) {
+                var favsMedia = favsDoc.querySelectorAll("video, audio");
+                for(var j = 0; j < favsMedia.length; j++) {
+                    if(!favsMedia[j].paused) {
+                        favsMedia[j].pause();
+                    }
+                }
+            }
+        } catch(e) {}
+    }
+
+    // New tab reads ytTabMode / ytTabShuffle once, then removes them from the address bar.
+    function buildPlaylistTabUrl($el, playlistId) {
+        if(!playlistId) {
+            return "";
+        }
+        var plan = playlistOpenPlan($el, playlistId);
+        if(plan.nameMode === "shuffle" || plan.nameMode === "latest") {
+            plan.params.set("ytTabMode", plan.nameMode);
+        } else {
+            plan.params.set("ytTabMode", "user");
+        }
+        if(playlistLabelWantsShuffle(plan.nextName)) {
+            plan.params.set("ytTabShuffle", "1");
+        }
+        return window.location.origin + window.location.pathname + "?" + plan.params.toString();
+    }
+
+    function openPlaylistInNewTab($el, playlistId) {
+        var url = buildPlaylistTabUrl($el, playlistId);
+        if(!url) {
+            return;
+        }
+        var tab = window.open(url, "_blank");
+        if(!tab) {
+            return;
+        }
+        try { tab.opener = null; } catch(e) {}
+        pauseCurrentWindowPlayback();
+        hidePlaylistContextMenu(false);
+    }
+
+    function playlistShareUrl($el, playlistId) {
+        var tabUrl = buildPlaylistTabUrl($el, playlistId);
+        if(!tabUrl) {
+            return "";
+        }
+        var url = new URL(tabUrl);
+        url.searchParams.delete("ytTabMode");
+        url.searchParams.delete("ytTabShuffle");
+        return url.toString();
+    }
+
+    function playlistYoutubeUrl(playlistId) {
+        return "https://www.youtube.com/playlist?list=" + encodeURIComponent(playlistId);
+    }
+
+    function playlistContextName($el, playlistId) {
+        var name = "";
+        if($el && $el.jquery && $el.length) {
+            name = $el.text();
+        } else if($el && $el.nodeType) {
+            name = $el.textContent || "";
+        }
+        name = String(name || "").replace(/\s+/g, " ").trim();
+        if(!name) {
+            name = getPlaylistNameById(playlistId) || "";
+        }
+        return String(name).replace(/\s+/g, " ").trim();
+    }
+
+    function playlistPlaybackLabel(name) {
+        var nameMode = getModeFromPlaylistName(name);
+        if(nameMode === "shuffle") {
+            return "Shuffle, set by playlist name";
+        }
+        if(nameMode === "latest") {
+            return "Latest first, set by playlist name";
+        }
+        if(localStorage.getItem("YT__shuffle_mode") === "1") {
+            return "Shuffle";
+        }
+        return "Latest first";
+    }
+
+    function playlistWatchedTodayLabel(playlistId) {
+        var today = getWatchTimeTodayKey();
+        var ms = 0;
+        loadWatchHistory().forEach(function(entry) {
+            if(entry.playlistId === String(playlistId) && entry.date === today) {
+                ms += Number(entry.ms) || 0;
+            }
+        });
+        if(!(ms > 0)) {
+            return "Not yet";
+        }
+        return formatWatchTime(ms);
+    }
+
+    function playlistContextDetails($el, playlistId) {
+        var name = playlistContextName($el, playlistId);
+        var categories = (typeof extractCategoriesFromPlaylistLabel === "function")
+            ? extractCategoriesFromPlaylistLabel(name)
+            : [];
+        return {
+            category: categories.length ? categories.join(", ") : "None",
+            playback: playlistPlaybackLabel(name),
+            watched: playlistWatchedTodayLabel(playlistId)
+        };
+    }
+
+    function copyTextToClipboard(text) {
+        if(navigator.clipboard && window.isSecureContext) {
+            return navigator.clipboard.writeText(text).then(function() {
+                return true;
+            }, function() {
+                return fallbackCopyText(text);
+            });
+        }
+        return Promise.resolve(fallbackCopyText(text));
+    }
+
+    function fallbackCopyText(text) {
+        var field = document.createElement("textarea");
+        field.value = text;
+        field.setAttribute("readonly", "");
+        field.style.position = "fixed";
+        field.style.left = "-9999px";
+        document.body.appendChild(field);
+        field.select();
+        var copied = false;
+        try {
+            copied = document.execCommand("copy");
+        } catch(e) {}
+        document.body.removeChild(field);
+        return copied;
+    }
+
+    function markPlaylistContextCopied($button, message) {
+        var $label = $button.find(".playlist-context-menu-label");
+        $label.text(message);
+        clearTimeout($button.data("copied-timer"));
+        $button.data("copied-timer", setTimeout(function() {
+            $label.text("Copy link");
+        }, 1200));
+    }
+
+    function openPlaylistIdOnYoutube(playlistId) {
+        if(!playlistId) {
+            return;
+        }
+        var tab = window.open(playlistYoutubeUrl(playlistId), "_blank");
+        if(!tab) {
+            return;
+        }
+        try { tab.opener = null; } catch(e) {}
+        hidePlaylistContextMenu(false);
+    }
+
+    function copyPlaylistContextLink($el, playlistId, $button) {
+        var url = playlistShareUrl($el, playlistId);
+        if(!url) {
+            markPlaylistContextCopied($button, "Could not copy");
+            return;
+        }
+        copyTextToClipboard(url).then(function(copied) {
+            markPlaylistContextCopied($button, copied ? "Copied" : "Could not copy");
+        });
+    }
+
+    function playlistContextAction(action, iconClass, label) {
+        var $item = $('<button type="button" class="playlist-context-menu-item" role="menuitem"></button>');
+        $item.attr("data-action", action);
+        $item.append($("<i aria-hidden=\"true\"></i>").addClass(iconClass));
+        $item.append($("<span class=\"playlist-context-menu-label\"></span>").text(label));
+        return $item;
+    }
+
+    function playlistContextDetail(label, key) {
+        var $row = $("<div class=\"playlist-context-menu-detail\"></div>");
+        $row.append($("<span class=\"playlist-context-menu-detail-label\"></span>").text(label));
+        $row.append($("<span class=\"playlist-context-menu-detail-value\"></span>").attr("data-detail", key));
+        return $row;
+    }
+
+    function fillPlaylistContextDetails($menu, $el, playlistId) {
+        var info = playlistContextDetails($el, playlistId);
+        $menu.find("[data-detail=category]").text(info.category);
+        $menu.find("[data-detail=playback]").text(info.playback);
+        $menu.find("[data-detail=watched]").text(info.watched);
+        var $copy = $menu.find("[data-action=copy-link] .playlist-context-menu-label");
+        clearTimeout($menu.find("[data-action=copy-link]").data("copied-timer"));
+        $copy.text("Copy link");
+    }
+
+    var playlistContextMenuReady = false;
+
+    function ensurePlaylistContextMenu() {
+        var $menu = $("#playlist-context-menu");
+        if(!$menu.length) {
+            $menu = $('<div id="playlist-context-menu" class="playlist-context-menu" hidden></div>');
+            var $actions = $('<div class="playlist-context-menu-actions" role="menu"></div>');
+            $actions.append(playlistContextAction("open-tab", "fas fa-external-link-alt", "Open in new tab"));
+            $actions.append(playlistContextAction("open-youtube", "fab fa-youtube", "Open on YouTube"));
+            $actions.append(playlistContextAction("copy-link", "fas fa-link", "Copy link"));
+            var $details = $('<div class="playlist-context-menu-details" aria-label="Playlist details"></div>');
+            $details.append(playlistContextDetail("Category", "category"));
+            $details.append(playlistContextDetail("Playback", "playback"));
+            $details.append(playlistContextDetail("Watched today", "watched"));
+            $menu.append($actions, $details);
+            $(document.body).append($menu);
+            $menu.on("click", "[data-action]", function(event) {
+                event.preventDefault();
+                event.stopPropagation();
+                var action = $(this).attr("data-action");
+                var id = $menu.data("playlist-id");
+                var el = $menu.data("playlist-el");
+                var $el = el ? $(el) : $();
+                if(action === "open-tab") {
+                    openPlaylistInNewTab($el, id);
+                } else if(action === "open-youtube") {
+                    openPlaylistIdOnYoutube(id);
+                } else if(action === "copy-link") {
+                    copyPlaylistContextLink($el, id, $(this));
+                }
+            });
+            $menu.on("keydown", function(event) {
+                if(event.key === "Escape") {
+                    event.preventDefault();
+                    event.stopPropagation();
+                    hidePlaylistContextMenu(true);
+                }
+            });
+            $menu.on("contextmenu", function(event) {
+                event.preventDefault();
+            });
+        }
+
+        if(!playlistContextMenuReady) {
+            playlistContextMenuReady = true;
+            $(document).on("mousedown", function(event) {
+                if($(event.target).closest("#playlist-context-menu").length) {
+                    return;
+                }
+                hidePlaylistContextMenu(false);
+            });
+            $(document).on("keydown", function(event) {
+                if(event.key === "Escape") {
+                    hidePlaylistContextMenu(true);
+                }
+            });
+            $(document).on("contextmenu", function(event) {
+                if($(event.target).closest("#playlist-context-menu").length) {
+                    event.preventDefault();
+                    return;
+                }
+                hidePlaylistContextMenu(false);
+            });
+            $(window).on("scroll resize", function() {
+                hidePlaylistContextMenu(false);
+            });
+        }
+
+        return $menu;
+    }
+
+    function hidePlaylistContextMenu(restoreFocus) {
+        var $menu = $("#playlist-context-menu");
+        if(!$menu.length || $menu.prop("hidden")) {
+            return;
+        }
+        var el = $menu.data("playlist-el");
+        $menu.prop("hidden", true);
+        $menu.removeData("playlist-id");
+        $menu.removeData("playlist-el");
+        if(restoreFocus && el && typeof el.focus === "function") {
+            try {
+                el.focus({ preventScroll: true });
+            } catch(e) {
+                el.focus();
+            }
+        }
+    }
+
+    function showPlaylistContextMenu(x, y, playlistId, el) {
+        if(!playlistId) {
+            return;
+        }
+        var $menu = ensurePlaylistContextMenu();
+        var $el = el ? $(el) : $();
+        $menu.data("playlist-id", playlistId);
+        $menu.data("playlist-el", el || null);
+        fillPlaylistContextDetails($menu, $el, playlistId);
+        $menu.css({ left: x + "px", top: y + "px" });
+        $menu.prop("hidden", false);
+        var rect = $menu[0].getBoundingClientRect();
+        var margin = 8;
+        var left = x;
+        var top = y;
+        if(left + rect.width > window.innerWidth - margin) {
+            left = Math.max(margin, window.innerWidth - rect.width - margin);
+        }
+        if(top + rect.height > window.innerHeight - margin) {
+            top = Math.max(margin, y - rect.height);
+        }
+        $menu.css({ left: left + "px", top: top + "px" });
+        var button = $menu.find("[data-action=open-tab]")[0];
+        if(button) {
+            try {
+                button.focus({ preventScroll: true });
+            } catch(e) {
+                button.focus();
+            }
+        }
+    }
+
+    window.buildPlaylistTabUrl = buildPlaylistTabUrl;
+    window.openPlaylistInNewTab = openPlaylistInNewTab;
+    window.showPlaylistContextMenu = showPlaylistContextMenu;
+    window.hidePlaylistContextMenu = hidePlaylistContextMenu;
+    window.pauseCurrentWindowPlayback = pauseCurrentWindowPlayback;
+
     window.urlChange = {
         playlist: ($el, playlistId)=> {
-
-            // Change URL
-            var params = new URLSearchParams(window.location.search);
-            params.delete("loop-video-id"); // User clicked Most recent or Next random, so no more looping
-            params.delete("playlistVideo");
-            params.set("playlistId", playlistId);
-
-            // Set URL so can load the same extended playlist collection
-            var favIframeLink = $("#favs-wrapper iframe")[0].contentWindow.location.href;
-            var matchBundle = favIframeLink.match(new RegExp("favs=(.*)"));
-            var matched = matchBundle&&matchBundle.length>1?matchBundle[1]:"Default"; 
-            if(matched) matched = matched.replaceAll(".php", "");
-
-            params.set("favs", matched);
-
-            // The next playlist's name may override Mode; the user's own Mode stays untouched
-            var nextName = $el && $el.length ? $el.text() : getPlaylistNameById(playlistId);
-            var nameMode = rememberModeOverride(playlistId, nextName);
-            var nextIsLatest = nameMode ? nameMode === "latest" : localStorage.getItem("YT__shuffle_mode") === "0";
-            if(nextIsLatest && !params.has("playlistStart")) {
-                params.set("playlistStart", 1);
-            }
-            window.location.search = params.toString();
-
+            var plan = playlistOpenPlan($el, playlistId);
+            rememberModeOverride(playlistId, plan.nextName);
+            window.location.search = plan.params.toString();
         },
         start: (arg1)=> {
 
@@ -363,6 +721,8 @@ header("Referrer-Policy: strict-origin-when-cross-origin");
             params.delete("loop-video-id"); // User clicked Most recent or Next random, so no more looping
             params.delete("playlistVideo");
             params.delete("playlistStart");
+            params.delete("ytTabMode");
+            params.delete("ytTabShuffle");
 
             var userWantsRandom = arg1==="RANDOM";
             if(!userWantsRandom) {
@@ -370,12 +730,7 @@ header("Referrer-Policy: strict-origin-when-cross-origin");
             }
 
             // Set URL so can load the same extended playlist collection
-            var favIframeLink = $("#favs-wrapper iframe")[0].contentWindow.location.href;
-            var matchBundle = favIframeLink.match(new RegExp("favs=(.*)"));
-            var matched = matchBundle&&matchBundle.length>1?matchBundle[1]:"Default";
-            if(matched) matched = matched.replaceAll(".php", "");
-
-            params.set("favs", matched);
+            params.set("favs", favsCollectionName());
             window.location.search = params.toString();
         },
     } // urlChange
@@ -432,17 +787,32 @@ header("Referrer-Policy: strict-origin-when-cross-origin");
         return chronologicalAt > shuffleAt ? "latest" : "shuffle";
     }
 
+    // Kept in memory so opening a playlist in another tab can write localStorage
+    // without changing the mode of the playlist still open in this tab.
+    var modeOverrideMemory;
+
     function readModeOverride() {
-        var saved = null;
-        try {
-            saved = JSON.parse(localStorage.getItem(MODE_OVERRIDE_KEY) || "null");
-        } catch(e) {
-            return null;
+        if(modeOverrideMemory === undefined) {
+            try {
+                modeOverrideMemory = JSON.parse(localStorage.getItem(MODE_OVERRIDE_KEY) || "null");
+            } catch(e) {
+                modeOverrideMemory = null;
+            }
         }
+        var saved = modeOverrideMemory;
         if(!saved || saved.playlistId !== window.playlistId || (saved.mode !== "shuffle" && saved.mode !== "latest")) {
             return null;
         }
         return saved;
+    }
+
+    function storeModeOverride(value) {
+        modeOverrideMemory = value || null;
+        if(value) {
+            localStorage.setItem(MODE_OVERRIDE_KEY, JSON.stringify(value));
+        } else {
+            localStorage.removeItem(MODE_OVERRIDE_KEY);
+        }
     }
 
     function getActiveModeOverride() {
@@ -453,9 +823,9 @@ header("Referrer-Policy: strict-origin-when-cross-origin");
     function rememberModeOverride(playlistId, playlistName) {
         var mode = getModeFromPlaylistName(playlistName);
         if(mode) {
-            localStorage.setItem(MODE_OVERRIDE_KEY, JSON.stringify({ playlistId: playlistId, mode: mode }));
+            storeModeOverride({ playlistId: playlistId, mode: mode });
         } else {
-            localStorage.removeItem(MODE_OVERRIDE_KEY);
+            storeModeOverride(null);
         }
         return mode;
     }
@@ -480,12 +850,53 @@ header("Referrer-Policy: strict-origin-when-cross-origin");
         var mode = getModeFromPlaylistName(name);
         var saved = readModeOverride();
         if(mode && !(saved && saved.mode === mode)) {
-            localStorage.setItem(MODE_OVERRIDE_KEY, JSON.stringify({ playlistId: window.playlistId, mode: mode }));
+            storeModeOverride({ playlistId: window.playlistId, mode: mode });
         } else if(!mode && saved) {
-            localStorage.removeItem(MODE_OVERRIDE_KEY);
+            storeModeOverride(null);
         }
         updatePlaybackModeSelect();
     }
+
+    // A new tab opened from a playlist carries its Mode in the URL, applies it here,
+    // then drops those params so the address matches a normal playlist open.
+    function consumeNewTabPlaylistHandoff() {
+        var params = new URLSearchParams(window.location.search);
+        if(!params.has("ytTabMode") && !params.has("ytTabShuffle")) {
+            return;
+        }
+        var tabMode = params.get("ytTabMode");
+        var tabShuffle = params.get("ytTabShuffle");
+        params.delete("ytTabMode");
+        params.delete("ytTabShuffle");
+        var nextSearch = params.toString();
+        var nextUrl = window.location.pathname + (nextSearch ? "?" + nextSearch : "") + window.location.hash;
+        window.history.replaceState(null, "", nextUrl);
+
+        if(tabShuffle === "1") {
+            window.ytTabWantsShuffle = true;
+        }
+
+        if(tabMode === "shuffle" || tabMode === "latest") {
+            storeModeOverride({ playlistId: String(window.playlistId || ""), mode: tabMode });
+            return;
+        }
+
+        if(tabMode === "user") {
+            var existing = null;
+            try {
+                existing = JSON.parse(localStorage.getItem(MODE_OVERRIDE_KEY) || "null");
+            } catch(e) {
+                existing = null;
+            }
+            if(existing && existing.playlistId === String(window.playlistId || "")) {
+                storeModeOverride(null);
+            } else {
+                modeOverrideMemory = null;
+            }
+        }
+    }
+
+    consumeNewTabPlaylistHandoff();
 
     // A "(Chronological)" playlist starts at the newest video even without playlistStart in the URL
     if(getActiveModeOverride() === "latest" && !String(window.playlistStartIndex || "").length) {
@@ -543,9 +954,9 @@ header("Referrer-Policy: strict-origin-when-cross-origin");
         var params = new URLSearchParams(window.location.search);
         var hasFavs = params.get("favs")!==null;
         if(hasFavs) {
-            var path = "favs.php?v=22&favs=" + params.get("favs");
+            var path = "favs.php?v=24&favs=" + params.get("favs");
         } else {
-            var path = "favs.php?v=22";
+            var path = "favs.php?v=24";
         }
 
 
@@ -1543,7 +1954,7 @@ header("Referrer-Policy: strict-origin-when-cross-origin");
         let saved = readModeOverride();
         if(saved) {
             saved.manual = true;
-            localStorage.setItem(MODE_OVERRIDE_KEY, JSON.stringify(saved));
+            storeModeOverride(saved);
         }
         if(mode === "shuffle") {
             setShuffleMode(false);
@@ -3867,6 +4278,10 @@ header("Referrer-Policy: strict-origin-when-cross-origin");
     function getVideoIndexOrNull() {
         // return null;
         const a = window.playlistStartIndex.length?window.playlistStartIndex:null;
+        if(window.ytTabWantsShuffle) {
+            window.ytTabWantsShuffle = false;
+            return null;
+        }
         const b = localStorage.getItem("YT__playlistWantsShuffle")==="1";
         if(b) {
             localStorage.removeItem("YT__playlistWantsShuffle");

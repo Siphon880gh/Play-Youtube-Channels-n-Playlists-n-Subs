@@ -322,6 +322,24 @@ function changeVideo(event) {
     var isChildHTMLAndNotLink = $(event.target)[0].tagName.toLowerCase()!=="a";
     var $el = isChildHTMLAndNotLink?$(event.target).closest("a"):$(event.target);
     var id = $el.attr("data-playlist-id");
+    if(event.shiftKey && !event.altKey && !event.ctrlKey && !event.metaKey) {
+      if(window.parent && typeof window.parent.buildPlaylistTabUrl === "function") {
+        var tabUrl = window.parent.buildPlaylistTabUrl($el, id);
+        if(tabUrl) {
+          var tab = window.open(tabUrl, "_blank");
+          if(tab) {
+            try { tab.opener = null; } catch(err) {}
+            if(typeof window.parent.pauseCurrentWindowPlayback === "function") {
+              window.parent.pauseCurrentWindowPlayback();
+            }
+            if(typeof window.parent.hidePlaylistContextMenu === "function") {
+              window.parent.hidePlaylistContextMenu(false);
+            }
+          }
+        }
+      }
+      return;
+    }
     var isPlaylistWantsShuffle = $el.text().toLowerCase().includes("(shuffle)") || $el.text().toLowerCase().includes("(shuffled)") // true or false
     console.log({isPlaylistWantsShuffle});
     if(isPlaylistWantsShuffle) {
@@ -329,6 +347,59 @@ function changeVideo(event) {
     }
     window.parent.urlChange.playlist($el, id);
   }
+
+  function playlistContextMenuPoint(event) {
+    var x = event.clientX;
+    var y = event.clientY;
+    try {
+      if(window.frameElement) {
+        var rect = window.frameElement.getBoundingClientRect();
+        x += rect.left;
+        y += rect.top;
+      }
+    } catch(e) {}
+    return { x: x, y: y };
+  }
+
+  $(document).on("contextmenu", "a[data-playlist-id]", function(event) {
+    event.preventDefault();
+    var $el = $(event.target).closest("a[data-playlist-id]");
+    if(!$el.length || !window.parent || typeof window.parent.showPlaylistContextMenu !== "function") {
+      return;
+    }
+    var point = playlistContextMenuPoint(event);
+    window.parent.showPlaylistContextMenu(point.x, point.y, $el.attr("data-playlist-id"), $el.get(0));
+  });
+
+  $(document).on("pointerdown", function(event) {
+    if(event.button === 2) {
+      return;
+    }
+    if(window.parent && typeof window.parent.hidePlaylistContextMenu === "function") {
+      window.parent.hidePlaylistContextMenu(false);
+    }
+  });
+
+  $(document).on("keydown", function(event) {
+    if(event.key === "Escape" && window.parent && typeof window.parent.hidePlaylistContextMenu === "function") {
+      window.parent.hidePlaylistContextMenu(true);
+    }
+  });
+
+  $(window).on("scroll", function() {
+    if(window.parent && typeof window.parent.hidePlaylistContextMenu === "function") {
+      window.parent.hidePlaylistContextMenu(false);
+    }
+  });
+
+  $(document).on("contextmenu", function(event) {
+    if($(event.target).closest("a[data-playlist-id]").length) {
+      return;
+    }
+    if(window.parent && typeof window.parent.hidePlaylistContextMenu === "function") {
+      window.parent.hidePlaylistContextMenu(false);
+    }
+  });
 
 function isGuideHttpUrl(value) {
   try {
