@@ -5,6 +5,8 @@
  *
  *   L / O  toggle looping the current video (uses the existing Loop video button)
  *   M      toggle mute on the player
+ *   N      next video in the playlist (same as the next arrow)
+ *   Shift+N  previous video in the playlist (same as the previous arrow)
  *   Down   scroll to the active playlist (same as the floating down arrow)
  *   Up     scroll back to the top (same as the floating up arrow)
  *   C      jump to Collections, opening the collections panel if it is closed
@@ -17,6 +19,8 @@
     var SHORTCUTS = [
         { keys: ["L", "O"], label: "Loop or stop looping the current video", or: true },
         { keys: ["M"], label: "Mute or unmute the player" },
+        { keys: ["N"], label: "Next video in the playlist" },
+        { keys: ["Shift", "N"], label: "Previous video in the playlist" },
         { keys: ["\u2193"], label: "Go to the active playlist" },
         { keys: ["\u2191"], label: "Go back up to the player" },
         { keys: ["C"], label: "Jump to Collections (opens them if closed)" },
@@ -185,6 +189,19 @@
             scrollToPageTop();
         } else {
             window.scrollTo(0, 0);
+        }
+    }
+
+    // Same as clicking the next / previous video arrows under the player
+    function goToNextVideo() {
+        if (typeof openNextVideoInPlaylist === "function") {
+            openNextVideoInPlaylist();
+        }
+    }
+
+    function goToPreviousVideo() {
+        if (typeof openPreviousVideoInPlaylist === "function") {
+            openPreviousVideoInPlaylist();
         }
     }
 
@@ -363,6 +380,15 @@
             case "m":
             case "M":
                 toggleMute();
+                break;
+            case "n":
+            case "N":
+                // Shift+N reports key "N"; check shiftKey so Caps Lock doesn't matter
+                if (event.shiftKey) {
+                    goToPreviousVideo();
+                } else {
+                    goToNextVideo();
+                }
                 break;
             case "ArrowDown":
                 if (event.shiftKey) { handled = false; break; }
