@@ -491,6 +491,40 @@ function fetchPlaylist(calledCollection) {
     var $filterInput = $("#playlist-filter");
     $filterInput.val($filterInput.val() !== value ? value : "");
     $filterInput.trigger("input");
+    // A shortcut that applied a filter scrolls to the playlists, so they are easy to open.
+    // Clicking it again clears the filter and leaves the page where it is.
+    if($filterInput.val() === value) scrollToFilteredPlaylists();
+  }
+
+  // Scrolls the page so the first visible playlist (or its section header) sits just below the sticky nav.
+  // Inside the player page the parent scrolls; opened on its own, this page scrolls itself.
+  function scrollToFilteredPlaylists() {
+    // Let the list and the iframe finish resizing after the filter before measuring.
+    requestAnimationFrame(function() {
+      requestAnimationFrame(function() {
+        var $list = $(".playlists-target");
+        var $first = $list.find("li").filter(function() {
+          return $(this).css("display") !== "none";
+        }).first();
+        var el = ($first.length ? $first : $list)[0];
+        if(!el) return;
+
+        try {
+          if(window.parent && window.parent !== window) {
+            if(typeof window.parent.resizeIframeFavs === "function") window.parent.resizeIframeFavs();
+            if(typeof window.parent.scrollPageToFavsElement === "function") {
+              window.parent.scrollPageToFavsElement(el, true);
+              return;
+            }
+          }
+        } catch(err) {}
+
+        var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if(typeof el.scrollIntoView === "function") {
+          el.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+        }
+      });
+    });
   }
 
   // Splits the shortcuts list into ordered groups: { heading: string|null, rows: { lineNumber: [shortcuts] } }.
