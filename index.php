@@ -26,7 +26,7 @@ header("Referrer-Policy: strict-origin-when-cross-origin");
     <script src="env/playlist-icons.js?v=10"></script>
     <link rel="stylesheet" href="assets/css/index.css?v=42">
     <link rel="stylesheet" href="assets/css/collection-themes.css?v=11">
-    <link rel="stylesheet" href="assets/css/keyboard-shortcuts.css?v=1">
+    <link rel="stylesheet" href="assets/css/keyboard-shortcuts.css?v=2">
     <!-- <script src="https://www.youtube.com/iframe_api"></script> -->
 
     <style>
@@ -6600,8 +6600,24 @@ header("Referrer-Policy: strict-origin-when-cross-origin");
     </div>
 
     <script src="assets/js/app.js?v=5"></script>
-    <script src="assets/js/keyboard-shortcuts.js?v=4"></script>
+    <script src="assets/js/keyboard-shortcuts.js?v=5"></script>
     <script src="assets/js/harness-ai.js" defer data-app-id="app/yt" data-role="primary" data-input="the YouTube channels, videos and playlists in your collections (`favs/*.json`)" data-folder="<?= htmlspecialchars(basename(__DIR__), ENT_QUOTES) ?>" data-app="YouTube shuffler" data-parent="app" data-position="bl" data-collapsible="true" data-accent="#c62828" data-ask="<?= htmlspecialchars('Give it YouTube channel, video, or playlist links and ask it to add them with the `adding-youtube-playlists` skill (`.agents/skills/`). Collections live in `favs/*.json`; reload to see them.', ENT_QUOTES) ?>"></script>
+    <div id="exit-loop-modal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="exit-loop-modal-title" aria-describedby="exit-loop-modal-text">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                    <h4 class="modal-title" id="exit-loop-modal-title">Exit loop and go to the next video?</h4>
+                </div>
+                <div class="modal-body" id="exit-loop-modal-text">This video is looping. Exit the loop and go to the next video in the playlist?</div>
+                <div class="modal-footer exit-loop-modal-footer">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary exit-loop-confirm exit-loop-confirm-next" data-exit-loop-confirm><u>N</u>ext</button>
+                    <button type="button" class="btn btn-primary exit-loop-confirm exit-loop-confirm-prev" data-exit-loop-confirm hidden>Prev<span class="exit-loop-confirm-hint" aria-hidden="true">Shift+N</span></button>
+                </div>
+            </div>
+        </div>
+    </div>
     <div id="playlist-guide-modal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="playlist-guide-title">
         <div class="modal-dialog" role="document">
             <div class="modal-content">

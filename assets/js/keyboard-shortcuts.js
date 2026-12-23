@@ -7,6 +7,7 @@
  *   M      toggle mute on the player
  *   N      next video in the playlist (same as the next arrow)
  *   Shift+N  previous video in the playlist (same as the previous arrow)
+ *          While a video is looping, N / Shift+N first ask (modal) whether to exit the loop.
  *   Down   scroll to the active playlist (same as the floating down arrow)
  *   Up     scroll back to the top (same as the floating up arrow)
  *   C      jump to Collections, opening the collections panel if it is closed
@@ -195,15 +196,142 @@
 
     // Same as clicking the next / previous video arrows under the player
     function goToNextVideo() {
+        if (isLooping()) {
+            openExitLoopModal("next");
+            return;
+        }
         if (typeof openNextVideoInPlaylist === "function") {
             openNextVideoInPlaylist();
         }
     }
 
     function goToPreviousVideo() {
+        if (isLooping()) {
+            openExitLoopModal("previous");
+            return;
+        }
         if (typeof openPreviousVideoInPlaylist === "function") {
             openPreviousVideoInPlaylist();
         }
+    }
+
+    // ---------- exit-loop confirmation (N / Shift+N while looping) ----------
+
+    var EXIT_LOOP_ACTION_KEY = "YT__exitLoopThenGo";
+    var EXIT_LOOP_ACTION_MAX_AGE = 60000;
+    var exitLoopDirection = null;
+
+    // Loop mode is the page loaded with ?loop-video-id=...; the Loop button shows it as active
+    function isLooping() {
+        try {
+            if (new URLSearchParams(window.location.search).has("loop-video-id")) return true;
+        } catch (e) {}
+        var btn = document.querySelector(".loop-btn");
+        return !!(btn && btn.classList.contains("active"));
+    }
+
+    function exitLoopModalEl() {
+        return document.getElementById("exit-loop-modal");
+    }
+
+    function openExitLoopModal(direction) {
+        var modal = exitLoopModalEl();
+        if (!modal || !window.jQuery || typeof window.jQuery(modal).modal !== "function") {
+            return;
+        }
+        exitLoopDirection = direction === "previous" ? "previous" : "next";
+        var isPrev = exitLoopDirection === "previous";
+        var title = modal.querySelector("#exit-loop-modal-title");
+        var text = modal.querySelector("#exit-loop-modal-text");
+        var nextBtn = modal.querySelector(".exit-loop-confirm-next");
+        var prevBtn = modal.querySelector(".exit-loop-confirm-prev");
+        if (title) title.textContent = isPrev ? "Exit loop and go to the previous video?" : "Exit loop and go to the next video?";
+        if (text) text.textContent = isPrev
+            ? "This video is looping. Exit the loop and go to the previous video in the playlist?"
+            : "This video is looping. Exit the loop and go to the next video in the playlist?";
+        if (nextBtn) nextBtn.hidden = isPrev;
+        if (prevBtn) prevBtn.hidden = !isPrev;
+        window.jQuery(modal).modal("show");
+    }
+
+    function closeExitLoopModal() {
+        var modal = exitLoopModalEl();
+        if (modal && window.jQuery) window.jQuery(modal).modal("hide");
+        exitLoopDirection = null;
+    }
+
+    // Leaving loop uses the Loop button's own exit (history.back to the playlist page),
+    // so remember which way to step and do it once the playlist page is back.
+    function confirmExitLoop() {
+        var direction = exitLoopDirection;
+        if (!direction) return;
+        closeExitLoopModal();
+        try {
+            sessionStorage.setItem(EXIT_LOOP_ACTION_KEY, JSON.stringify({ direction: direction, at: Date.now() }));
+        } catch (e) {}
+        var btn = document.querySelector(".loop-btn");
+        if (btn && typeof handleLoopBtn === "function" && window.jQuery) {
+            handleLoopBtn(window.jQuery(btn));
+        } else {
+            window.history.back();
+        }
+    }
+
+    function playlistReady() {
+        try {
+            var player = window.player1;
+            if (!player || typeof player.getPlaylist !== "function") return false;
+            var list = player.getPlaylist();
+            return Array.isArray(list) && list.length > 0;
+        } catch (e) {
+            return false;
+        }
+    }
+
+    function runPendingExitLoopAction() {
+        var raw = null;
+        try {
+            raw = sessionStorage.getItem(EXIT_LOOP_ACTION_KEY);
+            if (raw) sessionStorage.removeItem(EXIT_LOOP_ACTION_KEY);
+        } catch (e) {}
+        if (!raw || isLooping()) return;
+        var data = null;
+        try { data = JSON.parse(raw); } catch (e) { return; }
+        if (!data || Date.now() - data.at > EXIT_LOOP_ACTION_MAX_AGE) return;
+        var direction = data.direction;
+
+        var started = Date.now();
+        var waitForPlaylist = function () {
+            if (playlistReady()) {
+                // Let the playlist's own start-up (shuffle picks a video shortly after ready) settle first
+                setTimeout(function () {
+                    if (direction === "previous") {
+                        if (typeof openPreviousVideoInPlaylist === "function") openPreviousVideoInPlaylist();
+                    } else if (typeof openNextVideoInPlaylist === "function") {
+                        openNextVideoInPlaylist();
+                    }
+                }, 1200);
+                return;
+            }
+            if (Date.now() - started < 20000) setTimeout(waitForPlaylist, 200);
+        };
+        waitForPlaylist();
+    }
+
+    // Keys while the exit-loop modal is open. The main handler ignores keys while a dialog is open,
+    // so this listener runs first (capture) and handles the matching shortcut itself.
+    function onExitLoopModalKeyDown(event) {
+        var modal = exitLoopModalEl();
+        if (!modal || !exitLoopDirection || !modal.classList.contains("in")) return;
+        if (event.ctrlKey || event.metaKey || event.altKey) return;
+        var key = event.key;
+        if (key !== "n" && key !== "N") return;
+        var wantsPrevious = !!event.shiftKey;
+        if ((exitLoopDirection === "previous") !== wantsPrevious) return;
+        if (event.repeat) { event.preventDefault(); return; }
+        event.preventDefault();
+        event.stopPropagation();
+        confirmExitLoop();
     }
 
     function favsQuery(selector) {
@@ -493,9 +621,19 @@
         window.addEventListener("pagehide", hidePanel);
 
         showPendingToast();
+        runPendingExitLoopAction();
+        document.addEventListener("keydown", onExitLoopModalKeyDown, true);
+        var exitLoopModal = exitLoopModalEl();
+        if (exitLoopModal && window.jQuery) {
+            window.jQuery(exitLoopModal).on("hidden.bs.modal", function () { exitLoopDirection = null; });
+            window.jQuery(exitLoopModal).on("click", "[data-exit-loop-confirm]", function () { confirmExitLoop(); });
+        }
         // Coming back from the browser's back/forward cache after leaving loop
         window.addEventListener("pageshow", function (event) {
-            if (event.persisted) showPendingToast();
+            if (event.persisted) {
+                showPendingToast();
+                runPendingExitLoopAction();
+            }
         });
     }
 

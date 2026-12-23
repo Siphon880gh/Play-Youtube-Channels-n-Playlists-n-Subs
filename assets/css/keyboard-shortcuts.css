@@ -127,3 +127,35 @@
         transition: none;
     }
 }
+
+/* Exit-loop confirmation for N / Shift+N */
+.exit-loop-modal-footer {
+    padding-bottom: 26px;
+}
+
+.exit-loop-confirm {
+    min-width: 84px;
+}
+
+.exit-loop-confirm-prev {
+    position: relative;
+}
+
+.exit-loop-confirm-hint {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    margin-top: 3px;
+    font-size: 0.72em;
+    line-height: 1.2;
+    text-align: center;
+    white-space: nowrap;
+    color: #777;
+    pointer-events: none;
+}
+
+/* Bootstrap's .btn { display: inline-block } would otherwise override the hidden attribute */
+.exit-loop-confirm[hidden] {
+    display: none !important;
+}
