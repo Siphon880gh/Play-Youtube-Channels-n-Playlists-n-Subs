@@ -11,7 +11,8 @@
  *   Up     scroll back to the top (same as the floating up arrow)
  *   C      jump to Collections, opening the collections panel if it is closed
  *   S / F  jump to Favorites, the shortcut links above the playlist list
- *   P      jump to the playlist list
+ *   P      jump to and highlight the current playlist if it is visible in the list (same as the Scroll button),
+ *          otherwise jump to the playlist list
  */
 (function () {
     "use strict";
@@ -25,7 +26,7 @@
         { keys: ["\u2191"], label: "Go back up to the player" },
         { keys: ["C"], label: "Jump to Collections (opens them if closed)" },
         { keys: ["S", "F"], label: "Jump to shortcuts aka favorites", or: true },
-        { keys: ["P"], label: "Jump to Playlists" },
+        { keys: ["P"], label: "Jump to the current playlist if visible, otherwise Playlists" },
         { keys: ["Shift", "Ctrl", "Alt", "\u2318"], label: "Hold to show these shortcuts", or: true }
     ];
 
@@ -256,6 +257,39 @@
         }, 0);
     }
 
+    // The current playlist's link in the favorites list, only if it is shown (not filtered out). Does not change the filter.
+    function visibleCurrentPlaylistLink() {
+        var id = window.playlistId;
+        if (!id || activePlaylistMissing()) return null;
+        var doc = favsDoc();
+        if (!doc) return null;
+        var links = doc.querySelectorAll(".playlists-target [data-playlist-id]");
+        for (var i = 0; i < links.length; i++) {
+            if (links[i].getAttribute("data-playlist-id") !== String(id)) continue;
+            var li = links[i].closest("li") || links[i];
+            // Hidden by the filter (display: none), or inside a hidden parent
+            if (li.getClientRects().length === 0) return null;
+            return links[i];
+        }
+        return null;
+    }
+
+    // P: current playlist visible -> jump to and highlight it like the Scroll / "Scroll to playlist" button; otherwise Playlists
+    function jumpToPlaylistsOrCurrentPlaylist() {
+        if (visibleCurrentPlaylistLink() && typeof jumpToActivePlaylist === "function") {
+            // Run after this keydown finishes: the playlist scroll cancels itself on any keydown
+            setTimeout(function () {
+                if (visibleCurrentPlaylistLink()) {
+                    jumpToActivePlaylist();
+                } else {
+                    scrollToFavsElement(favsQuery(".playlists-target"));
+                }
+            }, 0);
+            return;
+        }
+        jumpToPlaylists();
+    }
+
     // ---------- bottom panel ----------
 
     function ensurePanel() {
@@ -410,7 +444,7 @@
                 break;
             case "p":
             case "P":
-                jumpToPlaylists();
+                jumpToPlaylistsOrCurrentPlaylist();
                 break;
             default:
                 handled = false;
