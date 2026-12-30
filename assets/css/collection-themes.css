@@ -98,7 +98,7 @@ html[data-yt-theme] body {
 
 html[data-yt-theme] .favs-header,
 html[data-yt-theme] .section-label {
-    border-color: var(--yt-border);
+    border-bottom-color: var(--yt-border);
 }
 
 html[data-yt-theme] .favs-title-link,

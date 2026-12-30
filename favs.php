@@ -77,8 +77,8 @@ function yt_shortcut_row_html($linkHtml) {
 ?>
 <script src="//code.jquery.com/jquery-2.1.4.min.js"></script>
 <script src="//maxcdn.bootstrapcdn.com/bootstrap/3.3.4/js/bootstrap.min.js"></script>
-<link href="<?php echo $prependPath; ?>assets/css/favs.css?v=24" rel="stylesheet"></link>
-<link href="<?php echo $prependPath; ?>assets/css/collection-themes.css?v=12" rel="stylesheet"></link>
+<link href="<?php echo $prependPath; ?>assets/css/favs.css?v=25" rel="stylesheet"></link>
+<link href="<?php echo $prependPath; ?>assets/css/collection-themes.css?v=13" rel="stylesheet"></link>
 <script src="<?php echo $prependPath; ?>assets/js/favs.js"></script>
 <script src="<?php echo $prependPath; ?>env/playlist-icons.js?v=11"></script>
 <script src="<?php echo $prependPath; ?>env/playlist-actions.js?v=1"></script>
@@ -162,6 +162,7 @@ function filterListItems(userFilterText, listItems) {
     });
   } else {
     $allListItems.show();
+    applySavedCategoryCollapse();
   }
 
   listItems.toggleClass("is-filtered", String(userFilterText || "").length > 0);
@@ -287,12 +288,102 @@ function extractCategoriesFromPlaylistLabel(labelText) {
     });
 }
 
+var COLLAPSED_CATEGORIES_KEY = "YT__collapsed-playlist-categories";
+
+function collapsedCategoriesStore() {
+  try {
+    var parsed = JSON.parse(localStorage.getItem(COLLAPSED_CATEGORIES_KEY) || "{}");
+    return parsed && typeof parsed === "object" && !Array.isArray(parsed) ? parsed : {};
+  } catch (e) {
+    return {};
+  }
+}
+
+function collapsedCategoriesForCurrentCollection() {
+  var list = collapsedCategoriesStore()[currentCollection];
+  return Array.isArray(list) ? list : [];
+}
+
+function isCategoryCollapsed(label) {
+  return collapsedCategoriesForCurrentCollection().indexOf(label) !== -1;
+}
+
+function saveCategoryCollapsed(label, collapsed) {
+  if(!label) return;
+  var store = collapsedCategoriesStore();
+  var list = Array.isArray(store[currentCollection]) ? store[currentCollection].slice() : [];
+  var index = list.indexOf(label);
+  if(collapsed && index === -1) list.push(label);
+  if(!collapsed && index !== -1) list.splice(index, 1);
+  store[currentCollection] = list;
+  localStorage.setItem(COLLAPSED_CATEGORIES_KEY, JSON.stringify(store));
+}
+
+function categoryMemberItems($header) {
+  return $header.nextUntil(".section-header, .section-group");
+}
+
+function applyCategoryCollapsed($header, collapsed) {
+  var $label = $header.find(".section-label");
+  $header.toggleClass("is-collapsed", collapsed);
+  $label.attr("aria-expanded", collapsed ? "false" : "true");
+  categoryMemberItems($header).toggle(!collapsed);
+}
+
+function applySavedCategoryCollapse() {
+  $(".playlists-target li.section-header").each(function() {
+    var $header = $(this);
+    var label = $header.find(".section-label").attr("data-section-label") || "";
+    applyCategoryCollapsed($header, isCategoryCollapsed(label));
+  });
+}
+
+function toggleCategoryCollapsed($header) {
+  var label = $header.find(".section-label").attr("data-section-label") || "";
+  var collapsed = !$header.hasClass("is-collapsed");
+  applyCategoryCollapsed($header, collapsed);
+  saveCategoryCollapsed(label, collapsed);
+  syncCategoryBrowser();
+  if(window.parent && typeof window.parent.resizeIframeFavs === "function") {
+    window.parent.resizeIframeFavs();
+  }
+}
+
+function revealFavsElement(el) {
+  var $el = $(el);
+  if(!$el.length) return;
+  var $item = $el.closest("li");
+  var $header = $item.hasClass("section-header") ? $item : $item.prevAll(".section-header").first();
+  if(!$header.length || !$header.hasClass("is-collapsed")) return;
+  var label = $header.find(".section-label").attr("data-section-label") || "";
+  applyCategoryCollapsed($header, false);
+  saveCategoryCollapsed(label, false);
+  syncCategoryBrowser();
+  if(window.parent && typeof window.parent.resizeIframeFavs === "function") {
+    window.parent.resizeIframeFavs();
+  }
+}
+window.revealFavsElement = revealFavsElement;
+
+function playlistRowIsListed($row, filtering) {
+  if(filtering) return $row.css("display") !== "none";
+  var $header = $row.prevAll(".section-header").first();
+  if($header.length) return $header.css("display") !== "none";
+  return $row.css("display") !== "none";
+}
+
 function getVisiblePlaylistCategories() {
   var categories = [];
   var seenCategories = {};
+  var filtering = $(".playlists-target").hasClass("is-filtered");
 
-  $(".playlists-target li:visible").each(function() {
-    var $playlistLink = $(this).find("a[data-playlist-id]").first();
+  $(".playlists-target li").each(function() {
+    var $row = $(this);
+    if(!playlistRowIsListed($row, filtering)) {
+      return true;
+    }
+
+    var $playlistLink = $row.find("a[data-playlist-id]").first();
     if(!$playlistLink.length) {
       return true;
     }
@@ -858,11 +949,13 @@ function fetchPlaylist(calledCollection) {
 
     var sectionId = 'section-' + sectionCategory.toLowerCase().replace(/[^a-z0-9]+/g, '-');
     var $sectionHeader = $('<li class="section-header"></li>');
-    var $sectionLabel = $('<span class="section-label"></span>')
+    var $sectionLabel = $('<button type="button" class="section-label"></button>')
       .attr('data-section-id', sectionId)
       .attr('id', sectionId)
       .attr('data-section-label', sectionCategory)
-      .attr('data-section-group', currentGroup || '');
+      .attr('data-section-group', currentGroup || '')
+      .attr('aria-expanded', 'true');
+    $sectionLabel.append('<i class="fa fa-chevron-down section-collapse-icon" aria-hidden="true"></i>');
     var sectionIcon = (typeof window.playlistIconHtml === "function") ? window.playlistIconHtml(sectionCategory) : "";
     if (sectionIcon) $sectionLabel.append(sectionIcon);
     $sectionLabel.append(document.createTextNode('[' + sectionCategory + ']'));
@@ -959,6 +1052,7 @@ function fetchPlaylist(calledCollection) {
           $filterInput.val(initialFilter);
           filterListItems(initialFilter, $playlistContainer);
       } else {
+          applySavedCategoryCollapse();
           syncCategoryBrowser();
       }
 
@@ -981,6 +1075,10 @@ function fetchPlaylist(calledCollection) {
   }
 
 $(document).ready(function(){
+  $(".playlists-target").on("click", ".section-header .section-label", function(event) {
+    event.preventDefault();
+    toggleCategoryCollapsed($(this).closest(".section-header"));
+  });
   fetchPlaylist();
 });
 
