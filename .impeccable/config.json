@@ -1,0 +1,38 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "helvetica",
+        "createdAt": "2026-12-16T04:26:05.558Z",
+        "reason": "Pre-existing body face in favs.css (Helvetica Neue). The heading edit does not change the typeface."
+      },
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "assets/css/favs.css"
+        ],
+        "createdAt": "2026-12-17T03:25:58.255Z",
+        "reason": "User confirmed: filtered playlists should indent like a blockquote with a thick theme-colored left edge"
+      },
+      {
+        "rule": "overused-font",
+        "value": "arial",
+        "createdAt": "2026-12-17T03:52:17.104Z",
+        "reason": "Agent: Arial is only the existing plus glyph on the disclosure control, not a new typeface"
+      },
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "assets/css/index.css"
+        ],
+        "createdAt": "2026-12-17T03:52:17.166Z",
+        "reason": "Agent: existing filtered-list and filter-status left edges, already shipped and outside the playlist video row change"
+      }
+    ]
+  }
+}

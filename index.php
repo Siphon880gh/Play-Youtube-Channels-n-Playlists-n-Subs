@@ -25,7 +25,7 @@ header("Referrer-Policy: strict-origin-when-cross-origin");
     <?php include __DIR__ . "/env/icon-fonts.php"; ?>
     <script src="env/playlist-icons.js?v=11"></script>
     <link rel="stylesheet" href="assets/css/index.css?v=42">
-    <link rel="stylesheet" href="assets/css/collection-themes.css?v=12">
+    <link rel="stylesheet" href="assets/css/collection-themes.css?v=13">
     <link rel="stylesheet" href="assets/css/keyboard-shortcuts.css?v=2">
     <!-- <script src="https://www.youtube.com/iframe_api"></script> -->
 
@@ -96,12 +96,22 @@ header("Referrer-Policy: strict-origin-when-cross-origin");
 
     // Page scroll position that puts an element of the favs iframe just below the sticky nav.
     // The nav's height varies (stuck border, a current-topic label that wraps on phones), so it's measured live.
+    function revealFavsElementIfNeeded(el) {
+        try {
+            let iframe = $("#favs-wrapper iframe")[0];
+            if(iframe && iframe.contentWindow && typeof iframe.contentWindow.revealFavsElement === "function") {
+                iframe.contentWindow.revealFavsElement(el);
+            }
+        } catch(e) {}
+    }
+
     function favsElementScrollTarget(el) {
         try {
             let iframe = $("#favs-wrapper iframe")[0];
             if(!iframe || !el) {
                 return null;
             }
+            revealFavsElementIfNeeded(el);
             // The iframe is sized to its content, so an element's position in it maps straight onto the page
             let elPageTop = iframe.getBoundingClientRect().top + el.getBoundingClientRect().top + window.scrollY;
             let nav = document.getElementById("section-nav-parent");
@@ -955,9 +965,9 @@ header("Referrer-Policy: strict-origin-when-cross-origin");
         var params = new URLSearchParams(window.location.search);
         var hasFavs = params.get("favs")!==null;
         if(hasFavs) {
-            var path = "favs.php?v=25&favs=" + params.get("favs");
+            var path = "favs.php?v=26&favs=" + params.get("favs");
         } else {
-            var path = "favs.php?v=25";
+            var path = "favs.php?v=26";
         }
 
 
@@ -4168,12 +4178,16 @@ header("Referrer-Policy: strict-origin-when-cross-origin");
 
         let $iframeBody = $(iframe.contentWindow.document);
         let $match = $iframeBody.find(".playlists-target a[data-playlist-id]").filter(function() {
-            return $(this).is(":visible") && extractCategoriesFromPlaylistLabel($(this).text()).indexOf(category) !== -1;
+            return extractCategoriesFromPlaylistLabel($(this).text()).indexOf(category) !== -1;
+        }).filter(function() {
+            return $(this).is(":visible") || $(this).closest("li").prevAll(".section-header").first().hasClass("is-collapsed");
         }).first();
 
         if(!$match.length) {
             return;
         }
+
+        revealFavsElementIfNeeded($match[0]);
 
         closeCategoryBrowser();
 
