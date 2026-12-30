@@ -77,10 +77,10 @@ function yt_shortcut_row_html($linkHtml) {
 ?>
 <script src="//code.jquery.com/jquery-2.1.4.min.js"></script>
 <script src="//maxcdn.bootstrapcdn.com/bootstrap/3.3.4/js/bootstrap.min.js"></script>
-<link href="<?php echo $prependPath; ?>assets/css/favs.css?v=23" rel="stylesheet"></link>
-<link href="<?php echo $prependPath; ?>assets/css/collection-themes.css?v=11" rel="stylesheet"></link>
+<link href="<?php echo $prependPath; ?>assets/css/favs.css?v=24" rel="stylesheet"></link>
+<link href="<?php echo $prependPath; ?>assets/css/collection-themes.css?v=12" rel="stylesheet"></link>
 <script src="<?php echo $prependPath; ?>assets/js/favs.js"></script>
-<script src="<?php echo $prependPath; ?>env/playlist-icons.js?v=10"></script>
+<script src="<?php echo $prependPath; ?>env/playlist-icons.js?v=11"></script>
 <script src="<?php echo $prependPath; ?>env/playlist-actions.js?v=1"></script>
 <?php include __DIR__ . "/env/icon-fonts.php"; ?>
 <div id="favs">
@@ -475,6 +475,7 @@ function fetchPlaylist(calledCollection) {
   // label shows in [brackets]. filter is the text put in the Filter box (default: label); clicking again clears it.
   // open, instead of a filter, opens that URL in a new tab. row picks the line (default 1); lines show in number order.
   // "plain": true shows the label without brackets (for emoji shortcuts such as 👀).
+  // "note": a string. When set, an info icon beside the shortcut opens a popover with that note.
   // Headings: an entry { "heading": "Mental State", "rows": [ [ { "label": "Sleep" } ], [ ... ] ] } starts a group.
   // Each inner array is one line of shortcuts. A plain shortcut listed after a heading starts a new group
   // with no heading. Plain shortcuts before the first heading also form a group with no heading.
@@ -574,6 +575,91 @@ function fetchPlaylist(calledCollection) {
     return $a;
   }
 
+  function shortcutNoteText(shortcut) {
+    return (shortcut && typeof shortcut.note === "string") ? shortcut.note.trim() : "";
+  }
+
+  function closeShortcutNotePopover() {
+    var $panel = $("#shortcut-note-popover");
+    if(!$panel.length || $panel.prop("hidden")) return;
+    $panel.prop("hidden", true);
+    $(".shortcut-note-btn[aria-expanded='true']").attr("aria-expanded", "false");
+  }
+
+  function positionShortcutNotePopover($btn) {
+    var $panel = $("#shortcut-note-popover");
+    var btn = $btn[0];
+    var panel = $panel[0];
+    if(!btn || !panel) return;
+    var rect = btn.getBoundingClientRect();
+    var width = panel.offsetWidth;
+    var height = panel.offsetHeight;
+    var pad = 8;
+    var left = rect.left + (rect.width / 2) - (width / 2) + window.scrollX;
+    var top = rect.bottom + 8 + window.scrollY;
+    left = Math.max(pad + window.scrollX, Math.min(left, window.scrollX + window.innerWidth - width - pad));
+    if(rect.bottom + 8 + height > window.innerHeight - pad && rect.top - height - 8 > pad) {
+      top = rect.top - height - 8 + window.scrollY;
+    }
+    $panel.css({ left: left + "px", top: top + "px" });
+  }
+
+  function ensureShortcutNotePopover() {
+    if($("#shortcut-note-popover").length) return;
+    var $panel = $(
+      '<div id="shortcut-note-popover" class="shortcut-note-popover" role="dialog" aria-label="Shortcut note" tabindex="-1" hidden>' +
+        '<div class="shortcut-note-popover__text"></div>' +
+      "</div>"
+    );
+    $("body").append($panel);
+    $(document).on("click.shortcutNote", function(event) {
+      if($(event.target).closest("#shortcut-note-popover, .shortcut-note-btn").length) return;
+      closeShortcutNotePopover();
+    });
+    $(document).on("keydown.shortcutNote", function(event) {
+      if(event.key === "Escape") closeShortcutNotePopover();
+    });
+    $(window).on("resize.shortcutNote scroll.shortcutNote", function() {
+      var $open = $(".shortcut-note-btn[aria-expanded='true']");
+      if($open.length) positionShortcutNotePopover($open.first());
+    });
+  }
+
+  function openShortcutNotePopover($btn, note) {
+    ensureShortcutNotePopover();
+    var $panel = $("#shortcut-note-popover");
+    var alreadyOpen = !$panel.prop("hidden") && $btn.attr("aria-expanded") === "true";
+    closeShortcutNotePopover();
+    if(alreadyOpen) return;
+    $panel.find(".shortcut-note-popover__text").text(note);
+    $panel.prop("hidden", false);
+    $btn.attr("aria-expanded", "true");
+    positionShortcutNotePopover($btn);
+    $panel.trigger("focus");
+  }
+
+  function buildShortcutNoteButton(shortcut) {
+    var note = shortcutNoteText(shortcut);
+    if(!note) return null;
+    var label = shortcut.label.trim();
+    var $btn = $('<button type="button" class="shortcut-note-btn" aria-expanded="false"></button>');
+    $btn.attr("aria-label", "Note for " + label);
+    $btn.append('<i class="fa fa-info-circle" aria-hidden="true"></i>');
+    $btn.on("click", function(event) {
+      event.preventDefault();
+      event.stopPropagation();
+      openShortcutNotePopover($btn, note);
+    });
+    return $btn;
+  }
+
+  function buildShortcutItem(shortcut) {
+    var $link = buildShortcutLink(shortcut);
+    var $noteBtn = buildShortcutNoteButton(shortcut);
+    if(!$noteBtn) return $link;
+    return $('<span class="shortcut-with-note"></span>').append($link, $noteBtn);
+  }
+
   function buildShortcutHeading(heading) {
     var $heading = $('<div class="shortcut-heading"></div>');
     var icon = (typeof window.playlistIconHtml === "function") ? window.playlistIconHtml(heading) : "";
@@ -598,6 +684,7 @@ function fetchPlaylist(calledCollection) {
 
   function renderCollectionShortcuts(collection) {
     var $target = $(".collection-shortcuts");
+    closeShortcutNotePopover();
     $target.empty();
 
     groupCollectionShortcuts(getCollectionShortcuts(collection)).forEach(function(group) {
@@ -611,14 +698,14 @@ function fetchPlaylist(calledCollection) {
       rowNumbers.forEach(function(rowNumber) {
         var $row = $('<div class="shortcut-row"></div>');
         group.rows[rowNumber].forEach(function(shortcut, index) {
-          var $link = buildShortcutLink(shortcut);
+          var $item = buildShortcutItem(shortcut);
           if(index === 0) {
-            $row.append($link);
+            $row.append($item);
           } else {
             $row.append(
               $('<span class="shortcut-pair"></span>')
                 .append('<span class="shortcut-sep">|</span>')
-                .append($link)
+                .append($item)
             );
           }
         });

@@ -123,6 +123,22 @@ html[data-yt-theme] .quick-filters a:hover {
     color: var(--yt-accent-hover);
 }
 
+html[data-yt-theme] .shortcut-note-btn {
+    color: var(--yt-accent);
+}
+
+html[data-yt-theme] .shortcut-note-btn:hover,
+html[data-yt-theme] .shortcut-note-btn[aria-expanded="true"] {
+    background: var(--yt-tint);
+}
+
+html[data-yt-theme] .shortcut-note-popover {
+    background: var(--yt-surface);
+    border-color: var(--yt-border-strong);
+    color: var(--yt-text);
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.28);
+}
+
 html[data-yt-theme] .section-group-label {
     color: var(--yt-heading);
 }

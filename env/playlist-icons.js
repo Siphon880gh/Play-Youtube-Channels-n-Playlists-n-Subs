@@ -48,6 +48,7 @@ var playlistIconRules = [
   { pattern: "Mood/Music|\\bMusic\\b|Concerts", font: "fas fa-music" },
   { pattern: "Mood/Sleep|\\bYawning\\b", emoji: "😴" },
   { pattern: "Concentration|Coffee Shop", reject: "Studying music|Coding music|\\bIntense\\b|Keep the beat going|Coffee Shop Chill Playlist|\\bMusic\\b", emoji: "🎧" },
+  { pattern: "(?:^Mood/Dual-Stimulation$|\\[Mood/Dual-Stimulation\\])", font: "fas fa-clone" },
   { pattern: "Medieval", font: "fas fa-hat-wizard" },
   { pattern: "Nostalgia|\\bOldies\\b", font: "fas fa-history" },
   { pattern: "\\bRelaxed\\b|Nature Relaxation", font: "fas fa-leaf" },

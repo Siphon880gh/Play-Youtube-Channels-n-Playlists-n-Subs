@@ -23,9 +23,9 @@ header("Referrer-Policy: strict-origin-when-cross-origin");
     <script src="//maxcdn.bootstrapcdn.com/bootstrap/3.3.4/js/bootstrap.min.js"></script>
     <script src="assets/js/favs.js?v=2"></script>
     <?php include __DIR__ . "/env/icon-fonts.php"; ?>
-    <script src="env/playlist-icons.js?v=10"></script>
+    <script src="env/playlist-icons.js?v=11"></script>
     <link rel="stylesheet" href="assets/css/index.css?v=42">
-    <link rel="stylesheet" href="assets/css/collection-themes.css?v=11">
+    <link rel="stylesheet" href="assets/css/collection-themes.css?v=12">
     <link rel="stylesheet" href="assets/css/keyboard-shortcuts.css?v=2">
     <!-- <script src="https://www.youtube.com/iframe_api"></script> -->
 
@@ -955,9 +955,9 @@ header("Referrer-Policy: strict-origin-when-cross-origin");
         var params = new URLSearchParams(window.location.search);
         var hasFavs = params.get("favs")!==null;
         if(hasFavs) {
-            var path = "favs.php?v=24&favs=" + params.get("favs");
+            var path = "favs.php?v=25&favs=" + params.get("favs");
         } else {
-            var path = "favs.php?v=24";
+            var path = "favs.php?v=25";
         }
 
 

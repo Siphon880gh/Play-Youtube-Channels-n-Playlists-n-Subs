@@ -295,8 +295,75 @@ a:visited {
 }
 
 .shortcut-row > a,
-.shortcut-pair {
+.shortcut-pair,
+.shortcut-with-note {
     white-space: nowrap;
+}
+
+.shortcut-with-note {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.2em;
+}
+
+.shortcut-note-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.15em;
+    height: 1.15em;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: #8e1823;
+    font-size: 0.85em;
+    line-height: 1;
+    opacity: 0.75;
+    cursor: pointer;
+    vertical-align: baseline;
+}
+
+.shortcut-note-btn:hover,
+.shortcut-note-btn[aria-expanded="true"] {
+    opacity: 1;
+    background: rgba(188, 35, 46, 0.08);
+}
+
+.shortcut-note-btn:focus-visible {
+    outline: none;
+    opacity: 1;
+    box-shadow: 0 0 0 3px rgba(188, 35, 46, 0.18);
+}
+
+.shortcut-note-popover {
+    position: absolute;
+    z-index: 40;
+    width: min(360px, calc(100vw - 24px));
+    max-height: min(320px, calc(100vh - 24px));
+    overflow: auto;
+    padding: 12px 14px;
+    border: 1px solid rgba(188, 35, 46, 0.18);
+    border-radius: 14px;
+    background: linear-gradient(180deg, #fff, #fff8f7);
+    box-shadow: 0 14px 32px rgba(70, 28, 33, 0.18);
+    color: #3d1016;
+    font-size: 0.82rem;
+    font-weight: 500;
+    line-height: 1.45;
+    text-align: left;
+}
+
+.shortcut-note-popover[hidden] {
+    display: none;
+}
+
+.shortcut-note-popover:focus {
+    outline: none;
+}
+
+.shortcut-note-popover__text {
+    white-space: pre-wrap;
 }
 
 .shortcut-pair {

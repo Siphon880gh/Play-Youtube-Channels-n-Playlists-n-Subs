@@ -12,6 +12,12 @@
           ],
           [{ "label": "ADHD-Stationary" }, { "label": "ADHD-Moving" }],
           [
+            {
+              "label": "Dual-Stimulation",
+              "note": "Minecraft parkour and similar background videos can help you focus through dual-stimulation: steady visuals plus spoken audio, so your mind is less likely to wander.\n\nThis works with split-screen videos (sometimes called \"slop\" or \"brainrot\") and with long parkour while you study.\n\nWhy it helps:\n- Dual-channel engagement. Fast parkour occupies your eyes while a voiceover or podcast occupies your hearing, which makes dense topics easier to sit with.\n- Rhythmic predictability. Continuous jumps create a steady visual rhythm, without combat or sudden plot twists to follow.\n- Ambient grounding. Long gameplay often layers block sounds, rain, and calm music such as C418's ambience."
+            }
+          ],
+          [
             { "label": "👀", "plain": true },
             { "label": "👁️", "plain": true },
             { "label": "👂", "plain": true },
@@ -89,6 +95,98 @@
   {
     "id": "PLzg85AHZsA6ZTv128rwSO691EMOVsOih1",
     "name": "[Mood/Concentration] Time-Lapsed Background Music (Shuffle)"
+  },
+  {
+    "id": "UUTSg06MQbQ5j3slP4mjzUEg",
+    "name": "[Mood/Dual-Stimulation] Spicy Sauce"
+  },
+  {
+    "id": "UUTGjE7hWuBRNqU-OnVSzq3Q",
+    "name": "[Mood/Dual-Stimulation] Orbital - No Copyright Gameplay"
+  },
+  {
+    "id": "UURD5VvllHR8VA-2zoKjGzoA",
+    "name": "[Mood/Dual-Stimulation] CubeMela Gaming"
+  },
+  {
+    "id": "UU_zg3fmgWF5myqCUPjRbTwQ",
+    "name": "[Mood/Dual-Stimulation] Aplemehu"
+  },
+  {
+    "id": "UUrM1QhIZ8ELnUzc7MEuZYtQ",
+    "name": "[Mood/Dual-Stimulation] ImNotRU"
+  },
+  {
+    "id": "UU0KcdakmljclXQINg5QJ6jQ",
+    "name": "[Mood/Dual-Stimulation] OrbitalNCG +"
+  },
+  {
+    "id": "UU7eqKk3ydpWsXUn7kC7gHXQ",
+    "name": "[Mood/Dual-Stimulation] Ftug - No Copyright Gameplay"
+  },
+  {
+    "id": "UUZfB7a7PteRW_BqgiwQht_g",
+    "name": "[Mood/Dual-Stimulation] PlayBeta"
+  },
+  {
+    "id": "UU2M2HGookgxrqrlxPn52EWg",
+    "name": "[Mood/Dual-Stimulation] iTuber Cosplay Official"
+  },
+  {
+    "id": "UUTBitH0tkhjkz7oIAepOp8A",
+    "name": "[Mood/Dual-Stimulation] Sand Cutting ASMR"
+  },
+  {
+    "id": "UUMlSf7BCzfdRsIGAIpCnrXA",
+    "name": "[Mood/Dual-Stimulation] Sand Tagious"
+  },
+  {
+    "id": "UUtaQTyyQJeCWu3GmrkcXRtQ",
+    "name": "[Mood/Dual-Stimulation] SatisVid"
+  },
+  {
+    "id": "UU-1-YBAzVW57Oy1HqbO3yYA",
+    "name": "[Mood/Dual-Stimulation] Talisa Tossell"
+  },
+  {
+    "id": "UUcMDMoNu66_1Hwi5-MeiQgw",
+    "name": "[Mood/Dual-Stimulation] Hydraulic Press Channel"
+  },
+  {
+    "id": "UUbVQhpMxL5uSoL3Qh5Mc1_A",
+    "name": "[Mood/Dual-Stimulation] Dope Gameplays"
+  },
+  {
+    "id": "UUhDHG78ORhQ1772TmygqRSg",
+    "name": "[Mood/Dual-Stimulation] ViceVex"
+  },
+  {
+    "id": "UU1zK8GxInlRFwgr73K_1eFA",
+    "name": "[Mood/Dual-Stimulation] Relaxing Stormwalker"
+  },
+  {
+    "id": "UU2h_3jFm49XTZ5oDPeCC01g",
+    "name": "[Mood/Dual-Stimulation] Marble Run SYSTEM"
+  },
+  {
+    "id": "UUey72n6MdxK06ze6f3hSCqQ",
+    "name": "[Mood/Dual-Stimulation] Marble Movie Makers"
+  },
+  {
+    "id": "UUvn4PVcIgJ19HZzTljPZqnA",
+    "name": "[Mood/Dual-Stimulation] Amakandu"
+  },
+  {
+    "id": "UUHm-eBqh4V-Xhr5scgty25A",
+    "name": "[Mood/Dual-Stimulation] MARBLE BROS ASMR"
+  },
+  {
+    "id": "UUa2im9fSG-LFnkI9VeSSfdQ",
+    "name": "[Mood/Dual-Stimulation] M&H Racing"
+  },
+  {
+    "id": "UUIj4R1r9BoKpBDkgR8sXSng",
+    "name": "[Mood/Dual-Stimulation] MoreBalls"
   },
   {
     "id": "PLRE-KPKnAb-oqDKZCEbDN_Q8DnWPXxJr9",
