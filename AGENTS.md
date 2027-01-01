@@ -17,3 +17,7 @@ When a task matches a description you just read, follow that `SKILL.md`.
 ## Memory
 
 Read `MEMORY.md` in this directory when a task matches a project skill. Those notes are for this project only. Follow them when they apply, including when a skill would file the same link somewhere else. Do not copy them into a skill.
+
+## Commits
+
+Do not add a `Co-authored-by` trailer, or any other AI-agent co-author line, to commit messages. Commit as the repository author only.
